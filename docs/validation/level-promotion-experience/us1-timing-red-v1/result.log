@@ -1,0 +1,11 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-007-baseline/Abyss Expedition/tests/progression-polish-graphics-1548219/
+REVEAL slot=0 usec=96590
+REVEAL slot=1 usec=95708
+REVEAL slot=2 usec=94904
+007 REVEAL WALL CLOCK: 4 assertions, 3 failures
+FAIL: 180ms reveal is actual reading time, not accelerated engine time
+FAIL: 180ms reveal is actual reading time, not accelerated engine time
+FAIL: 180ms reveal is actual reading time, not accelerated engine time

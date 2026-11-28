@@ -9,7 +9,7 @@ func run(t) -> void:
 		t.check(script != null and script.can_instantiate(), "registered script parses: " + path)
 	for key in ContentCatalog.SCENES:
 		var node = catalog.scene(key).instantiate()
-		if key in ["character_selection", "roster", "promotion", "guild"]: node.catalog = catalog
+		if key in ["character_selection", "roster", "promotion", "guild", "recruitment"]: node.catalog = catalog
 		if key == "app": node.writer = SaveCoordinator.new("user://tests/scene-app-%d/" % Time.get_ticks_usec())
 		if key == "run_results": node.summary = {"outcome": "victory", "hero_name": "Aren", "seed": 101, "time": "10:00", "level": 8, "kills": 200}
 		if key == "level_up":

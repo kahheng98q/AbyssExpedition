@@ -1,0 +1,28 @@
+﻿{
+    "sheet_a":  {
+                    "tool":  "Sprite Fusion Pixel Snapper official WASM",
+                    "input":  "C:\\Users\\kahhe\\.gemini\\antigravity\\brain\\ebd82a0a-da0e-4d2b-a520-c8ec150fab53\\scratch\\upgrade-icons-preview\\sheet_a_nobg.png",
+                    "output":  "C:\\Users\\kahhe\\.gemini\\antigravity\\brain\\ebd82a0a-da0e-4d2b-a520-c8ec150fab53\\scratch\\upgrade-icons-preview\\sheet_a_snap_auto_32.png",
+                    "colors_limit":  32,
+                    "pixel_size_override":  null,
+                    "palette":  null,
+                    "width":  120,
+                    "height":  80,
+                    "worker_sha256":  "c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488",
+                    "wasm_sha256":  "f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d",
+                    "alpha_postprocessing":  "none; inspect output alpha separately"
+                },
+    "sheet_b":  {
+                    "tool":  "Sprite Fusion Pixel Snapper official WASM",
+                    "input":  "C:\\Users\\kahhe\\.gemini\\antigravity\\brain\\ebd82a0a-da0e-4d2b-a520-c8ec150fab53\\scratch\\upgrade-icons-preview\\sheet_b_nobg.png",
+                    "output":  "C:\\Users\\kahhe\\.gemini\\antigravity\\brain\\ebd82a0a-da0e-4d2b-a520-c8ec150fab53\\scratch\\upgrade-icons-preview\\sheet_b_snap_auto_32.png",
+                    "colors_limit":  32,
+                    "pixel_size_override":  null,
+                    "palette":  null,
+                    "width":  90,
+                    "height":  60,
+                    "worker_sha256":  "c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488",
+                    "wasm_sha256":  "f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d",
+                    "alpha_postprocessing":  "none; inspect output alpha separately"
+                }
+}

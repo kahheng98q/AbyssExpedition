@@ -30,6 +30,7 @@ var deadline: int = 0
 var aim: Vector2 = Vector2.RIGHT
 var parent_id: int = -1
 var dead_at: int = -1
+var last_hit_dir: Vector2 = Vector2.RIGHT # presentation only
 var run
 
 func setup(content: Resource, identity: int, expedition, hero_role: bool = false, boss_role: bool = false) -> void:
@@ -49,4 +50,6 @@ func setup(content: Resource, identity: int, expedition, hero_role: bool = false
 	if boss_role: resistant = true
 
 func visual() -> VisualSet:
+	if is_hero and definition.visual_set != null and definition.visual_set.sprite_sheet != null:
+		return definition.visual_set
 	return profession.visual_set if is_hero else definition.visual_set

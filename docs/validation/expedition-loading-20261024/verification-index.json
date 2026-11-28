@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-24",
+  "engine": "4.5.stable.official.876b29033",
+  "files": [
+    {
+      "path": "scripts/core/app_router.gd",
+      "sha256": "9ec93570bbd9f56ee87e7377c6b244d53c9914a95a93c30b76c154da6966c8be"
+    },
+    {
+      "path": "scripts/ui/expedition_loading.gd",
+      "sha256": "0c5ca9195dec7bc9c73c10a01e6014a293789ea82362b3c9831c4593332ef23b"
+    },
+    {
+      "path": "scripts/debug/debug_panel.gd",
+      "sha256": "d7b4f10f20b00c90cb50101361fa5a548068080ed7c00738a30a5b5b0432bcb5"
+    },
+    {
+      "path": "tests/integration/test_expedition_loading.gd",
+      "sha256": "be4a73df011aaa0ca7fea03125515bf6e37d32ad644100b6cfa23a61a5f0a405"
+    },
+    {
+      "path": "tests/expedition_loading_graphical_check.gd",
+      "sha256": "3dff10cdd00a2e62a8f8e587559a90198ab34e83743112b2ded0720d2beb5966"
+    },
+    {
+      "path": "tests/startup_timing_check.gd",
+      "sha256": "5ec6e05ddd1cbd04a77bf4e62c097e4887a62f2dd518183770b073b3e3079d87"
+    },
+    {
+      "path": "tools/run_validation.ps1",
+      "sha256": "d9426096816f985f735400a6f93d480857a019700fe53a636853b9127cc169c5"
+    },
+    {
+      "path": "builds/windows/expedition-loading-20261024/AbyssExpedition-debug.exe",
+      "sha256": "fec055097596468ac8270c4a7eae048d5927d88aedddb15a5089ae18f651a07c"
+    },
+    {
+      "path": "builds/windows/expedition-loading-20261024/AbyssExpedition.exe",
+      "sha256": "2fa7b97d8b287d4b9a68193ff47e5a03f37fa5ba8c8603db8632eafdfe0a9907"
+    }
+  ]
+}

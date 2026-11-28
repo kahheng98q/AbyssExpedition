@@ -13,12 +13,20 @@ var settled_generations: Dictionary = {}
 var debug_panel
 var focus_token: int = -1
 var window_focused: bool = true
+var focus_synced: bool = false
+var loading_page
+var launch_serial: int = 0
+var loading_pause: int = -1
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().auto_accept_quit = false
-	# Headless has no physical window; graphical sessions use actual initial focus.
-	window_focused = DisplayServer.get_name() == "headless" or get_window().has_focus()
+	# Headless has no physical window; graphical sessions track actual window + app focus.
+	var win = get_window()
+	window_focused = DisplayServer.get_name() == "headless" or (win != null and win.has_focus())
+	if DisplayServer.get_name() != "headless" and win != null:
+		win.focus_entered.connect(_on_window_focus_entered)
+		win.focus_exited.connect(_on_window_focus_exited)
 	configure_input()
 	configure_theme()
 	if not catalog.load_all():
@@ -44,16 +52,7 @@ func initialize_debug_ui() -> void:
 	add_child(debug_panel)
 
 func configure_theme() -> void:
-	var theme = Theme.new()
-	theme.default_font_size = 12
-	for state in ["normal", "hover", "pressed", "focus"]:
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(0.1, 0.19, 0.23) if state == "normal" else Color(0.17, 0.31, 0.35)
-		box.border_color = Color(0.58, 0.93, 0.86) if state == "focus" else Color(0.28, 0.5, 0.52)
-		box.set_border_width_all(2 if state == "focus" else 1)
-		box.content_margin_top = 5
-		box.content_margin_bottom = 5
-		theme.set_stylebox(state, "Button", box)
+	var theme := UITheme.make_game_theme()
 	screen_host.theme = theme
 	modal_host.theme = theme
 
@@ -80,7 +79,8 @@ func clear_host(host: Node) -> void:
 		host.remove_child(child)
 		child.queue_free()
 
-func leave_run() -> void:
+func leave_run(preserve_loading: bool = false) -> void:
+	if not preserve_loading: cancel_launch()
 	# Disconnect audio before debug cleanup can release a token and drain its FIFO.
 	if is_instance_valid(run) and is_instance_valid(run.combat_audio): run.combat_audio.shutdown()
 	if is_instance_valid(debug_panel): debug_panel.on_run_exit()
@@ -110,6 +110,7 @@ func show_guild() -> void:
 	screen.payload = writer.payload.duplicate(true)
 	screen.expedition_requested.connect(func(): call_deferred("show_selection"))
 	screen.roster_requested.connect(func(): call_deferred("show_roster"))
+	screen.collection_requested.connect(func(): call_deferred("show_roster", true))
 	screen.recruitment_requested.connect(func(): call_deferred("show_recruitment"))
 	screen.quit_requested.connect(quit_game)
 	screen_host.add_child(screen)
@@ -119,6 +120,7 @@ func show_recruitment() -> void:
 	leave_run()
 	clear_host(screen_host)
 	var screen = catalog.scene("recruitment").instantiate()
+	screen.catalog = catalog
 	screen.payload = writer.payload.duplicate(true)
 	var revision = writer.revision()
 	var operation = writer.operation_id()
@@ -153,7 +155,7 @@ func show_selection() -> void:
 	screen.selected = StringName(writer.payload.active)
 	screen.saved_seed = int(writer.payload.seed)
 	screen.roster_requested.connect(func(): call_deferred("show_roster"))
-	screen.start_requested.connect(func(hero_id, seed_value): call_deferred("mount_run", RunStartSnapshot.new(seed_value, hero_id)))
+	screen.start_requested.connect(func(hero_id, seed_value): request_run(RunStartSnapshot.new(seed_value, hero_id)))
 	screen.back_requested.connect(func(): call_deferred("show_menu"))
 	screen_host.add_child(screen)
 
@@ -165,7 +167,61 @@ func mount_run(snapshot: RunStartSnapshot) -> void:
 	var selection = RosterService.selection(writer.payload, String(snapshot.hero_id), writer.payload.companions.filter(func(id): return id != String(snapshot.hero_id)), snapshot.seed_value)
 	commit_action(selection, {"kind": "selection"}, func(): mount_saved_run(snapshot.seed_value))
 
-func show_roster() -> void:
+func cancel_launch() -> void:
+	launch_serial += 1
+	if loading_pause >= 0 and is_instance_valid(run): run.pause.release(loading_pause, "app-loading")
+	loading_pause = -1
+	if is_instance_valid(loading_page):
+		remove_child(loading_page)
+		loading_page.queue_free()
+	loading_page = null
+
+func launch_is_current(serial: int) -> bool:
+	return is_inside_tree() and serial == launch_serial and is_instance_valid(loading_page)
+
+func show_loading_frame() -> void:
+	# process_frame alone runs before drawing. Guarantee a submitted loading frame
+	# before synchronous durable I/O / scene setup; headless has no render signal.
+	await get_tree().process_frame
+	if DisplayServer.get_name() != "headless": await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+
+func request_run(snapshot: RunStartSnapshot) -> void:
+	if is_instance_valid(loading_page) or writer.state != "ready": return
+	if not RecruitmentHistory.awaiting(writer.payload).is_empty():
+		show_recruitment()
+		return
+	loading_page = preload("res://scripts/ui/expedition_loading.gd").new()
+	add_child(loading_page)
+	launch_serial += 1
+	var serial = launch_serial
+	await show_loading_frame()
+	if not launch_is_current(serial): return
+	var selection = RosterService.selection(writer.payload, String(snapshot.hero_id), writer.payload.companions.filter(func(id): return id != String(snapshot.hero_id)), snapshot.seed_value)
+	# The durable transaction and its frozen retry remain owned by SaveCoordinator.
+	commit_action(selection, {"kind": "selection"}, func(): prepare_saved_run(snapshot.seed_value))
+
+func prepare_saved_run(seed_value: int) -> void:
+	# Also used after Save Error -> Retry; don't repeat the committed transaction.
+	if not is_instance_valid(loading_page):
+		loading_page = preload("res://scripts/ui/expedition_loading.gd").new()
+		add_child(loading_page)
+		launch_serial += 1
+	var serial = launch_serial
+	loading_page.set_stage(1)
+	await show_loading_frame()
+	if not launch_is_current(serial): return
+	mount_saved_run(seed_value, true)
+	if not launch_is_current(serial): return
+	if not is_instance_valid(run):
+		cancel_launch()
+		return
+	loading_pause = run.pause.acquire("loading", "app-loading")
+	loading_page.set_stage(2)
+	await show_loading_frame()
+	if launch_is_current(serial): cancel_launch()
+
+func show_roster(collection_mode: bool = false) -> void:
 	if writer.state != "ready": return
 	if not RecruitmentHistory.awaiting(writer.payload).is_empty():
 		show_recruitment()
@@ -173,6 +229,7 @@ func show_roster() -> void:
 	leave_run()
 	clear_host(screen_host)
 	var screen = catalog.scene("roster").instantiate()
+	screen.collection_mode = collection_mode
 	screen.catalog = catalog
 	screen.payload = writer.payload.duplicate(true)
 	screen.confirmed.connect(func(active, companions):
@@ -197,13 +254,13 @@ func show_promotion(hero_id: String) -> void:
 	screen.canceled.connect(func(): call_deferred("show_roster"))
 	screen_host.add_child(screen)
 
-func mount_saved_run(seed_value: int) -> void:
+func mount_saved_run(seed_value: int, preserve_loading: bool = false) -> void:
 	if writer.state != "ready": return
 	if not RecruitmentHistory.awaiting(writer.payload).is_empty():
 		show_recruitment()
 		return
 	var snapshot = RosterService.snapshot(writer.payload, seed_value)
-	leave_run()
+	leave_run(preserve_loading)
 	clear_host(screen_host)
 	generation += 1
 	last_snapshot = snapshot
@@ -221,18 +278,37 @@ func mount_saved_run(seed_value: int) -> void:
 	set_window_focused(window_focused)
 
 func _process(_delta: float) -> void:
+	if not focus_synced and DisplayServer.get_name() != "headless":
+		var win = get_window()
+		if win != null and win.has_focus():
+			set_window_focused(true)
 	if is_instance_valid(run): get_tree().paused = run.phase != "active" or run.pause.is_blocked()
 
 func show_choice(identity: int, options: Array, expected_generation: int = -1) -> void:
 	if expected_generation >= 0 and expected_generation != generation: return
 	if not is_instance_valid(run) or run.phase != "active": return
 	if identity != run.choices.offer_id or options != run.choices.offer or options.is_empty(): return
+	var mounted_identity = ProgressionProjection.choice_identity(run, &"upgrade")
+	if modal_host.get_child_count() == 1:
+		var current_screen = modal_host.get_child(0)
+		if current_screen.get_meta("choice_identity", {}) == mounted_identity:
+			current_screen.refresh_context()
+			return
 	clear_host(modal_host)
 	var screen = catalog.scene("level_up").instantiate()
 	screen.run = run
 	screen.identity = identity
-	screen.options = options
-	screen.confirmed.connect(func(offer_id, upgrade_id): run.choices.confirm(run, offer_id, upgrade_id))
+	screen.options = options.duplicate()
+	screen.view_identity = mounted_identity.duplicate(true)
+	screen.set_meta("choice_identity", mounted_identity)
+	var mounted_run = run
+	var mounted_generation = generation
+	screen.confirmed.connect(func(offer_id, upgrade_id):
+		if generation != mounted_generation or not is_instance_valid(mounted_run) or run != mounted_run: return
+		if not ProgressionProjection.current(mounted_identity, mounted_run) or offer_id != mounted_identity.offer_id or not mounted_identity.options.has(upgrade_id):
+			screen.reject_submission("Choice changed / inspect the current offer.")
+			return
+		if not mounted_run.choices.confirm(mounted_run, offer_id, upgrade_id): screen.reject_submission("Choice rejected / try the current offer."))
 	modal_host.add_child(screen)
 	run.combat_audio.present_level(run.generation, identity)
 	if is_instance_valid(debug_panel): debug_panel.capture_focus()
@@ -241,20 +317,30 @@ func show_run_promotion(identity: int, hero_id: String, expected_generation: int
 	if expected_generation >= 0 and expected_generation != generation: return
 	if not is_instance_valid(run) or run.phase != "active": return
 	if run.choices.promotion_token < 0 or identity != run.choices.promotion_id or hero_id != run.choices.promotion_hero: return
+	var mounted_identity = ProgressionProjection.choice_identity(run, &"promotion")
+	if modal_host.get_child_count() == 1:
+		var current_screen = modal_host.get_child(0)
+		if current_screen.get_meta("choice_identity", {}) == mounted_identity:
+			if current_screen.selected != "": current_screen.select_branch(current_screen.selected)
+			return
 	clear_host(modal_host)
 	var screen = catalog.scene("promotion").instantiate()
 	screen.catalog = catalog
 	screen.run = run
 	screen.hero_id = hero_id
 	screen.revision = identity
+	screen.set_meta("choice_identity", mounted_identity)
 	if is_instance_valid(debug_panel): screen.host_overlay = debug_panel.overlay
 	var mounted_run = run
 	var mounted_generation = generation
 	screen.confirmed.connect(func(id, branch, nonce):
 		if generation == mounted_generation and is_instance_valid(mounted_run) and run == mounted_run:
-			mounted_run.choices.confirm_promotion(mounted_run, nonce, id, branch))
+			if not ProgressionProjection.current(mounted_identity, mounted_run) or nonce != mounted_identity.offer_id or id != mounted_identity.member_id or not mounted_identity.options.has(StringName(branch)): return
+			if not mounted_run.choices.confirm_promotion(mounted_run, nonce, id, branch):
+				screen.submitted = false
+				screen.select_branch(branch))
 	screen.canceled.connect(func():
-		if generation == mounted_generation and is_instance_valid(mounted_run) and run == mounted_run:
+		if generation == mounted_generation and is_instance_valid(mounted_run) and run == mounted_run and ProgressionProjection.current(mounted_identity, mounted_run):
 			mounted_run.choices.cancel_promotion(mounted_run, identity))
 	modal_host.add_child(screen)
 	if is_instance_valid(debug_panel): debug_panel.capture_focus()
@@ -326,8 +412,8 @@ func display_results(summary: Dictionary) -> void:
 	clear_host(screen_host)
 	var screen = catalog.scene("run_results").instantiate()
 	screen.summary = summary
-	screen.retry_requested.connect(func(): call_deferred("mount_run", RunStartSnapshot.new(last_snapshot.seed_value, last_snapshot.hero_id)))
-	screen.new_requested.connect(func(): call_deferred("mount_run", RunStartSnapshot.new(randi_range(0, 2147483647), last_snapshot.hero_id)))
+	screen.retry_requested.connect(func(): request_run(RunStartSnapshot.new(last_snapshot.seed_value, last_snapshot.hero_id)))
+	screen.new_requested.connect(func(): request_run(RunStartSnapshot.new(randi_range(0, 2147483647), last_snapshot.hero_id)))
 	screen.selection_requested.connect(func(): call_deferred("show_guild"))
 	screen_host.add_child(screen)
 
@@ -357,6 +443,7 @@ func show_save_error() -> void:
 	screen_host.add_child(screen)
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if is_instance_valid(loading_page): return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
 		if is_instance_valid(run) and run.phase == "active" and not run.pause.is_blocked():
 			var token = run.pause.acquire("summary", "abyss-summary")
@@ -386,6 +473,7 @@ func settle_before_close() -> void:
 		show_results(run.summary, generation)
 
 func quit_game() -> void:
+	cancel_launch()
 	settle_before_close()
 	if not writer.pending_bytes.is_empty():
 		var dialog = ConfirmationDialog.new()
@@ -401,10 +489,17 @@ func quit_game() -> void:
 	get_tree().quit()
 
 func _exit_tree() -> void:
+	var win = get_window()
+	if win != null:
+		if win.focus_entered.is_connected(_on_window_focus_entered):
+			win.focus_entered.disconnect(_on_window_focus_entered)
+		if win.focus_exited.is_connected(_on_window_focus_exited):
+			win.focus_exited.disconnect(_on_window_focus_exited)
 	if is_instance_valid(debug_panel): debug_panel.shutdown()
 	writer.close()
 
 func set_window_focused(focused: bool) -> void:
+	focus_synced = true
 	window_focused = focused
 	if not is_instance_valid(run) or run.phase != "active":
 		focus_token = -1
@@ -415,7 +510,15 @@ func set_window_focused(focused: bool) -> void:
 		run.pause.release(focus_token, "app-focus")
 		focus_token = -1
 
+func _on_window_focus_entered() -> void:
+	set_window_focused(true)
+
+func _on_window_focus_exited() -> void:
+	set_window_focused(false)
+
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT: set_window_focused(false)
-	elif what == NOTIFICATION_APPLICATION_FOCUS_IN: set_window_focused(true)
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		set_window_focused(false)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+		set_window_focused(true)
 	if what == NOTIFICATION_WM_CLOSE_REQUEST: quit_game()

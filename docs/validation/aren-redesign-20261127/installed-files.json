@@ -1,0 +1,58 @@
+[
+  {
+    "path": "data/characters/aren.tres",
+    "sha256": "7e48da8bdb320b8cab117fc3eea4c1b02029ce9ed82d6318553151944a526b61"
+  },
+  {
+    "path": "scripts/data/visual_set.gd",
+    "sha256": "55317b35884d01c8d0fba185cf4787700456e4bdbb620efdd8598ebddac871b9"
+  },
+  {
+    "path": "scripts/combat/pixel_actor_presentation.gd",
+    "sha256": "ab6c659a726dd2002ff3590ba67c52c4fff6573d0c3dd5ffe9895b9391aaaad0"
+  },
+  {
+    "path": "tools/bake_aren_art.gd",
+    "sha256": "60391240bfb6cce7606b820944324a3718d5724f8891582aee4a3d65d15a4433"
+  },
+  {
+    "path": "assets/actors/aren-pixelsnapper-source.png",
+    "sha256": "fd56361235fb48d509ab1576752c905a0b5096e88605055d9abecfc65ded83a1"
+  },
+  {
+    "path": "assets/actors/aren-atlas.png",
+    "sha256": "a49c29c859e40865d9fe00f546ff4ae1dcd9546ce55a73ee97bef943975fc48b"
+  },
+  {
+    "path": "assets/actors/aren-dual-atlas.png",
+    "sha256": "a35584aab44beacf0ab0429f6533eb933aa21d162db4575f64c0b8b1d0fa1c2f"
+  },
+  {
+    "path": "assets/actors/aren-long-atlas.png",
+    "sha256": "fc74b1d0e3e737692de0389d4896c58e7bc0677d49a488b41ebcaa9d9c817f3b"
+  },
+  {
+    "path": "assets/actors/aren-portrait.png",
+    "sha256": "48121f373d3114bfc2fabfe9c881045a0e3be33500235d4d85ba62068d054820"
+  },
+  {
+    "path": "tests/integration/test_aren_pixel_art.gd",
+    "sha256": "a14186878ccd5b0d99d61304024a6793f09956539573c91def65aa90f88fec6f"
+  },
+  {
+    "path": "tests/aren_pixel_graphical_check.gd",
+    "sha256": "56da4a2b8e59bb22419c5a8dad1e6feefb839c0879a0e02f78131090db48d6f8"
+  },
+  {
+    "path": "tests/run_tests.gd",
+    "sha256": "02c4cae4656efa3ba6c365ca6870bf05765c9775b34019c75030b2ffb9f6b7f4"
+  },
+  {
+    "path": "tests/script_manifest.gd",
+    "sha256": "2cea2f0984bf4e2e33685cacb48eed9db16fea9ca48afc4f22d011e0cd35f728"
+  },
+  {
+    "path": "Play Debug.cmd",
+    "sha256": "659d827e424b6121ed145efe403065598e91f9305e351e29ad92cde466894d62"
+  }
+]

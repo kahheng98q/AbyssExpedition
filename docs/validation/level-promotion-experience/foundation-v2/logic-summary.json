@@ -1,0 +1,86 @@
+{
+  "suites": [
+    {
+      "suite": "abilities",
+      "assertions": 682,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "combat_audio",
+      "assertions": 231,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "combat_feedback",
+      "assertions": 32,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "debug_panel",
+      "assertions": 140,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "integration_m2",
+      "assertions": 97,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "pacing",
+      "assertions": 338,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "persistence",
+      "assertions": 343,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "progression_polish",
+      "assertions": 45,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "replay",
+      "assertions": 70,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "run_promotion",
+      "assertions": 157,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "unit",
+      "assertions": 751,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "assertions": 2886,
+  "changed_against_frozen_source": [
+    "scripts/core/app_router.gd",
+    "scripts/progression/upgrade_effects.gd",
+    "scripts/ui/level_up.gd",
+    "tests/integration/test_progression_polish.gd",
+    "tests/run_tests.gd",
+    "tests/script_manifest.gd",
+    "tests/unit/test_configured_upgrades.gd",
+    "tests/unit/test_run_upgrades.gd",
+    "tools/m2_release_graphical.gd"
+  ],
+  "runtime_additions": [
+    "scripts/progression/progression_projection.gd"
+  ],
+  "graphical_wrapper": "exit 0; source graphics and four ten-cycle native-clock modes passed"
+}

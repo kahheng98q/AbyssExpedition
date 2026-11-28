@@ -1,0 +1,6 @@
+{
+  "source_archive": "builds\\baselines\\007-level-promotion-experience\\source.zip",
+  "source_path": "scripts/progression/upgrade_effects.gd",
+  "original_sha256": "58d02844eb43054c3dc8f631b8f6d214d05a16d632e68bb64e20dd25862d68e0",
+  "transformation": "remove class_name only to load alongside production; no calculation changes"
+}

@@ -1,5 +1,9 @@
 # Milestone 1 development
 
+## 007 任务分解 — 2026-10-26
+
+按[007设计计划](../specs/007-level-promotion-experience/plan.md)生成[68项未执行任务](../specs/007-level-promotion-experience/tasks.md)：Setup 5、Foundation 7、US1 13、US2 16、US3 15、最终验收12；12项标记可并行。包含改前源码与导出冻结、纯投影与身份保护、三故事独立测试、每阶段Godot及文档检查点、单奖励声部、真实倍速与Debug/Release探针、逐种子性能对照和五人验收。US1为首个切片；完整MVP必须覆盖三个故事。仅更新文档并完成格式、编号、标签、需求覆盖与离线链接静态检查；未捕获基线，未运行游戏、导出、性能或人工测试。原有历史证据和开放门槛保留。见[任务生成检查](validation/level-promotion-experience/task-generation-20261026.md)。
+
 ## 003 任务分解 — 2026-10-21
 
 已按[剑系转职设计](../specs/003-sword-promotion-identity/plan.md)生成[54项未执行任务](../specs/003-sword-promotion-identity/tasks.md)：Setup 4、Foundation 8、US1 11、US2 9、US3 12、最终验收10。包含自然九局硬门槛、改前版本冻结、固定玩法投影正负例、三故事独立测试、每阶段Godot／文档检查点及真实Debug／Release回归。后续按用户批准修订I1／U1／A1：逻辑注入时钟＋独立真实播放150／180秒预算、性能12窗分支与实际治疗／渲染守卫、灰度12段独立判分；54项编号和未执行状态保留。自然九局仍待人工验收，代码与美术未实施；002其他开放项及需求质量清单未改勾选。仅做文档静态校验，未运行游戏、导出、人工或性能测试。见[生成检查记录](validation/sword-promotion-identity/task-generation-20261021.md)、[分析修订记录](validation/sword-promotion-identity/analysis-remediation-20261021.md)。
@@ -242,3 +246,59 @@ T049／T057候选Release实际采样有效但失败预算：30＋120主动秒／
 
 
 004最终核心检查：17组共10,152断言分批通过；源码／Debug／Release转职36／36／30、剑系720／720／699、DEV源码及Debug116、实际Release拒绝41项通过。新构建`builds/windows/run-level-promotion/final-v9/`可运行。完整命令退出1：末尾长时钟探针提前退出并有资源清理错误，另DEV1×失焦到期；T016仍开放。自然Lv15／人工／本版性能T018未验，seed101自动通关只到Lv10–11，未擅改经验曲线。原003证据不变；[全部命令／失败／限制](validation/run-level-promotion/results.md)。
+
+## 005 Guild Hub · 2026-10-22
+用户授权范围为公会表现层重制。[规格与任务](../specs/005-guild-hub/spec.md)、
+[设计研究](visual-design/guild-hub.md)、[实际验证与前后截图](validation/guild-hub-20261022/results.md)。
+公会、编队、招募、出征准备使用scoped Theme、HeroCard、GuildScreen；
+App只增加Collection路由和向招募传入只读catalog。业务服务／存档格式／战斗不改。
+旧文字操作被人物卡、聚焦详情、固定底部操作替代；DEV仍属App。
+运行 Play Debug.cmd 查看源码。测试数据全部使用user://tests/隔离档。
+
+005最终验证：八组按最新日志8,323项通过；新公会三尺寸354项、原M3图形、
+源码DEV116项通过。新Debug/Release构建完成，实际启动均被Windows
+Application Control 4551阻挡，不计导出运行/实际release拒绝通过。
+最终文件与hash见guild-hub-20261022/verification-index.json；Play Debug.cmd源码可运行。
+
+## 006 · In-run progression presentation · 2026-10-22
+Card-based upgrades and compact side-by-side promotion choices reuse the existing services. Category/rank badges are presentation only: the upgrade catalog has no random rarity. Confirmed progression emits an accepted-only signal consumed by bounded world effects, the build rack and one original synthesized ChoiceSFX voice. Short UI fades ignore battle speed; world feedback follows the active run clock. Original sword demo and DEV lifecycle remain. No save, RNG or gameplay balance changes.
+
+Play current source via Play Debug.cmd; upgrades: click/arrows+Enter/1–3, promotion: 1/2 preview then confirm or Later/HUD reopen. Implementation and observed problems: [Game Polish report](visual-design/progression-polish.md). Exact executed checks, screenshots, failed iterations and limitations: [006 results](validation/progression-polish-20261022/results.md). Human listening, natural-run enjoyment and reference performance remain pending.
+
+2026-10-23 review: complete 18-suite regression recorded 10,188 passing assertions; final polish logic 31, graphical choices 297 and original sword geometry 720 passed. DEV logic 140 / source graphics 116 and four real-clock modes passed. Debug and Release built, but exported startup returned Windows 4551; exported graphical/release-denial checks are not passes. Actual before/after images, failed iterations, presentation diagnostics and sustained benchmark results are retained in the evidence directory.
+
+## 出征加载反馈 · 2026-10-24
+Start / Retry / New Expedition 通过 App.request_run 先显示加载页，再执行原 SaveCoordinator 事务和同步场景建立；不使用假百分比或强制定时延迟。加载首帧后才保存，准备帧后才释放独立 loading pause。序列号使导航／DEV中断后的旧请求失效；存档失败沿用原冻结动作Retry。原内部 mount_run / mount_saved_run 保持同步，开发沙盒入口仍为App单实例。
+
+本机未复现多秒卡死。修改前图形场景建立16.318ms，保存6.318ms；App初始化约815ms。已执行662项相关回归、新加载三窗口36项、原DEV图形116项；导出与完整门禁结果、首次夹具失败、截图、命令和人工复测边界见[本轮证据](validation/expedition-loading-20261024/results.md)。没有更改存档格式、游戏数值、种子、历史性能结论或Play Debug.cmd源码入口。
+
+本轮最终：完整源码Graphical命令退出0，四组原生长时钟通过；新Debug/Release加载三窗口分别36／34项通过，导出DEV图形116与Release拒绝41项通过。多秒停顿未复现，人工复测仍开放。
+
+## 007 升级与转职体验 · 2026-10-26
+
+执行speckit-implement的基线阶段：requirements清单16/16通过，无extensions.yml；先冻结533个source/content/fixture/tool文件与固定4.5引擎、模板身份，再生成当前源码的新Debug/Release。没有修改运行时实现或数值；project.godot的4.7标记保留，4.5 import/parse/content实际通过。现有ignore覆盖本技术栈，无新增依赖。
+
+11组相关回归共2,452项通过（包含debug_panel）；源码升级297、剑系720、DEV116及新导出DEV/实际Release拒绝检查通过。真实时钟九模式已通过，最终退出状态以[基线结果](validation/level-promotion-experience/baseline/results.md)为准。配对capture协议与五人任务已冻结；DummyAudio不计听感，参考机身份、自然Lv15及新旧性能仍待验。[接口审计与验收地图](validation/level-promotion-experience/acceptance.md)。
+
+007 Foundation完成：T006–T012。纯计算保持原stack/effect顺序与逐项浮点结果；临时快照不写save/RNG；AppRouter固定mounted run/generation/choice/token/options并复用同屏。Red缺失接口2项、identity3项与首次JSON尾数4项失败保留；归档原代码binary-exact对照通过。最终11组2,886项、源码图形和四模式真实十轮通过，整条命令退出0。[Foundation证据](validation/level-promotion-experience/foundation-v2/results.md)。本阶段无新导出；US1–US3、真人与参考机性能开放。
+
+
+## 2026-11-27 · Neris 可玩切片
+
+按用户明确授权完成008：32px/13色/88帧精灵、可选VisualSet图集路径、免费归属原子增量授予、弓手双分支与同伴。保留007与其他原功能，修正七人公会卡宽并使用整数头像缩放。12组25,806项通过，Neris真实图形25项、原DEV/F9图形116项通过；scene_smoke原167项中1项失败，在未改副本同样复现（升级页Details按钮计数）。未导出新EXE，人工与性能待验。[完整证据](validation/neris-20261127/results.md)。
+
+
+## 2026-11-27 · Neris参考图对齐
+
+依用户附图重画尖帽/深蓝长披风/双肩浅甲/弓与腰灯，32×48原生18色88帧，头像32px裁切。VisualSet加入框尺寸配置，保留原脚底锚点，头顶标记随高度调整；实际碰撞、攻击和技能/存档未改。5组2,465项通过；Neris真实图形25项及DEV116项通过，人工/自然整局/性能/新导出未执行。[当前证据](validation/neris-reference-20261127/results.md)。
+
+
+## 2026-11-27 · Pixel Snapper原稿接入
+
+依用户“proceed apply to code”恢复游戏修改：原稿逐像素保留，统一96px透明帧格、88帧基础切片动画、32px面部头像；新增可选标记留白和仅绘制箭矢高度，逻辑发射/伤害不变。6组2,708项、Neris实机25项通过，原DEV最终116项通过（首次5失败保留）；replay旧基线6失败在未改副本同样复现，未篡改黄金记录。未导出新EXE，人工/自然完整局/性能待验。[完整证据](validation/neris-pixelsnapper-20261127/results.md)。
+
+## 2026-11-27 · Aren 原稿重设计
+
+用户在独立预览后明确授权接入009。保留原生307×102/22色/二值alpha四向PNG，不缩放基础外观；专用baker生成96px/88帧基础切片动画、面部头像及同源双剑／长剑。VisualSet增加可选职业贴图映射，现有Aren Resource接线；属性、判定、被动、角色数与档案不变，Neris及其他角色回退路径保留。
+
+相关8组3,307项与Aren首轮真实图形37项通过；旧007回放6项trace失败在改动前复现。最终资产327项、Aren图形37项、原DEV图形116项及四模式真实十轮均通过；完整结果见[009记录](validation/aren-redesign-20261127/results.md)，不以此段替代日志。未新导出EXE；原有完整人工／性能缺口保留。Play Debug.cmd仍启动当前源码。

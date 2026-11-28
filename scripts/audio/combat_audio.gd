@@ -10,6 +10,10 @@ var disposed: bool = true
 var _enabled: bool = true
 var allocator: VoiceAllocator = VoiceAllocator.new()
 var players: Array[AudioStreamPlayer] = []
+const PITCH_CYCLE = [0.94, 0.98, 1.02, 1.06, 0.96, 1.04, 1.00]
+var _pitch_step: int = 0
+var _kill_streak: int = 0
+var _last_kill_tick: int = -100
 var last_level_offer_id: int = -1
 var upgrade_fifo: Array[int] = []
 var enabled: bool:
@@ -86,6 +90,18 @@ func start_player(index: int, cue: String, companion: bool = false) -> void:
 	player.stream = definition.cues[cue].stream
 	player.bus = definition.cues[cue].bus
 	player.volume_db = definition.cues[cue].gain_db + (definition.companion_attack_offset_db if companion else 0.0)
+	# Presentation-only pitch variety: deterministic cycle, no gameplay RNG.
+	var pitch: float = 1.0
+	if cue == "kill":
+		var tick: int = run.clock.tick if is_instance_valid(run) else 0
+		if tick - _last_kill_tick <= 28: _kill_streak = mini(_kill_streak + 1, 8)
+		else: _kill_streak = 0
+		_last_kill_tick = tick
+		pitch = 1.0 + _kill_streak * 0.03
+	elif cue == "hit" or cue.begins_with("attack_"):
+		_pitch_step += 1
+		pitch = PITCH_CYCLE[_pitch_step % PITCH_CYCLE.size()]
+	player.pitch_scale = pitch
 	player.play()
 	cue_started.emit(cue,index)
 
@@ -115,6 +131,9 @@ func stop_players() -> void:
 		player.stream_paused = false
 		player.stream = null
 	allocator.reset()
+	_pitch_step = 0
+	_kill_streak = 0
+	_last_kill_tick = -100
 
 func shutdown() -> void:
 	disposed = true

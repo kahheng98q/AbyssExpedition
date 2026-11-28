@@ -1,6 +1,7 @@
 extends "res://scripts/ui/screen.gd"
 
 const SwordPreview = preload("res://scripts/ui/promotion_preview.gd")
+const RangedPreview = preload("res://scripts/ui/branch_preview.gd")
 
 signal confirmed(hero: String, branch: String, revision: int)
 signal canceled
@@ -15,67 +16,106 @@ var confirm_button: Button
 var submitted: bool = false
 var branch_previews: Dictionary = {}
 var host_overlay: Control
+var branch_buttons: Dictionary = {}
+var cancel_button: Button
 
 func _ready() -> void:
-	build_scroll(590)
-	column.add_theme_constant_override("separation", 3)
-	label("PROMOTE " + hero_id.to_upper(), 22)
-	label("This run only / RUN Lv15 / no materials" if run != null else "Branch gallery / promote in combat at RUN Lv15", 11)
-	var why = eligibility_reason()
-	label("Ready to promote" if why == "" else why, 12, Color(1, 0.8, 0.4))
-	label("Retains " + String(catalog.characters[StringName(hero_id)].passive.id).capitalize(), 11)
+	build_scroll(576) # Keep the protected DEV corner clear, even at integer scaling.
+	column.add_theme_constant_override("separation", 2)
+	var hero_def = catalog.characters[StringName(hero_id)]
+	var title = label(("Ascension · " if run != null else "Class Paths · ") + hero_def.display_name, 22, ProgressionStyle.GOLD)
+	UITheme.style_title(title, 22, ProgressionStyle.GOLD)
+	ProgressionStyle.appear(title)
 	var base = catalog.professions[StringName(ProfileData.BASES[hero_id])]
-	var sword_row: HBoxContainer
-	if base.id == &"swordsman":
-		label("演示 · 示例数值 · 节奏示意", 10)
-		sword_row = HBoxContainer.new()
-		sword_row.add_theme_constant_override("separation", 8)
-		column.add_child(sword_row)
+	var subtitle = label("RUN Lv15 · THIS RUN ONLY\n" + String(base.id).capitalize() + " · Choose your path", 10, UITheme.MUTED)
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var header = HBoxContainer.new()
+	column.remove_child(title)
+	column.remove_child(subtitle)
+	column.add_child(header)
+	header.add_child(title)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(subtitle)
+	var branches = HBoxContainer.new()
+	branches.add_theme_constant_override("separation", 10)
+	column.add_child(branches)
 	var initial_focus: Button
 	for branch in base.promotion_ids:
 		var p = catalog.professions[branch]
-		var row: Container
-		if sword_row != null:
-			row = VBoxContainer.new()
-			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			sword_row.add_child(row)
+		var row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 1)
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		branches.add_child(row)
+		var action = button(String(branch).capitalize(), select_branch.bind(String(branch)))
+		action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		action.tooltip_text = p.description + "\nRetains " + String(catalog.characters[StringName(hero_id)].passive.id).capitalize()
+		column.remove_child(action)
+		row.add_child(action)
+		branch_buttons[branch] = action
+		var role = Label.new()
+		role.text = ProgressionStyle.branch_role(p)
+		role.add_theme_font_size_override("font_size", 10)
+		role.add_theme_color_override("font_color", Color(p.visual_set.palette).lightened(0.3))
+		role.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		row.add_child(role)
+		if base.id == &"swordsman":
 			var visual = SwordPreview.new()
 			visual.setup(p, hero_id)
 			visual.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(visual)
 			branch_previews[branch] = visual
 		else:
-			row = HBoxContainer.new()
-			column.add_child(row)
-			var visual = Control.new()
-			visual.custom_minimum_size = Vector2(72, 58)
-			visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var visual = RangedPreview.new()
+			visual.setup(p, hero_def)
+			visual.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(visual)
-			var actor = catalog.scene("hero").instantiate()
-			actor.setup(catalog.characters[StringName(hero_id)], 0, {"clock": RunClock.new()}, true)
-			actor.profession = p
-			actor.position = Vector2(36, 30)
-			actor.scale = Vector2(2, 2)
-			visual.add_child(actor)
-			branch_previews[branch] = actor
-		var action = button(String(branch).capitalize() + " — " + p.description, func():
-			selected = String(branch)
-			preview.text = p.description + "\nHP %d · damage %d · reach %d" % [p.starting_stats.max_health, p.starting_stats.damage, p.starting_stats.reach]
-			confirm_button.disabled = eligibility_reason(selected) != "")
-		action.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		column.remove_child(action)
-		row.add_child(action)
+			branch_previews[branch] = visual
+		ProgressionStyle.appear(row, 0.05 if initial_focus != null else 0.0)
 		if initial_focus == null: initial_focus = action
-	preview = label("Choose a branch to preview. Fifth effects count fired attacks once.", 11)
+	preview = label("Choose a path · compare its ability and starting stats.\nYour passive and acquired upgrades stay with you.", 10)
+	preview.custom_minimum_size.y = 26
 	preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	confirm_button = button("Confirm branch / this run only", submit)
+	confirm_button = button("Choose a branch above", submit, true)
 	confirm_button.disabled = true
-	button("Later / reopen from HUD" if run != null else "Back to roster", cancel)
+	cancel_button = button("Later / HUD" if run != null else "Back to roster", cancel)
+	var actions = HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	column.remove_child(confirm_button)
+	column.remove_child(cancel_button)
+	column.add_child(actions)
+	actions.add_child(confirm_button)
+	actions.add_child(cancel_button)
+	confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cancel_button.custom_minimum_size.x = 135
 	initial_focus.grab_focus()
 	if is_instance_valid(host_overlay):
 		host_overlay.visibility_changed.connect(update_occlusion)
 		update_occlusion()
+
+func select_branch(branch: String) -> void:
+	if submitted: return
+	selected = branch
+	var p = catalog.professions[StringName(branch)]
+	var base = catalog.professions[StringName(ProfileData.BASES[hero_id])]
+	preview.text = p.description + "\nBase stats: HP %.0f > %.0f · DMG %.0f > %.0f · Reach %.0f > %.0f" % [base.starting_stats.max_health, p.starting_stats.max_health, base.starting_stats.damage, p.starting_stats.damage, base.starting_stats.reach, p.starting_stats.reach]
+	var why = eligibility_reason(selected)
+	confirm_button.text = "Ascend as " + branch.capitalize() if why.is_empty() else "Preview only / RUN Lv15 in combat"
+	confirm_button.tooltip_text = why if not why.is_empty() else "This run only. Retains passive, upgrades and current HP ratio."
+	confirm_button.disabled = why != ""
+	for id in branch_buttons:
+		var action = branch_buttons[id]
+		var is_chosen: bool = String(id) == branch
+		action.add_theme_stylebox_override("normal", UITheme.panel_box("selected", 8, 5) if is_chosen else UITheme.panel_box("surface", 8, 5))
+		action.add_theme_color_override("font_color", ProgressionStyle.GOLD if is_chosen else ProgressionStyle.TEXT)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo or Time.get_ticks_msec() < armed_at: return
+	var index = event.keycode - KEY_1
+	var branches = catalog.professions[StringName(ProfileData.BASES[hero_id])].promotion_ids
+	if index >= 0 and index < branches.size():
+		get_viewport().set_input_as_handled()
+		select_branch(String(branches[index]))
+		confirm_button.grab_focus()
 
 func submit() -> void:
 	if submitted or selected.is_empty() or eligibility_reason(selected) != "": return

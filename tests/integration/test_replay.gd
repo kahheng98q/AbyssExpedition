@@ -37,6 +37,7 @@ func capture(t, seed_value: int, cosmetics: bool, owned: bool = false) -> Dictio
 	return result
 
 func run(t) -> void:
+	await progression_baseline(t)
 	var state = RunStartSnapshot.new(101, &"aren")
 	var protocol = ReplayTrace.new(state, "catalog-hash")
 	t.check(protocol.metadata.get("spawn_encoding", "") == "reservation-events-v2", "trace declares stable reservation lifecycle format")
@@ -123,3 +124,43 @@ func capture_movement(t, recorded = null) -> Dictionary:
 	Fixture.dispose(f)
 	await t.process_frame
 	return result
+
+func progression_baseline(t) -> void:
+	var baseline = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/progression_baseline.json"))
+	for row in baseline.seeds:
+		for cosmetics in [false, true]:
+			var payload = ProfileData.fresh()
+			payload.companions = ["lia", "milo"]
+			var f = Fixture.create_party(t, payload, int(row.seed))
+			var r = f.run
+			r.combat_audio.enabled = cosmetics
+			r.progression.pending = 10
+			r.progression.level = 2
+			r.choices.present(r)
+			for index in 10:
+				var chosen = r.choices.offer[0]
+				if cosmetics:
+					for id in r.choices.offer: ProgressionProjection.upgrade_view(r, id)
+					var page = r.catalog.scene("level_up").instantiate()
+					page.run = r
+					page.identity = r.choices.offer_id
+					page.options = r.choices.offer.duplicate()
+					t.root.add_child(page)
+					page.open_details(0)
+					page.close_details()
+					page.free()
+					r.combat_audio.present_level(r.generation, r.choices.offer_id)
+				t.check(r.choices.confirm(r, r.choices.offer_id, chosen), "007 baseline ordered upgrade commits")
+			r.progression.level = 15
+			r.choices.present(r)
+			for index in 3:
+				var id = r.choices.promotion_hero
+				var branch = r.catalog.characters[StringName(id)].base_profession.promotion_ids[0]
+				t.check(r.choices.confirm_promotion(r, r.choices.promotion_id, id, String(branch)), "007 baseline ordered member promotion commits")
+			var observer = preload("res://tests/fixtures/pacing_observer.gd").new()
+			observer.run = r
+			var digest = JSON.stringify(observer.final_state(), "", true, true).sha256_text()
+			t.check(digest == row.final_digest, "007 frozen full gameplay digest unchanged seed=%d cosmetics=%s actual=%s" % [row.seed, cosmetics, digest])
+			t.check(JSON.parse_string(JSON.stringify(r.trace.snapshot())) == row.trace, "007 frozen offers/ordered decisions/RNG trace unchanged")
+			Fixture.dispose(f)
+			await t.process_frame

@@ -1,0 +1,13 @@
+{
+  "tool": "Sprite Fusion Pixel Snapper official WASM",
+  "input": "C:\\Users\\kahhe\\.codex\\visualizations\\2026\\11\\27\\01a21b40-5de2-7681-9cfe-90d031bb3629\\arren-redesign\\arren-generated-source.png",
+  "output": "C:\\Users\\kahhe\\.codex\\visualizations\\2026\\11\\27\\01a21b40-5de2-7681-9cfe-90d031bb3629\\arren-redesign\\arren-snapper-auto24.png",
+  "colors_limit": 24,
+  "pixel_size_override": null,
+  "palette": null,
+  "width": 307,
+  "height": 102,
+  "worker_sha256": "c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488",
+  "wasm_sha256": "f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d",
+  "alpha_postprocessing": "none; inspect output alpha separately"
+}

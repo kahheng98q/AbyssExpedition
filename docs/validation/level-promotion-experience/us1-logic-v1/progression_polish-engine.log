@@ -1,0 +1,7 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/007-mount-2750954/
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/007-details-3025035/
+FAIL: 007 keyboard details inspects focused card
+FAIL: 007 keyboard close restores initiating card
+SUITE progression_polish: 15390 assertions; 2 failures; 0 skipped

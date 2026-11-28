@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=8 format=3]
 [ext_resource type="Script" path="res://scripts/data/enemy_definition.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/data/visual_set.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/skittering_brinejaw-sheet.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/skittering_brinejaw-corrupted-sheet.png" id="5"]
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
 max_health = 30.0
@@ -12,6 +14,11 @@ script = ExtResource("3")
 id = &"skittering_brinejaw_visual"
 silhouette = "crab"
 palette = Color(1, 0.48, 0.32, 1)
+sprite_sheet = ExtResource("4")
+corrupted_sprite_sheet = ExtResource("5")
+sprite_cell_size = Vector2i(80, 64)
+sprite_directions = 2
+sprite_top_padding = 18
 [resource]
 script = ExtResource("1")
 id = &"skittering_brinejaw"

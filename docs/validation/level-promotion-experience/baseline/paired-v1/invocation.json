@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\tools\\godot-4.5\\Godot_v4.5-stable_win64_console.exe",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project",
+    "--log-file",
+    "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\docs\\validation\\level-promotion-experience\\baseline\\paired-v1\\engine.log",
+    "--script",
+    "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\docs\\validation\\level-promotion-experience\\baseline\\paired_input_capture.gd",
+    "--",
+    "--output",
+    "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\docs\\validation\\level-promotion-experience\\baseline\\paired-v1"
+  ],
+  "adapter_sha256": "5f2fd029ae81773dd30b606361d9095214259ba227dca92c359e92601407d116",
+  "timeout_seconds": 90
+}

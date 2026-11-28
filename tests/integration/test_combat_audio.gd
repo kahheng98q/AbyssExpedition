@@ -11,6 +11,18 @@ func run(t) -> void:
 	if not has_audio: app.leave_run(); app.free(); return
 	var r = app.run
 	var audio = r.combat_audio
+	var chime = r.get_node("XpPickupChime")
+	r.xp_collected.emit(Vector2.ZERO, 5)
+	t.check(chime.played == 1, "XP pickup plays its own isolated voice")
+	audio.start_player(1, "hit")
+	var first_pitch: float = audio.players[1].pitch_scale
+	audio.start_player(2, "hit")
+	t.check(first_pitch != audio.players[2].pitch_scale, "hit cues vary pitch deterministically")
+	audio.start_player(3, "kill")
+	var kill_a: float = audio.players[3].pitch_scale
+	audio.start_player(4, "kill")
+	var kill_b: float = audio.players[4].pitch_scale
+	t.check(kill_b > kill_a and kill_b <= 1.25, "kill streak raises pitch within bounds")
 	t.check(audio.players.size()==8 and audio.get_parent()==r, "eight prebuilt realplayers owned byrun")
 	for player in audio.players: t.check(player is AudioStreamPlayer and player.max_polyphony==1, "each player exactly onevoice")
 	r.progression.collect_xp(999999,600)
@@ -51,6 +63,9 @@ func run(t) -> void:
 	audio.set_enabled(true)
 	r.finish("abandonment")
 	t.check(audio.disposed and audio.allocator.active_count()==0 and audio.upgrade_fifo.is_empty(), "finish stops and clearsall sessionstate")
+	var chime_played: int = chime.played
+	r.xp_collected.emit(Vector2.ZERO, 5)
+	t.check(audio._kill_streak == 0 and chime.played == chime_played, "finish resets kill streak and silences XP chime")
 	var old_generation=app.generation
 	app.leave_run()
 	app.mount_run(RunStartSnapshot.new(101,&"aren"))

@@ -1,12 +1,32 @@
-[gd_resource type="Resource" script_class="CharacterDefinition" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="CharacterDefinition" load_steps=8 format=3]
 [ext_resource type="Script" path="res://scripts/characters/character_definition.gd" id="1"]
 [ext_resource type="Resource" path="res://data/professions/mage.tres" id="2"]
 [ext_resource type="Resource" path="res://data/skills/guiding_light.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/data/visual_set.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/actors/sera-atlas.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/actors/sera-portrait.png" id="6"]
+[sub_resource type="Resource" id="visual"]
+script = ExtResource("4")
+id = &"sera_visual"
+silhouette = "star"
+palette = Color(0.62, 0.86, 0.80, 1)
+sprite_sheet = ExtResource("5")
+sprite_cell_size = Vector2i(112, 120)
+sprite_top_padding = 26
+projectile_visual_offset = Vector2(0, -36)
+idle = "pixel_idle"
+move = "pixel_move"
+attack = "pixel_attack"
+hurt = "pixel_hurt"
+death = "pixel_death"
+directional_flip = false
 [resource]
 script = ExtResource("1")
 id = &"sera"
 display_name = "Sera"
 base_profession = ExtResource("2")
+visual_set = SubResource("visual")
+portrait = ExtResource("6")
 passive = ExtResource("3")
 acquisition_route = "story"
 description = "Guiding Light: every 20 seconds heals the lowest-health living ally by 2%."

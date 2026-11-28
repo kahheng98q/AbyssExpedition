@@ -1,0 +1,2918 @@
+{
+  "date": "2026-10-26",
+  "feature": "007-level-promotion-experience",
+  "status": "source/exports/paired input/screenshots/source PCM frozen; baseline wrapper exit 0; nine real-clock modes pass",
+  "archive": "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\builds\\baselines\\007-level-promotion-experience\\source.zip",
+  "archive_sha256": "5e550f6eefe102fb418a0085d75bca38f83525fa15228ea3eae93acf7a723ee3",
+  "source_files": [
+    {
+      "path": "assets/actors/enemy-atlas.png",
+      "bytes": 14212,
+      "sha256": "6e61cd23e1053c613c36fd1b10dabebadf82abd9d20fa9f4f184e500da35611c"
+    },
+    {
+      "path": "assets/actors/enemy-atlas.png.import",
+      "bytes": 951,
+      "sha256": "fe232e592f96b599297a17f91a6e9f5e1383eac4d57610e3bb8f04b4a1d925c8"
+    },
+    {
+      "path": "assets/audio/attack_arc.wav",
+      "bytes": 7982,
+      "sha256": "036efd04087659a0ed95f88a1a8b52dd7c43ee3855c20353c6ea543994995a49"
+    },
+    {
+      "path": "assets/audio/attack_arc.wav.import",
+      "bytes": 501,
+      "sha256": "29396e86075c09fd3f705316d6f7576d556136710d869059ab23281a78bfc1f3"
+    },
+    {
+      "path": "assets/audio/attack_homing.wav",
+      "bytes": 10628,
+      "sha256": "33cda6b61142d774ebdc2b0d25d9f2da220758053c8bab3be69a3dd6378b8940"
+    },
+    {
+      "path": "assets/audio/attack_homing.wav.import",
+      "bytes": 509,
+      "sha256": "4dcbeb0183e29a7656a9480459d92ad2ed63d8a83c4c3f8180e96f66e678aa2c"
+    },
+    {
+      "path": "assets/audio/attack_straight.wav",
+      "bytes": 8864,
+      "sha256": "851f5ec7735ec0f94e888820a0bcdb5452877dd746f9d000e4436fd960a418f0"
+    },
+    {
+      "path": "assets/audio/attack_straight.wav.import",
+      "bytes": 516,
+      "sha256": "a076025453fdca032c8e07d83885716d316a644a2cc3ada8529ce1f8ee9a2cc3"
+    },
+    {
+      "path": "assets/audio/generated-manifest.json",
+      "bytes": 1412,
+      "sha256": "ffd0cd63f7bb1d18663f4a6f91f828f8ce5775b4a4db3456ccd49937463f9863"
+    },
+    {
+      "path": "assets/audio/hero_hurt.wav",
+      "bytes": 10186,
+      "sha256": "bc1eb99d7c6066f41705bb280e1ed2c98bcca7f38944d7e5e1f9755b9c84fab5"
+    },
+    {
+      "path": "assets/audio/hero_hurt.wav.import",
+      "bytes": 498,
+      "sha256": "671f9462bd4352aadc8c3b27ba69fbdd47b285c9b8bdb1fe24280696f3fb1f08"
+    },
+    {
+      "path": "assets/audio/hit.wav",
+      "bytes": 5776,
+      "sha256": "1d4cf2a1e305a4ee5c916dfef9bd6b10c43a391f85c91e54a00d7adbb9b52833"
+    },
+    {
+      "path": "assets/audio/hit.wav.import",
+      "bytes": 480,
+      "sha256": "13f827c52189bd246fe62ffd506030c599150928cfcb335682f6f4b461482332"
+    },
+    {
+      "path": "assets/audio/kill.wav",
+      "bytes": 11510,
+      "sha256": "f05b19f909d1f4e7bdc9eef99718a0113d3e1f50d6982c6f6dd6b53e30379144"
+    },
+    {
+      "path": "assets/audio/kill.wav.import",
+      "bytes": 483,
+      "sha256": "cb732dd019aef9696021d4faa6632c07f6ff9fcb8d42f894b4dd17a267a3d9a3"
+    },
+    {
+      "path": "assets/audio/level.wav",
+      "bytes": 13802,
+      "sha256": "5c68cd35644b011e5e8d58eff87c631a3565ad9f0bc7382aa46f03ff0b87c077"
+    },
+    {
+      "path": "assets/audio/level.wav.import",
+      "bytes": 485,
+      "sha256": "683c6a2c728e39508921878e9a88e1ce01cc5e91d02625710602ab78f9c5b2fc"
+    },
+    {
+      "path": "assets/effects/m2-branches.md",
+      "bytes": 1070,
+      "sha256": "b64a3a6507ea9f47b51d5725e262933df414fa7f7734b03c05be7e5c25ddb2d5"
+    },
+    {
+      "path": "assets/effects/README.md",
+      "bytes": 346,
+      "sha256": "c56a042bbb877080c0590bb3419a28ba11b07214b73f08d8d40b70b7f6d0b3f7"
+    },
+    {
+      "path": "assets/provenance.md",
+      "bytes": 9277,
+      "sha256": "02c90aeca9dfebfbf9b1670a365db55f9c0a9b47dee7023db5388b9beae744d4"
+    },
+    {
+      "path": "assets/sprites/placeholders/README.md",
+      "bytes": 416,
+      "sha256": "d657fcdd526aca975d062a35908c8208350fba597c429aba794446cd33bd209a"
+    },
+    {
+      "path": "assets/world/coast-0.png",
+      "bytes": 14531,
+      "sha256": "5917289e9f0f2a77ba58423e33a45af5ee39d58d0b78aa21197088156eacd61a"
+    },
+    {
+      "path": "assets/world/coast-0.png.import",
+      "bytes": 938,
+      "sha256": "73f14fcf2f20eb500d4484fd2042a5bda0befbffb02a7772b5c47c90117a669a"
+    },
+    {
+      "path": "assets/world/coast-100.png",
+      "bytes": 14539,
+      "sha256": "74f69ff8ac89c2b5a21a74bb0c18670291a3ba8a6e26c595ebc4cc295c6e9893"
+    },
+    {
+      "path": "assets/world/coast-100.png.import",
+      "bytes": 943,
+      "sha256": "a070e0167e2a066dedbc7d9ac8aaa6adf0139bf239fc1ce6e863aae84661b1d1"
+    },
+    {
+      "path": "data/audio/combat_audio.tres",
+      "bytes": 1490,
+      "sha256": "925ef01515e01b60be0134dfad8a9f6f945a4a5ec28d4fd85d09b1b4aa9ace7b"
+    },
+    {
+      "path": "data/characters/aren.tres",
+      "bytes": 542,
+      "sha256": "946b8e14d559709f8013c9f8133c5beb29c1c8debf419b63731ff51bbd80867f"
+    },
+    {
+      "path": "data/characters/brann.tres",
+      "bytes": 592,
+      "sha256": "3633127e047b295865c60a5e858a05d28ad9f0f3aafe5bb33411ae0c0d1fb539"
+    },
+    {
+      "path": "data/characters/lia.tres",
+      "bytes": 541,
+      "sha256": "6819c12e9d78a21ca349fa9f1a524ebf5d6a3ee4617261bede5cdd1c02346f8a"
+    },
+    {
+      "path": "data/characters/milo.tres",
+      "bytes": 537,
+      "sha256": "24642e083c433f36b69338a18cb57fd966ca67c72df6df2fbc69f84d7c735d9c"
+    },
+    {
+      "path": "data/characters/nyra.tres",
+      "bytes": 564,
+      "sha256": "bf9cb91ad11bebd426503955e08caa141c2e45334ddd84b4e71951e2bff7ad0d"
+    },
+    {
+      "path": "data/characters/sera.tres",
+      "bytes": 591,
+      "sha256": "588d328b40ae2d9456b85abe09b30a1a058b7a24396760292a7df4631089c83c"
+    },
+    {
+      "path": "data/encounters/coast_corruption.tres",
+      "bytes": 432,
+      "sha256": "1fc1fc2b5f0e0d4c484152a287ca4fa0fc938e85b687994b257ab35d1cc65b77"
+    },
+    {
+      "path": "data/encounters/coast_field.tres",
+      "bytes": 404,
+      "sha256": "229003ae0068c2a0685242b88394c55efca5a675692db3e87f7a58868f99a2ee"
+    },
+    {
+      "path": "data/encounters/coast_waves.tres",
+      "bytes": 1732,
+      "sha256": "907b88af0c50ae0ca0a6622c23b98af3a1461fb488ddaf725e5dd0c9c142fcdb"
+    },
+    {
+      "path": "data/encounters/tidebound_hierophant.tres",
+      "bytes": 1136,
+      "sha256": "7b9b71bfd1e0b19bfc8d00b609fd28ba819ca76eefd97cdcd4539be5aff6468b"
+    },
+    {
+      "path": "data/enemies/broodling.tres",
+      "bytes": 784,
+      "sha256": "185aae8690d39a98ee7c6e81caffe94105763962bc1c4e327889f0286195884e"
+    },
+    {
+      "path": "data/enemies/lantern_cantor.tres",
+      "bytes": 786,
+      "sha256": "3ef236d7cbeb252018a0072768141727de8f12b17fd591fbb4025b440456d70d"
+    },
+    {
+      "path": "data/enemies/reef_broodmother.tres",
+      "bytes": 798,
+      "sha256": "bf406ff99d84ecd4a1d1cddef2624f52164f3b221f18f7a621edb464b808ab50"
+    },
+    {
+      "path": "data/enemies/saltbound_thrall.tres",
+      "bytes": 795,
+      "sha256": "5afb265561d3f97320dcc4e76449ff1fe4003c4fa3b2783f0e97c816737280aa"
+    },
+    {
+      "path": "data/enemies/shellbound_husk.tres",
+      "bytes": 794,
+      "sha256": "2bc53680fcdd4052600d7e0bada2f7df652b5e49523e58a6278ab00979a65851"
+    },
+    {
+      "path": "data/enemies/skittering_brinejaw.tres",
+      "bytes": 792,
+      "sha256": "c8ff396feefe9ad16058e5173ccf43074b69590e617b19692202fbc8a6d357d0"
+    },
+    {
+      "path": "data/events/forbidden_altar.tres",
+      "bytes": 1311,
+      "sha256": "574244919b9d6a489503268e30d86d38ef468e52a1087551cd6cb37cfb1b2fe8"
+    },
+    {
+      "path": "data/events/lost_adventurer.tres",
+      "bytes": 984,
+      "sha256": "3e2e4fc523f9c1d36de81c04502c4f6e33a40516e4727dd42b188e8d3758865c"
+    },
+    {
+      "path": "data/events/mysterious_merchant.tres",
+      "bytes": 1238,
+      "sha256": "a886a46cdaecc6cd2976cfdd8d67a17da53a292d1b7b6308809e548188b5d09e"
+    },
+    {
+      "path": "data/events/sera_rescue.tres",
+      "bytes": 204,
+      "sha256": "e947e558c7199d24f737250bbec43b42bdf08951588d7fd621c764d8de079fb6"
+    },
+    {
+      "path": "data/gacha/guild_pool.tres",
+      "bytes": 549,
+      "sha256": "102487d1a447d68f9f998cbf9949a5832cced3b7e05084b6e935c73905dbe80c"
+    },
+    {
+      "path": "data/professions/abyss_swordsman.tres",
+      "bytes": 1133,
+      "sha256": "4eb5b16d3c2767000534cf4c7069c12094933ec5f93c24a98f06d398ac8e9ce3"
+    },
+    {
+      "path": "data/professions/archer.tres",
+      "bytes": 928,
+      "sha256": "3e01d9c279b7c736f0eb87989413a30aff0bd42eabefaae397245293f95166f9"
+    },
+    {
+      "path": "data/professions/elemental_sage.tres",
+      "bytes": 1085,
+      "sha256": "8c88bb7c1de78041529316a670fe7c34bda41a8c2b91897193c73cfafa37891b"
+    },
+    {
+      "path": "data/professions/mage.tres",
+      "bytes": 921,
+      "sha256": "43a5ece4f499799855f9804e13b12e1a2bbdfbd03ecf38826560a73d0de40f3a"
+    },
+    {
+      "path": "data/professions/sharpshooter.tres",
+      "bytes": 1071,
+      "sha256": "b521cd8fc7b6132b6d380a0b1112ce7ac39d55718ba771df0d63acbfe8f35cac"
+    },
+    {
+      "path": "data/professions/star_hunter.tres",
+      "bytes": 1073,
+      "sha256": "65c9e5585258f45d6d48bcef4e1e4fd2a62e104a52337c721a8dc515366bd0fb"
+    },
+    {
+      "path": "data/professions/swordmaster.tres",
+      "bytes": 1114,
+      "sha256": "b13d75db86b38aa79fe904d5801d79127c928b2c721dccca0e41a8d58dd43fa9"
+    },
+    {
+      "path": "data/professions/swordsman.tres",
+      "bytes": 989,
+      "sha256": "36e66fdee6fe57802258f941bc02d19d036d8e2e0743438ab0404e825bc5b1c9"
+    },
+    {
+      "path": "data/professions/void_caster.tres",
+      "bytes": 1079,
+      "sha256": "67eb9c7297345353521e53296c80e7c01609d0c096290983100e9eff3e51c8f8"
+    },
+    {
+      "path": "data/skills/arcane_pulse.tres",
+      "bytes": 299,
+      "sha256": "63063a9c97a57260b0531ba88579731bc6bee7f9fff89fe062b1f25dd71ad6cb"
+    },
+    {
+      "path": "data/skills/bastion.tres",
+      "bytes": 291,
+      "sha256": "ad3964c393de72888e26d7b1d278ab7097a4ee107182d5409495559747e91889"
+    },
+    {
+      "path": "data/skills/far_sight.tres",
+      "bytes": 320,
+      "sha256": "ceab6d7bf1224ab6ed258cb397c70767824168f7b9c9370bc39db7c72954d35e"
+    },
+    {
+      "path": "data/skills/fleet_step.tres",
+      "bytes": 299,
+      "sha256": "9d02e15f753185077a7a7664347f0c3aa8084b8108cf424d3b7414e467cf49b8"
+    },
+    {
+      "path": "data/skills/guiding_light.tres",
+      "bytes": 382,
+      "sha256": "a72bfc1ddd4865b1c65721a28bc7e316b99cb3741bb6214a029644cbfc10062d"
+    },
+    {
+      "path": "data/skills/resolute.tres",
+      "bytes": 301,
+      "sha256": "ba4211a2afb28f42db9922920b20d92aca0583d383b9710cdcb4459cc9a7cd7c"
+    },
+    {
+      "path": "data/upgrades/battle_mend.tres",
+      "bytes": 807,
+      "sha256": "c8116cc82a5e4060d6171942fbc1ed62a264832f8d0253097bc41f5a30064141"
+    },
+    {
+      "path": "data/upgrades/echo_strike.tres",
+      "bytes": 622,
+      "sha256": "637bdab9d8c765d2edebbb1a5b7f4149d97de20279b1f56f26490bde8bb104fd"
+    },
+    {
+      "path": "data/upgrades/ember_touch.tres",
+      "bytes": 673,
+      "sha256": "ce94bbdec452893144abc8c0b2ec4bef211cc9bee5a24212dc8c9f24a04c9a8a"
+    },
+    {
+      "path": "data/upgrades/force.tres",
+      "bytes": 609,
+      "sha256": "58fe03b7d172b3e281bf985a03aee61de0bd06633a3be4fffaa1669167799df8"
+    },
+    {
+      "path": "data/upgrades/frost_mark.tres",
+      "bytes": 670,
+      "sha256": "5ba7f43136641a97bfe83ace92f0d6b735551c1ea704c69046bc4d60e423a857"
+    },
+    {
+      "path": "data/upgrades/ironhide.tres",
+      "bytes": 617,
+      "sha256": "33d81902b841b652281b17a72579b54e8834576f3b395c96c62a395bf3b41ef7"
+    },
+    {
+      "path": "data/upgrades/magnet.tres",
+      "bytes": 615,
+      "sha256": "2e4645cbb1f100378075ade307ac2720958581f545c75dec557df91c6b2ede00"
+    },
+    {
+      "path": "data/upgrades/might.tres",
+      "bytes": 601,
+      "sha256": "a08b2403831fa11aac382e8f20f9b676dd074d4682afe6d23b210d8f772f9f94"
+    },
+    {
+      "path": "data/upgrades/quick_hands.tres",
+      "bytes": 619,
+      "sha256": "4cd52def6eb0a3ba2430e644884f8d077e6097b7e090eac0c730dd6884d0b43d"
+    },
+    {
+      "path": "data/upgrades/reach.tres",
+      "bytes": 614,
+      "sha256": "b54747724fd3e302b1f2ba7853e3a1f7903b7a17dad311dadbabd72b50575818"
+    },
+    {
+      "path": "data/upgrades/swift_boots.tres",
+      "bytes": 613,
+      "sha256": "c192461a80f03a6c99b1bcf3d9a38dee0a661e6539933c843654bb351bfd1546"
+    },
+    {
+      "path": "data/upgrades/vitality.tres",
+      "bytes": 810,
+      "sha256": "4016c4cf3c0eb672b1a94c17af93150ddec0c65c89c487b8c36ff4ca5fa55876"
+    },
+    {
+      "path": "data/weapons/arc.tres",
+      "bytes": 375,
+      "sha256": "222a9e36394d01b322f04b2ae6d80432395c7d46c96f00ac49a402085784c463"
+    },
+    {
+      "path": "data/weapons/homing.tres",
+      "bytes": 382,
+      "sha256": "778d61f794a24f535e2492fa0dd3523c635cb95239830c2cf61f6786699f9ca6"
+    },
+    {
+      "path": "data/weapons/straight.tres",
+      "bytes": 386,
+      "sha256": "56bdbd11ec882090f6d9d106af4587f68a0266646912fae9784b0a8eaa621741"
+    },
+    {
+      "path": "default_bus_layout.tres",
+      "bytes": 466,
+      "sha256": "0af751155b27abe3803c124037a65ac3c9cf98d79305d204eadfd9d2a46dcf84"
+    },
+    {
+      "path": "export_presets.cfg",
+      "bytes": 907,
+      "sha256": "ff417180b41bac7bb3b595f723ba331fd0e4f70511e64fe3bdf245b5ab4bceff"
+    },
+    {
+      "path": "icon.svg",
+      "bytes": 995,
+      "sha256": "6c80384360a5b269d1054bfb27241258154e2cc8167c522016fdc1820e84e0f8"
+    },
+    {
+      "path": "icon.svg.import",
+      "bytes": 1012,
+      "sha256": "e12cc305a605e8e70fe8ee35c37cbc2395b2303a49186de91921a88224306403"
+    },
+    {
+      "path": "Play Debug.cmd",
+      "bytes": 324,
+      "sha256": "659d827e424b6121ed145efe403065598e91f9305e351e29ad92cde466894d62"
+    },
+    {
+      "path": "project.godot",
+      "bytes": 1114,
+      "sha256": "c5e590e641c9f8bf0825dee0138975134abb1336e71bc48ac587af53d86bd329"
+    },
+    {
+      "path": "scenes/actors/boss.tscn",
+      "bytes": 517,
+      "sha256": "323b33011b7b1887cb0e922a8daa3b78a6d54d9fb4e610c8b44a0c2636f80120"
+    },
+    {
+      "path": "scenes/actors/enemy.tscn",
+      "bytes": 518,
+      "sha256": "c3e0213e36d1a3263a98688e5a8d777b64de3bd07d54a779267e6099c75cbc0f"
+    },
+    {
+      "path": "scenes/actors/hero.tscn",
+      "bytes": 517,
+      "sha256": "d646cad3ec3555e5e2f14ef6ae45249fac221f54e97ff80f40108f4653c1ab85"
+    },
+    {
+      "path": "scenes/app/app.tscn",
+      "bytes": 905,
+      "sha256": "bdf0bb972d756bec0e5163b978d26d3781564b249d906435b58193910312ee2c"
+    },
+    {
+      "path": "scenes/combat/damage_zone.tscn",
+      "bytes": 177,
+      "sha256": "a98d26427d912e5e2f173c67fbb5f7241dcb781839929ed0137229ae7bb47d8b"
+    },
+    {
+      "path": "scenes/combat/melee_arc.tscn",
+      "bytes": 172,
+      "sha256": "0f226539d84948f9827d436e724cb44350ebc5844ef1409270e56c9cf831a8f1"
+    },
+    {
+      "path": "scenes/combat/projectile.tscn",
+      "bytes": 175,
+      "sha256": "981b741b9c5b4e16c0e4609be906c636ea523fae25565199015e0cdd68ce0279"
+    },
+    {
+      "path": "scenes/combat/pull_zone.tscn",
+      "bytes": 187,
+      "sha256": "b5ee206490ed46f3240709e965683a3a2cc59183b139ef185d6f9909c5a31f4a"
+    },
+    {
+      "path": "scenes/combat/telegraph.tscn",
+      "bytes": 173,
+      "sha256": "399debcb46f4e606cbe09a3c5f94fe412670ca80612109374266d6d12549bc6c"
+    },
+    {
+      "path": "scenes/debug/debug_panel.tscn",
+      "bytes": 214,
+      "sha256": "2203fbf689060524b9ce4c8b6a5c53574d57860b6663530011b5b300a5f80e58"
+    },
+    {
+      "path": "scenes/events/rescue_zone.tscn",
+      "bytes": 193,
+      "sha256": "8c6d146860cf842eed2f6d076ba08428c2424fbc826bf4fc73a2a401f9cbe837"
+    },
+    {
+      "path": "scenes/pickups/xp_gem.tscn",
+      "bytes": 174,
+      "sha256": "c03d5117598c978e422a75922782206bdb779c0ec31151f885f42942e47f8704"
+    },
+    {
+      "path": "scenes/ui/character_selection.tscn",
+      "bytes": 190,
+      "sha256": "2e183dec445b9d97e714d85dda3067d5fbd63dd6463ed3e3475b59e9b30257a3"
+    },
+    {
+      "path": "scenes/ui/combat_hud.tscn",
+      "bytes": 172,
+      "sha256": "e8eb4800a1a397ce9e7ca78560ba3cee4127bb11a11ba7e2ffa2c66e989f7a84"
+    },
+    {
+      "path": "scenes/ui/corruption_summary.tscn",
+      "bytes": 205,
+      "sha256": "c5b24414df9f74f089910811e240624ba2d061e27a83b44c4d0621858d0aa8e1"
+    },
+    {
+      "path": "scenes/ui/event_choice.tscn",
+      "bytes": 193,
+      "sha256": "a4262099c5d2aa7aa8438a7142e28a932dca2a0a5abf9a5349bf816aa833e3fa"
+    },
+    {
+      "path": "scenes/ui/guild.tscn",
+      "bytes": 163,
+      "sha256": "2de87b65a90a4b384546919c295a8b6febb345f747dac9ebecb6edfadfed78fb"
+    },
+    {
+      "path": "scenes/ui/level_up.tscn",
+      "bytes": 168,
+      "sha256": "596fa266be8732625105d78c0439cdee1f45ee3bd8caffd54b004023ce64de34"
+    },
+    {
+      "path": "scenes/ui/main_menu.tscn",
+      "bytes": 170,
+      "sha256": "4103a46a41aab3daa5a76a6d0701dd44e85ea662ea739f6da98d041e9cb73f7b"
+    },
+    {
+      "path": "scenes/ui/pause_menu.tscn",
+      "bytes": 172,
+      "sha256": "92649016d3423d737cfecd86e6e17fc5d0cda57406ce728656186db11c3af1f2"
+    },
+    {
+      "path": "scenes/ui/promotion.tscn",
+      "bytes": 171,
+      "sha256": "8e700de37dab54831bbf9634572bb449606e1aa5352a620db36efbe2a2a287db"
+    },
+    {
+      "path": "scenes/ui/recruitment.tscn",
+      "bytes": 169,
+      "sha256": "239f85e5f01d61904c3759971f5aeca810a35b30399246eff0c5ff1849559170"
+    },
+    {
+      "path": "scenes/ui/rescue_prompt.tscn",
+      "bytes": 171,
+      "sha256": "6710754891470f3c37531d61f698a76e487bec4f3e5cb441508aa7a11824697f"
+    },
+    {
+      "path": "scenes/ui/roster.tscn",
+      "bytes": 165,
+      "sha256": "9e312e29abf9df52b12d5a248ff1b41aa1055c1dc18a5ed5f1d033c7a52df2bd"
+    },
+    {
+      "path": "scenes/ui/run_results.tscn",
+      "bytes": 174,
+      "sha256": "332395b28ae155a1fca3b0e9f01e3d11d5da3c75b85204093c30ad260695f602"
+    },
+    {
+      "path": "scenes/ui/save_error.tscn",
+      "bytes": 285,
+      "sha256": "5cdbd41a87a88c24688567a62237e4d0aafc4c594a774ded2453376576424b13"
+    },
+    {
+      "path": "scenes/world/coast_field.tscn",
+      "bytes": 175,
+      "sha256": "8ef4bc8828972bd32d45504d8adeed7993c3bc0ea5a786f56261b2e148f823bc"
+    },
+    {
+      "path": "scenes/world/expedition.tscn",
+      "bytes": 1195,
+      "sha256": "ce6f3dc14b9f41eb43efd1c3167d9dbd92222e59f237590acbb3c167afbf8dbd"
+    },
+    {
+      "path": "scripts/abyss/corruption_service.gd",
+      "bytes": 936,
+      "sha256": "01f0af9d76f9da649b439a86eceecc6d7fc57d8bcfd548f7691c431ddd519539"
+    },
+    {
+      "path": "scripts/abyss/corruption_service.gd.uid",
+      "bytes": 20,
+      "sha256": "1316200ba33c51b2175a14c9b57260adf0e3c3261e50ef168001905b4b06b1d7"
+    },
+    {
+      "path": "scripts/abyss/event_director.gd",
+      "bytes": 1027,
+      "sha256": "5f2b7174908790e5c5acda2c4e15d71fc1a382e92afae54839322a83faf65625"
+    },
+    {
+      "path": "scripts/abyss/event_director.gd.uid",
+      "bytes": 19,
+      "sha256": "90cc91bfd54884784c8885aedae5abe6d46e97c3d9a976f8d02379aac470ddc6"
+    },
+    {
+      "path": "scripts/abyss/event_effects.gd",
+      "bytes": 1832,
+      "sha256": "c04b304c59bd507d40c2c4d835348c35c648055cd5a8c8ccc3ff36937f9d09fc"
+    },
+    {
+      "path": "scripts/abyss/event_effects.gd.uid",
+      "bytes": 20,
+      "sha256": "e76165bf85938b2cd6a096ae9cb918c32081be9bc9cbede2b4f13e948b79fc2f"
+    },
+    {
+      "path": "scripts/audio/combat_audio.gd",
+      "bytes": 4683,
+      "sha256": "0953b2b52c5d65d9bfbc41e9416175d90d8284c1a47a21705684b5710c45d470"
+    },
+    {
+      "path": "scripts/audio/combat_audio.gd.uid",
+      "bytes": 20,
+      "sha256": "a13a5aae485909c2e1f17783c1d630495d2a303ea18368325f227ffaa1dcbf15"
+    },
+    {
+      "path": "scripts/audio/progression_chime.gd",
+      "bytes": 2430,
+      "sha256": "fdbffaedf1387eabd2b56d3b6476c0a22d0e94e2f0de222caf7d3ce297f5e27c"
+    },
+    {
+      "path": "scripts/audio/progression_chime.gd.uid",
+      "bytes": 19,
+      "sha256": "bc7505a13c743c7c2b985dee906bcaaea395e29611c13c6df3e6ceed1866be86"
+    },
+    {
+      "path": "scripts/audio/voice_allocator.gd",
+      "bytes": 2996,
+      "sha256": "5e39efada6d449621e6f40c15be45976acb86d4830cd67259558b15a4caee80b"
+    },
+    {
+      "path": "scripts/audio/voice_allocator.gd.uid",
+      "bytes": 20,
+      "sha256": "cb0e4d7aa53bf12d0189b1cb8f363dc2c228e45795fb33bb36f13898ca322c89"
+    },
+    {
+      "path": "scripts/characters/character_definition.gd",
+      "bytes": 604,
+      "sha256": "f9cedd39190f565532f0aa401faf57d71ed434b223d2b71d3635eb720f2dd49d"
+    },
+    {
+      "path": "scripts/characters/character_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "359a511cb785c7a33c60ea1cf32bd11630d01ffab4b23599f2d2365bf5ffe2df"
+    },
+    {
+      "path": "scripts/characters/character_factory.gd",
+      "bytes": 2058,
+      "sha256": "d737409a07f16a7c492be516eb833498a90832812b4d429b1dee290cae96f974"
+    },
+    {
+      "path": "scripts/characters/character_factory.gd.uid",
+      "bytes": 20,
+      "sha256": "ace12f72bdcddc985364116546c7a329d214b340e4ac2a521399b64118c37f44"
+    },
+    {
+      "path": "scripts/characters/companion_controller.gd",
+      "bytes": 2490,
+      "sha256": "71a95b20694991661cecc8b46b3fabe61fc3950e3cb2125c70792b25396cc40a"
+    },
+    {
+      "path": "scripts/characters/companion_controller.gd.uid",
+      "bytes": 19,
+      "sha256": "7a6d07a3e52be4a4dc37770081f07ae89985a3dc523d9845b1af23ee51387beb"
+    },
+    {
+      "path": "scripts/characters/passive_executor.gd",
+      "bytes": 1807,
+      "sha256": "ed17ce3289cbcec268f3a446e534dfb65e06dd83cef0fcdb2882219c59cf3fa7"
+    },
+    {
+      "path": "scripts/characters/passive_executor.gd.uid",
+      "bytes": 20,
+      "sha256": "d968cc57b33368d85869bc6843a0267829f82bc6858b358545f7b0e272d75816"
+    },
+    {
+      "path": "scripts/characters/profession_definition.gd",
+      "bytes": 1536,
+      "sha256": "b61b33a69b2927bf03fadc9aaa19bcc3450b9d57486fe158293c65ce0e6e56f7"
+    },
+    {
+      "path": "scripts/characters/profession_definition.gd.uid",
+      "bytes": 19,
+      "sha256": "523cba561ea82ae37a934497426649503a6aee5c7c41daf553a6857986267d97"
+    },
+    {
+      "path": "scripts/characters/roster_service.gd",
+      "bytes": 802,
+      "sha256": "dc62499aed27593af329105166681b89900927d74681e76a74b34920053ae1e5"
+    },
+    {
+      "path": "scripts/characters/roster_service.gd.uid",
+      "bytes": 20,
+      "sha256": "5b0c31fc48c6f2a09d0c7af84dfc32156320bb59a80a26967b32ea9279254473"
+    },
+    {
+      "path": "scripts/characters/skill_definition.gd",
+      "bytes": 936,
+      "sha256": "cb1169b75f0b01eb99ec3fe47c09aabe8bc30b8e66c272666091b5ef97b6cda1"
+    },
+    {
+      "path": "scripts/characters/skill_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "580a2ee374f6f6d4a48dd3472b9bc6fa95adbc4281a5004ce6fe399620ed6a68"
+    },
+    {
+      "path": "scripts/collection/draw_rng.gd",
+      "bytes": 721,
+      "sha256": "0727aeba9624c4ac46ddcb2cfcc47cbebfc0a0302f647011784f0f3dac42d617"
+    },
+    {
+      "path": "scripts/collection/draw_rng.gd.uid",
+      "bytes": 20,
+      "sha256": "3adbeb3d62c2416e631bfd6ef7d4e4c04ebc19b0c955ac29b952f4075e3a903e"
+    },
+    {
+      "path": "scripts/collection/recruitment_history.gd",
+      "bytes": 2548,
+      "sha256": "34b682accfc0ed9c553f419f7f096984134e2c9952fe73f8c77526725d3dde38"
+    },
+    {
+      "path": "scripts/collection/recruitment_history.gd.uid",
+      "bytes": 20,
+      "sha256": "ffa4bb4728730847bfd3be6e47b83e4c26b2aa09cfe0ee9f1c7fb50dd0d10453"
+    },
+    {
+      "path": "scripts/collection/recruitment_service.gd",
+      "bytes": 1927,
+      "sha256": "30bec9ff20049b8e41c48c129c1fa6365308a6f650eb4d3fdfe6f70b9bedccbc"
+    },
+    {
+      "path": "scripts/collection/recruitment_service.gd.uid",
+      "bytes": 19,
+      "sha256": "c6dfc9df37b18d33b9bbe8934bf3dccee3b0297601e5d58b742a6d7b15945a65"
+    },
+    {
+      "path": "scripts/collection/rescue_objective.gd",
+      "bytes": 950,
+      "sha256": "6f6d18f6f0a24d3b7a6641dbaff235a4d7812f854fb26d216a0db8c77d8a8693"
+    },
+    {
+      "path": "scripts/collection/rescue_objective.gd.uid",
+      "bytes": 19,
+      "sha256": "e087e64d99915dfd8ac9cbe109f808cd690caea50a175dd2ea86b346c04a8f05"
+    },
+    {
+      "path": "scripts/collection/rescue_zone.gd",
+      "bytes": 524,
+      "sha256": "38ca00625958f3ea74db3b43b8ac3796f23da7f2dbdd2dcc3e2493730a9b59bc"
+    },
+    {
+      "path": "scripts/collection/rescue_zone.gd.uid",
+      "bytes": 20,
+      "sha256": "ccc16bcf2f754d8e77aa22ae4e3de41a62ffd4e74fe69090e105438de3d47fd8"
+    },
+    {
+      "path": "scripts/collection/token_exchange_service.gd",
+      "bytes": 1019,
+      "sha256": "0e803ed73936b3f37c62b56d98daf345c3c1e68bb574d5eb94ebdf06fa4f3388"
+    },
+    {
+      "path": "scripts/collection/token_exchange_service.gd.uid",
+      "bytes": 20,
+      "sha256": "3a513dcecfafae937c3578d41dd7f11ca5183e8753d1435fc95b9b4b204bd2b5"
+    },
+    {
+      "path": "scripts/combat/actor.gd",
+      "bytes": 1692,
+      "sha256": "065b59edf20fd3d81bb3a78d6a34087f102d90e73a7a60c45514c7de23efc442"
+    },
+    {
+      "path": "scripts/combat/actor.gd.uid",
+      "bytes": 19,
+      "sha256": "3bf700ed6a5c31106b718e01a8a7d34c7891ea81b24ce1d3ab9b25eda3c0ad9f"
+    },
+    {
+      "path": "scripts/combat/actor_health.gd",
+      "bytes": 756,
+      "sha256": "cc5fd1a8dea3d801ebac705ea370831480d106705a41f7c64648342693298d5e"
+    },
+    {
+      "path": "scripts/combat/actor_health.gd.uid",
+      "bytes": 20,
+      "sha256": "c8041a8233c7740377d41d3230373ab6f72cdf594df157632f2f0d114c842798"
+    },
+    {
+      "path": "scripts/combat/actor_presentation.gd",
+      "bytes": 14050,
+      "sha256": "4de6b69e91415d4ed0385da180921eaad7e5915da26515e96169e073fbf7a15c"
+    },
+    {
+      "path": "scripts/combat/actor_presentation.gd.uid",
+      "bytes": 20,
+      "sha256": "ec4b62fb039cdcaff7e9ea682afac37b4bd2f9bee506697ab10457a096f1787e"
+    },
+    {
+      "path": "scripts/combat/attack_executor.gd",
+      "bytes": 3932,
+      "sha256": "dabca2f95facabdf6b5371c46e5a43812e7462d139e3a23a77aa47d07c05bb64"
+    },
+    {
+      "path": "scripts/combat/attack_executor.gd.uid",
+      "bytes": 20,
+      "sha256": "292aa98a3ef6ad4aa36aee4694d385314b5b3210cf3025996b06f7404a74c7dc"
+    },
+    {
+      "path": "scripts/combat/boss_controller.gd",
+      "bytes": 1403,
+      "sha256": "77b2855203964811bed2ea1ccf76f8d7d2a7c5cedf508393beca7df03cb5b5c1"
+    },
+    {
+      "path": "scripts/combat/boss_controller.gd.uid",
+      "bytes": 19,
+      "sha256": "dfa0e3c7673d3774f7e3a671d1cf565bec1a9d01e6bd3ff8093bf5f40ddcdeff"
+    },
+    {
+      "path": "scripts/combat/bow_branch_attacks.gd",
+      "bytes": 700,
+      "sha256": "9dfcdc4c5b79fec062485df14fd46a41bcb3ab241dba95ab271465a6b030a995"
+    },
+    {
+      "path": "scripts/combat/bow_branch_attacks.gd.uid",
+      "bytes": 20,
+      "sha256": "0fb4502b4bb10a0aff1c3afb04383bc9c1ec3370a2390ca068b89e76666344a2"
+    },
+    {
+      "path": "scripts/combat/brinejaw_behavior.gd",
+      "bytes": 919,
+      "sha256": "4eeb39518744798ee1414337515c19057b741198ff6a45ffd7173c1566c6f0fc"
+    },
+    {
+      "path": "scripts/combat/brinejaw_behavior.gd.uid",
+      "bytes": 20,
+      "sha256": "64119ef061b3407e45ec97b6a76dadbc459808453e6ed6684e125f954559ba0a"
+    },
+    {
+      "path": "scripts/combat/broodmother_behavior.gd",
+      "bytes": 406,
+      "sha256": "5aba6561263cae64e8d5596d72be283281bd81aed898d69fe6eb10fec133fcb1"
+    },
+    {
+      "path": "scripts/combat/broodmother_behavior.gd.uid",
+      "bytes": 19,
+      "sha256": "809524ba71b2ad1e8b303f22a54b6db188de425fe6957dfec44ff6b557957160"
+    },
+    {
+      "path": "scripts/combat/cantor_behavior.gd",
+      "bytes": 775,
+      "sha256": "e4fa01f4d0274723cce0d6c19828ab558cff5b726702daa8885ab82d05b2abef"
+    },
+    {
+      "path": "scripts/combat/cantor_behavior.gd.uid",
+      "bytes": 19,
+      "sha256": "b2111af58f9af40186b594df11d934c03bb96b7fa297dd2dbd39663a82b3d360"
+    },
+    {
+      "path": "scripts/combat/combat_feedback.gd",
+      "bytes": 6451,
+      "sha256": "82b9d3e9dabbbbe7b5a9dc6b9142fb3929f4e3618c4129816427c63e2357b264"
+    },
+    {
+      "path": "scripts/combat/combat_feedback.gd.uid",
+      "bytes": 19,
+      "sha256": "ac504f30e8f0ae21bdb42333a5587c907b27e920ec20960cc971d236e117c77d"
+    },
+    {
+      "path": "scripts/combat/damage_service.gd",
+      "bytes": 2809,
+      "sha256": "d0f54612126013fa94728100f33376076db3a82926f7bf3afaedc586bf427416"
+    },
+    {
+      "path": "scripts/combat/damage_service.gd.uid",
+      "bytes": 19,
+      "sha256": "ae2ae434d5d6d4bda8f1443fb9398dbfa6e4bca29087aa37683b89aa6f920ff7"
+    },
+    {
+      "path": "scripts/combat/damage_zone.gd",
+      "bytes": 1037,
+      "sha256": "0ec0f4f5033de82bc54b3af24dd8b9e2a77712db5dc7dea32f9dfc541a8758d3"
+    },
+    {
+      "path": "scripts/combat/damage_zone.gd.uid",
+      "bytes": 19,
+      "sha256": "7ff085c389d4a4de4a11122ce07dafa7f0d9c6274ba270d96be4dce94b4913d7"
+    },
+    {
+      "path": "scripts/combat/enemy_controller.gd",
+      "bytes": 1062,
+      "sha256": "4948f99ccbc59ca63e0c736443d7d3582a0266343d928d13b7a942970b908b0c"
+    },
+    {
+      "path": "scripts/combat/enemy_controller.gd.uid",
+      "bytes": 20,
+      "sha256": "ccb1981c6b34cf0182b939d4337f38cc77442bd59125ce9383bd67ab0b041d00"
+    },
+    {
+      "path": "scripts/combat/husk_behavior.gd",
+      "bytes": 162,
+      "sha256": "e5e5d2ffdea7291fc6a8be148d1c8fd509caa29ca2d2ec5437e25a42472942fe"
+    },
+    {
+      "path": "scripts/combat/husk_behavior.gd.uid",
+      "bytes": 20,
+      "sha256": "74d503c1d000fa1434862b84e8b59746a2376573aaf7e84ed954fb535df9d22d"
+    },
+    {
+      "path": "scripts/combat/mage_branch_attacks.gd",
+      "bytes": 1677,
+      "sha256": "2574a6da72aff3fc819c29a1e6a844535cb871117c36f096c65eab56e8faddda"
+    },
+    {
+      "path": "scripts/combat/mage_branch_attacks.gd.uid",
+      "bytes": 20,
+      "sha256": "2cc1624b93431c7e3fede35169f3e2291faaac5f979eab5e72734fcb3ccc979d"
+    },
+    {
+      "path": "scripts/combat/melee_arc.gd",
+      "bytes": 1777,
+      "sha256": "2da9776272a1a5d824aff58f1f54b724da771fc5633eb6f5a2d033e2f383b91f"
+    },
+    {
+      "path": "scripts/combat/melee_arc.gd.uid",
+      "bytes": 20,
+      "sha256": "3584082c9b884e2384f7184aeb2f03bf4641a2237d961c5f94910a56f677e7ba"
+    },
+    {
+      "path": "scripts/combat/player_controller.gd",
+      "bytes": 621,
+      "sha256": "dd879da9a6f083791eb9a0442e6856368a555e46d7f3f72b1b386aa0fe308b4f"
+    },
+    {
+      "path": "scripts/combat/player_controller.gd.uid",
+      "bytes": 20,
+      "sha256": "5e5a9077e9eef07767895b7ffef1c5dc68859536578f7e5907d40e9b5f80cbc6"
+    },
+    {
+      "path": "scripts/combat/projectile.gd",
+      "bytes": 4054,
+      "sha256": "1d73ad975166a5576240a9c78b13723d5c654e887c16ae9ba4583a8d11065a21"
+    },
+    {
+      "path": "scripts/combat/projectile.gd.uid",
+      "bytes": 20,
+      "sha256": "5dc49d05452f97a38ef23ef9fe3776b6e3682fb1ecf026a5ccd046070cc46f1e"
+    },
+    {
+      "path": "scripts/combat/spawn_director.gd",
+      "bytes": 7753,
+      "sha256": "8a247591ff4b335da1917ffdac04c04130a4d7c316508ff38dabb4b4b4870406"
+    },
+    {
+      "path": "scripts/combat/spawn_director.gd.uid",
+      "bytes": 20,
+      "sha256": "40241d35c6cfcc9c824068f5df9eb724dd63fe2780c1903f56793ebd5f40fb88"
+    },
+    {
+      "path": "scripts/combat/status_effects.gd",
+      "bytes": 1356,
+      "sha256": "ae1fa753e51e61ce1efdce1ed510649668370778f4cc5acac308612339a57cf7"
+    },
+    {
+      "path": "scripts/combat/status_effects.gd.uid",
+      "bytes": 20,
+      "sha256": "71f0f2e5e9eb514ca565ac588f70b22490b33bbda8af310cae0441cd5b9ed598"
+    },
+    {
+      "path": "scripts/combat/sword_branch_attacks.gd",
+      "bytes": 1567,
+      "sha256": "02e3cd029fc28fddd753e0aa19ba6cfb24946fa60d37cb9f90ea59d7ec5679ff"
+    },
+    {
+      "path": "scripts/combat/sword_branch_attacks.gd.uid",
+      "bytes": 20,
+      "sha256": "6ed357a8a01f0d4c985635bd3cd2acf15e9231ca49f76f663415480ab6608595"
+    },
+    {
+      "path": "scripts/combat/sword_presentation.gd",
+      "bytes": 6906,
+      "sha256": "fbb44472114fe9b06d9d0bd982396aa15d5ab12114337fec7f220ec5769c86b8"
+    },
+    {
+      "path": "scripts/combat/sword_presentation.gd.uid",
+      "bytes": 20,
+      "sha256": "59f65f1dc54783d566b8d95d99c8e48ec86bd9f1a20ba8d2635326377e0e13be"
+    },
+    {
+      "path": "scripts/combat/targeting_service.gd",
+      "bytes": 524,
+      "sha256": "a3e7d2bf6fde75371a19e40a75a2670a5e77a00f92171b460cfdedbde84b4675"
+    },
+    {
+      "path": "scripts/combat/targeting_service.gd.uid",
+      "bytes": 20,
+      "sha256": "fe0655afb2ec5351eac2ea559a3d5e6ff05e9724d60564690c889f0cea555546"
+    },
+    {
+      "path": "scripts/combat/telegraph.gd",
+      "bytes": 1067,
+      "sha256": "5d26b1d0780e1822d8b2b5f270e8eb65c2423e164b9b74241bed38514e233789"
+    },
+    {
+      "path": "scripts/combat/telegraph.gd.uid",
+      "bytes": 19,
+      "sha256": "5cf4a1dd07e30c8990f656fff87290aea9c9348de4f6717962e6749e843f0c3c"
+    },
+    {
+      "path": "scripts/core/app_router.gd",
+      "bytes": 21963,
+      "sha256": "9ec93570bbd9f56ee87e7377c6b244d53c9914a95a93c30b76c154da6966c8be"
+    },
+    {
+      "path": "scripts/core/app_router.gd.uid",
+      "bytes": 20,
+      "sha256": "cf886ed5028d32da741d34ca197bd9a928b61fab2cc06de7fb7c6396f9da6886"
+    },
+    {
+      "path": "scripts/core/choice_coordinator.gd",
+      "bytes": 6672,
+      "sha256": "a0a9801e3ff5361c4bb0285f62c3696d35b834e5107221718917dc566251b3fc"
+    },
+    {
+      "path": "scripts/core/choice_coordinator.gd.uid",
+      "bytes": 20,
+      "sha256": "4cf89dab1bb01165e29922d9c6498556290246dc8d827f8044010d399818f351"
+    },
+    {
+      "path": "scripts/core/pause_coordinator.gd",
+      "bytes": 833,
+      "sha256": "b5f8ccf541346006d1457292e190cfaaedd7bd0fde290e5ae5d75605f77aafed"
+    },
+    {
+      "path": "scripts/core/pause_coordinator.gd.uid",
+      "bytes": 19,
+      "sha256": "04eeeea9a52f94792ff1eb031968742b4b0716043c4e17e66aa422f98b4f09dd"
+    },
+    {
+      "path": "scripts/core/replay_trace.gd",
+      "bytes": 1556,
+      "sha256": "3a2ffe1c682de8cbaf74b943d4c920114fd8cb6533dce4e18e8ed7a95afad97e"
+    },
+    {
+      "path": "scripts/core/replay_trace.gd.uid",
+      "bytes": 20,
+      "sha256": "24829f9d17f63c1e6c1930566cd0262b58c3afcb702bf35a8ee1c1fea3b52559"
+    },
+    {
+      "path": "scripts/core/run_clock.gd",
+      "bytes": 207,
+      "sha256": "24d5348c53698c453e56e11665ae14058b36cfd8c9d4d5acd7f6bfb09e243bc8"
+    },
+    {
+      "path": "scripts/core/run_clock.gd.uid",
+      "bytes": 20,
+      "sha256": "142381e94c41b8bc7feafebc4f24fa132be10e346869bb62f5ebbe2d21270a04"
+    },
+    {
+      "path": "scripts/core/run_manager.gd",
+      "bytes": 9084,
+      "sha256": "cfe613a22c1069c5c297817726939abad17e4bf47b9aaec1d26f3e11f7b54b18"
+    },
+    {
+      "path": "scripts/core/run_manager.gd.uid",
+      "bytes": 20,
+      "sha256": "9bb97debd6f82e7c15d023df7244774f11b376e1860a675beb51828263b35cc0"
+    },
+    {
+      "path": "scripts/core/run_start_snapshot.gd",
+      "bytes": 901,
+      "sha256": "80c1935df7f842fb9a7075606a858fe55e1b04e97bac29da46c86b2c32b366c3"
+    },
+    {
+      "path": "scripts/core/run_start_snapshot.gd.uid",
+      "bytes": 19,
+      "sha256": "950399d2be5abcb5a910f2d4cad158ff2f35aa687b4ace90e3c86fb01a5e3cdb"
+    },
+    {
+      "path": "scripts/core/run_summary.gd",
+      "bytes": 877,
+      "sha256": "c59de8eb05b7c4877189cf602ff86f6c06b9995848d2ba88d2ba883abdfc2d7c"
+    },
+    {
+      "path": "scripts/core/run_summary.gd.uid",
+      "bytes": 20,
+      "sha256": "bc7ea01ae9c93688c3c2783d79b0ee7c79019665d645961e75a674031f24d790"
+    },
+    {
+      "path": "scripts/core/seed_streams.gd",
+      "bytes": 891,
+      "sha256": "7264c5f82b9256ddffd69f14adf552c4f14e4ac6304f756c2249804ae76de060"
+    },
+    {
+      "path": "scripts/core/seed_streams.gd.uid",
+      "bytes": 20,
+      "sha256": "ffbe9e58e4f786732e994e0e4590c53af054fad3dbfb2a571348da25e299683d"
+    },
+    {
+      "path": "scripts/core/simulation_coordinator.gd",
+      "bytes": 3204,
+      "sha256": "316732303f839fea03b19fca0ce0278e19f3b2cea96cd2d90170566335930020"
+    },
+    {
+      "path": "scripts/core/simulation_coordinator.gd.uid",
+      "bytes": 20,
+      "sha256": "a119d09968898ed2cfbc28cc2a830a4a8a6e5f075591f25b3115e2b7ad0bb9b1"
+    },
+    {
+      "path": "scripts/data/boss_definition.gd",
+      "bytes": 549,
+      "sha256": "53b15b9d4d4ddb7c8837793af0a9a80f50d1e7fc78b113bfd36004602d7686d6"
+    },
+    {
+      "path": "scripts/data/boss_definition.gd.uid",
+      "bytes": 19,
+      "sha256": "69e7860176f58e72343ebd8c5617997a12fe254ed51b8d6bc0e4f41afceeb958"
+    },
+    {
+      "path": "scripts/data/boss_pattern.gd",
+      "bytes": 633,
+      "sha256": "bb5004e9e654cb4323a61976b8661d048700dea5ba48d85785e653ac4a07b7c8"
+    },
+    {
+      "path": "scripts/data/boss_pattern.gd.uid",
+      "bytes": 20,
+      "sha256": "64bce93cef68584e76faa1c4dd4714f0edd13a3ad291347e5e1dcf4ef68cfe22"
+    },
+    {
+      "path": "scripts/data/combat_audio_definition.gd",
+      "bytes": 3266,
+      "sha256": "8c88a379bfb535e1e7692d19ee0d8d34defbe34bd531c6857ec84be2d4be6abf"
+    },
+    {
+      "path": "scripts/data/combat_audio_definition.gd.uid",
+      "bytes": 19,
+      "sha256": "ec28d6ac9c9c17a53ed05d787aa8fe3bd4e1ff50a39c50d890de22e9be5e85f8"
+    },
+    {
+      "path": "scripts/data/content_catalog.gd",
+      "bytes": 9081,
+      "sha256": "982f5ebbb56eaae5ff11769f982374ad772bff9e903583a4bf71f60ac012aa5f"
+    },
+    {
+      "path": "scripts/data/content_catalog.gd.uid",
+      "bytes": 19,
+      "sha256": "5642f7a5acb00d7c0747b42641526ed649c0da2e940461d24d3f37e2172d8dab"
+    },
+    {
+      "path": "scripts/data/corruption_definition.gd",
+      "bytes": 608,
+      "sha256": "a7f2d82697dc151acbd9c5b6101836ae73f32957318e0cd4ad7d5c6e62fbaddd"
+    },
+    {
+      "path": "scripts/data/corruption_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "3ac15a6126c68bad34b7a963ff05e0e7018d78fd90e48d677e8fda1b5058af01"
+    },
+    {
+      "path": "scripts/data/effect_definition.gd",
+      "bytes": 2017,
+      "sha256": "08f75a53303c72e2ee657cb9478b29a0fb844f1f20e3535b858c1b34e7ed8737"
+    },
+    {
+      "path": "scripts/data/effect_definition.gd.uid",
+      "bytes": 19,
+      "sha256": "887e32eedc4bdfa25787c4c6ba0d1a5df30cf0139d01d790aedf48d4b9029609"
+    },
+    {
+      "path": "scripts/data/enemy_definition.gd",
+      "bytes": 934,
+      "sha256": "6c8678c9fdb6d1fa372d8262b1d732fc468f3fccc655aae26b97266bea20bb26"
+    },
+    {
+      "path": "scripts/data/enemy_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "e7bf1ab3d81767e195f14a4f1b02dd94f7cdd53f29109bfda3f70b753176efe1"
+    },
+    {
+      "path": "scripts/data/event_choice.gd",
+      "bytes": 1274,
+      "sha256": "53efde80ad0a14397949ca7878d2fc2e8911de5b27bda9a71a99c80226e34b8f"
+    },
+    {
+      "path": "scripts/data/event_choice.gd.uid",
+      "bytes": 20,
+      "sha256": "36371985204fc34fc7b0406f79810c3c4c72a6f8c87abde3ffffbd9a860eed27"
+    },
+    {
+      "path": "scripts/data/event_definition.gd",
+      "bytes": 833,
+      "sha256": "990f1192795b5ebb36fefe0fd793c2953f000a8c9ba91769eccc6098fb9076af"
+    },
+    {
+      "path": "scripts/data/event_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "69ae6593f02205da8d157d3eb92a5ecc4b55ced8550efe4326271b3814e2422b"
+    },
+    {
+      "path": "scripts/data/field_definition.gd",
+      "bytes": 1044,
+      "sha256": "3fe5db74f11926b33d05b34fb55b8fdf57e08700f4386786d8768d5b67959e51"
+    },
+    {
+      "path": "scripts/data/field_definition.gd.uid",
+      "bytes": 19,
+      "sha256": "a9fa414999a3d71e6626d2ff9fa608777340d84b5709e844fdfeb348d30b2988"
+    },
+    {
+      "path": "scripts/data/gacha_entry.gd",
+      "bytes": 344,
+      "sha256": "795526c4e8de3a16f81ee41e2bb4d158c0e91d184f585c710ef3e0e9bbfa6d45"
+    },
+    {
+      "path": "scripts/data/gacha_entry.gd.uid",
+      "bytes": 20,
+      "sha256": "2eb35856c2ac053823eb3aa337f586b2f74db3cb14d311376bf543d0d301264a"
+    },
+    {
+      "path": "scripts/data/gacha_pool_definition.gd",
+      "bytes": 1000,
+      "sha256": "1274b36b67046015cafefca292942e4ee47d46062d843adc829225c274aee533"
+    },
+    {
+      "path": "scripts/data/gacha_pool_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "f81c0ed20d47b7f961df57e6b025b3856badb18fe45cd1afc6d6d13efe27aa26"
+    },
+    {
+      "path": "scripts/data/rescue_definition.gd",
+      "bytes": 441,
+      "sha256": "c1c623c3a504f44d975d991eda603c896db0be998269bb7054abdd7f6580fee3"
+    },
+    {
+      "path": "scripts/data/rescue_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "adc9b66e485bdee65055b56ccc440bffa998adefa1c1deda87b3b70517fd1a4d"
+    },
+    {
+      "path": "scripts/data/stat_block.gd",
+      "bytes": 638,
+      "sha256": "08469740a6f258bca32f0b97255ebbd4c6393b100213fc72e330e802211c2a9e"
+    },
+    {
+      "path": "scripts/data/stat_block.gd.uid",
+      "bytes": 19,
+      "sha256": "467721ffd251b164c5ed59b8296acb100f911d0d8d79a24019b0022ab02b6807"
+    },
+    {
+      "path": "scripts/data/upgrade_definition.gd",
+      "bytes": 1604,
+      "sha256": "0b649bdbb5bb5c1708d753c8e5b19fb085d09f9cebb9a70a284dc28cf33aa973"
+    },
+    {
+      "path": "scripts/data/upgrade_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "30775ff293e3aa9d412536448de78182ebe18260bb579b9434a01c939ec8322a"
+    },
+    {
+      "path": "scripts/data/visual_set.gd",
+      "bytes": 994,
+      "sha256": "c056aac4072ddad316907dee76b6ae0de13cea74eef43e690a07deb8d470167d"
+    },
+    {
+      "path": "scripts/data/visual_set.gd.uid",
+      "bytes": 19,
+      "sha256": "74b3ec2b756ff6712cfa7f3b53062555b1c717c0987a6d02127078d4008ef4ff"
+    },
+    {
+      "path": "scripts/data/wave_schedule.gd",
+      "bytes": 4439,
+      "sha256": "c2f207078407333edce1bdb8ad23f68f89ba74f58f7a4505d4e6efbed043238f"
+    },
+    {
+      "path": "scripts/data/wave_schedule.gd.uid",
+      "bytes": 20,
+      "sha256": "3126a60eb13d8c5894c60adc998d49dc8ab7c90a0674ec4c0616d43c7a8d61bd"
+    },
+    {
+      "path": "scripts/data/weapon_definition.gd",
+      "bytes": 1188,
+      "sha256": "4b4f5f6f7e82b492132ae72dca49cc2f7d97197d6d4e8decee570f1ad9ec88bc"
+    },
+    {
+      "path": "scripts/data/weapon_definition.gd.uid",
+      "bytes": 20,
+      "sha256": "3ab656b0bd4889b753666c705a0bd72331fc4fc4e4cb04a8e67427777f0a88d6"
+    },
+    {
+      "path": "scripts/debug/battle_speed_controller.gd",
+      "bytes": 828,
+      "sha256": "c465cc8bb87cc818a41ae3038366f484624a58c4c4f06f2ebd54d26aace60562"
+    },
+    {
+      "path": "scripts/debug/battle_speed_controller.gd.uid",
+      "bytes": 20,
+      "sha256": "3472288ca18b2233ad35bace7601d7c3abce627d144551e47745d475ca3a7c08"
+    },
+    {
+      "path": "scripts/debug/debug_action_service.gd",
+      "bytes": 23097,
+      "sha256": "7940d9610389b061cb4b848cc47c7de0c5129f025aa1d8268e906494b1fe6555"
+    },
+    {
+      "path": "scripts/debug/debug_action_service.gd.uid",
+      "bytes": 20,
+      "sha256": "1610384e850fcdcb31a481b926f5f813a0b2a5cfa6f9163cdb269c6765662559"
+    },
+    {
+      "path": "scripts/debug/debug_panel.gd",
+      "bytes": 18202,
+      "sha256": "d7b4f10f20b00c90cb50101361fa5a548068080ed7c00738a30a5b5b0432bcb5"
+    },
+    {
+      "path": "scripts/debug/debug_panel.gd.uid",
+      "bytes": 20,
+      "sha256": "9551e9c985bb801df1e5ba429104082906ced5a53410a108559e2c55f4fabee1"
+    },
+    {
+      "path": "scripts/persistence/profile_data.gd",
+      "bytes": 1394,
+      "sha256": "9b2514f3e70e33324e81044d4f8ba20ec51a572b320d060fe7073112bf6fec05"
+    },
+    {
+      "path": "scripts/persistence/profile_data.gd.uid",
+      "bytes": 20,
+      "sha256": "e532a4a6ad665209f263e6894323f2297e8a93172f034a16793be73a186a8b29"
+    },
+    {
+      "path": "scripts/persistence/profile_loader.gd",
+      "bytes": 4371,
+      "sha256": "14cea8da02d95a611bfb15e27b3b05c18d7c112f44efb0a8ab7dc116944779e2"
+    },
+    {
+      "path": "scripts/persistence/profile_loader.gd.uid",
+      "bytes": 20,
+      "sha256": "71b71d3dbbf824e4ccbf0ce496401f3f83a29dc99e477f9c821c85fc0c3560d0"
+    },
+    {
+      "path": "scripts/persistence/profile_lock.gd",
+      "bytes": 1412,
+      "sha256": "2c26f44f0c88ff417a3e02c18aeab3c1e594829dcca8fbc4903ce2741b1efdf7"
+    },
+    {
+      "path": "scripts/persistence/profile_lock.gd.uid",
+      "bytes": 20,
+      "sha256": "eb151d7e2517f5f2f00bc14039c5e79d6673ccde9ef894d7e94edd097300ac6b"
+    },
+    {
+      "path": "scripts/persistence/profile_migrations.gd",
+      "bytes": 934,
+      "sha256": "71387508d47e63fc58b0e28788690006c4c93951c4111732f0c9d4dac267c0f9"
+    },
+    {
+      "path": "scripts/persistence/profile_migrations.gd.uid",
+      "bytes": 20,
+      "sha256": "0bc6a55e31333e91bbae783c496b8cf14fdd8dc691ea6398321b915573d28af6"
+    },
+    {
+      "path": "scripts/persistence/profile_store.gd",
+      "bytes": 5779,
+      "sha256": "5dac54e049c342015253c83c9279b04a5c24e0c00f97714b3cf312edd8c10458"
+    },
+    {
+      "path": "scripts/persistence/profile_store.gd.uid",
+      "bytes": 20,
+      "sha256": "2bc8f7f899b0fb7ea43faeee3a9f4ae2bb0aaf1231c6c930eb9437ff2975a6ec"
+    },
+    {
+      "path": "scripts/persistence/profile_validator.gd",
+      "bytes": 6240,
+      "sha256": "a52ab7c9bdf4ea6be2956d00f5544bfae3c137a8e5b4717a4bcf37accac41608"
+    },
+    {
+      "path": "scripts/persistence/profile_validator.gd.uid",
+      "bytes": 20,
+      "sha256": "9d0c76150dd874f6f25142d31c9b3758c6b35259864383b31cdd0583e531c56e"
+    },
+    {
+      "path": "scripts/persistence/save_coordinator.gd",
+      "bytes": 2618,
+      "sha256": "63864aeda0e18d7b24247e21523686e993df4ce170fd34caf002db6a17289c39"
+    },
+    {
+      "path": "scripts/persistence/save_coordinator.gd.uid",
+      "bytes": 19,
+      "sha256": "56b14e6bb53f318b7d7a140210d8d784b4046b4b725beaa95dfdd25d4960b3a4"
+    },
+    {
+      "path": "scripts/progression/owned_hero.gd",
+      "bytes": 393,
+      "sha256": "1d172fa0c0b03f45d7b14fe9c50fb1cf45fc43450c5f38557aed1cd0b9ee09dd"
+    },
+    {
+      "path": "scripts/progression/owned_hero.gd.uid",
+      "bytes": 19,
+      "sha256": "794705cce902870252a8a3ce507f5392d7aae033e482258f54370bc0ab1a4b5d"
+    },
+    {
+      "path": "scripts/progression/permanent_progression.gd",
+      "bytes": 1658,
+      "sha256": "313de8520b0107c75b20029af9f85b753f168dd87301d348566c48e2084ca900"
+    },
+    {
+      "path": "scripts/progression/permanent_progression.gd.uid",
+      "bytes": 20,
+      "sha256": "6d4a8e066ee8a867a54dd65d34086a7988c4103d9477d0bf34e1b271bd845896"
+    },
+    {
+      "path": "scripts/progression/promotion_service.gd",
+      "bytes": 1465,
+      "sha256": "7df39abb976cc37f91428649cc0ad07af4068694168efc741a28342d336bf250"
+    },
+    {
+      "path": "scripts/progression/promotion_service.gd.uid",
+      "bytes": 20,
+      "sha256": "9c5a526459f35acc4e44f69ee8865311e1aa7a29d914714d2118f6e0b9d3d74d"
+    },
+    {
+      "path": "scripts/progression/run_progression.gd",
+      "bytes": 522,
+      "sha256": "102d53a4aa843c64831adba9f09cb35e69a46e64f3208e83ec1a6b557e7742d6"
+    },
+    {
+      "path": "scripts/progression/run_progression.gd.uid",
+      "bytes": 20,
+      "sha256": "5256c6e1ab3f5ed87fbb65656c4d016b309da8b07e1078fce3016b2f02353bd6"
+    },
+    {
+      "path": "scripts/progression/upgrade_effects.gd",
+      "bytes": 1748,
+      "sha256": "58d02844eb43054c3dc8f631b8f6d214d05a16d632e68bb64e20dd25862d68e0"
+    },
+    {
+      "path": "scripts/progression/upgrade_effects.gd.uid",
+      "bytes": 20,
+      "sha256": "da6e876d39fc483731910288801fc1122ed18ce460256c3e3db9f9bedb165002"
+    },
+    {
+      "path": "scripts/progression/upgrade_offer_service.gd",
+      "bytes": 904,
+      "sha256": "72535d3b8205446423606be09be697dcde3e6e12dd7508ff08d3f4ad76366a6b"
+    },
+    {
+      "path": "scripts/progression/upgrade_offer_service.gd.uid",
+      "bytes": 20,
+      "sha256": "75b1f52354bbda4cedcb06be8a07a1e1e89a906f8d3a8b30c0948b8bb6356712"
+    },
+    {
+      "path": "scripts/progression/xp_pickup.gd",
+      "bytes": 315,
+      "sha256": "9f5ca1cff9b22967c63c7151c136d001fad4c7d84d9cfbe83527f2f422b8e02b"
+    },
+    {
+      "path": "scripts/progression/xp_pickup.gd.uid",
+      "bytes": 19,
+      "sha256": "8dbdc2a7fb78972788a8772fd80bfe9fd59a68ffed8f248c2614fda3b1430631"
+    },
+    {
+      "path": "scripts/ui/build_rack.gd",
+      "bytes": 1893,
+      "sha256": "3e69448adca9befb9f3a9535ad7c417f67333b3adde51ea4ad91a8e874061b8b"
+    },
+    {
+      "path": "scripts/ui/build_rack.gd.uid",
+      "bytes": 20,
+      "sha256": "4cfdb09c65169a42e3a136c605fa528b2b2abecdbc5e56eb8bc0ff6f7e205c62"
+    },
+    {
+      "path": "scripts/ui/character_selection.gd",
+      "bytes": 3439,
+      "sha256": "9e942b2a4d1e1ad75f6407db6d377694b7279c5c778e1cf2f1815a9bd05c0841"
+    },
+    {
+      "path": "scripts/ui/character_selection.gd.uid",
+      "bytes": 19,
+      "sha256": "e84f83ff75eec41dcf9ffee0605df80b364ed33cdf8d3dd6439f5f4bf7fc85ac"
+    },
+    {
+      "path": "scripts/ui/combat_hud.gd",
+      "bytes": 7236,
+      "sha256": "762b6c98182078030cb8df99179c1f24bc6f4b7f96bc9aec44d3c069b3ccf868"
+    },
+    {
+      "path": "scripts/ui/combat_hud.gd.uid",
+      "bytes": 20,
+      "sha256": "167d80ee850d3a667fa6f67809296b8a14628ebb71e8ef82b55d3d94681e5b5a"
+    },
+    {
+      "path": "scripts/ui/corruption_summary.gd",
+      "bytes": 1103,
+      "sha256": "fc5f529129df1e87ea8a1ee9b41a0dbc29330922b0ef04d7dbddbbe1e9016810"
+    },
+    {
+      "path": "scripts/ui/corruption_summary.gd.uid",
+      "bytes": 20,
+      "sha256": "05be6db2b1d994e08709b90d364cb8b0c2549b9dc8eb95b8ed4f82b78d5c1868"
+    },
+    {
+      "path": "scripts/ui/event_choice.gd",
+      "bytes": 1849,
+      "sha256": "e3085cf598423ef3420bdf46f51797b4e795232097b517692e3cdfbd298d9d48"
+    },
+    {
+      "path": "scripts/ui/event_choice.gd.uid",
+      "bytes": 20,
+      "sha256": "8f34e31c6f9b328d5869e1e344f93112ac807c620de514d2e3c07ab1f2cb0a72"
+    },
+    {
+      "path": "scripts/ui/expedition_loading.gd",
+      "bytes": 2163,
+      "sha256": "0c5ca9195dec7bc9c73c10a01e6014a293789ea82362b3c9831c4593332ef23b"
+    },
+    {
+      "path": "scripts/ui/expedition_loading.gd.uid",
+      "bytes": 20,
+      "sha256": "ce3c8a87cf5ea2e8549cdd010aee038ead51a3b260f3c0d967cd506e2076ca0d"
+    },
+    {
+      "path": "scripts/ui/guild.gd",
+      "bytes": 2994,
+      "sha256": "7a322ff7e175540ecafe3a85be16a164e77ab7fda8de8f1a4a0e41eb1c0b64fe"
+    },
+    {
+      "path": "scripts/ui/guild.gd.uid",
+      "bytes": 20,
+      "sha256": "f744bc1e5d48b173943864eeec9ea305dc30ca2dd7977d18c9bea070af6a9826"
+    },
+    {
+      "path": "scripts/ui/guild_backdrop.gd",
+      "bytes": 2325,
+      "sha256": "f138ec75dbf4401e7d5fb94ec633736d21e6602a560889aadadadea0a999c745"
+    },
+    {
+      "path": "scripts/ui/guild_backdrop.gd.uid",
+      "bytes": 19,
+      "sha256": "b409259dadee49b96e293ff71753320ea89252e8fad65d5c6d9648ff4cd37e2e"
+    },
+    {
+      "path": "scripts/ui/guild_screen.gd",
+      "bytes": 6663,
+      "sha256": "af4350518a69b755b1a0ff0a3d9d0099c1aa7c9d549a97362c2b0eae015902df"
+    },
+    {
+      "path": "scripts/ui/guild_screen.gd.uid",
+      "bytes": 19,
+      "sha256": "e827955150f28b4f2315ff36ded8aae93d0fff66f2b168ae3410ae9357e6e50d"
+    },
+    {
+      "path": "scripts/ui/guild_style.gd",
+      "bytes": 5025,
+      "sha256": "10b08869a9891f65450e679ee9a7699f4a92802c6c826412d50458e78e6e2661"
+    },
+    {
+      "path": "scripts/ui/guild_style.gd.uid",
+      "bytes": 20,
+      "sha256": "7f50e2b9fe5e683eabe5722a374ee47661dc24eeb9c2a91d410fab697d5cd2a2"
+    },
+    {
+      "path": "scripts/ui/hero_card.gd",
+      "bytes": 3077,
+      "sha256": "169ecbd3bac7503fad7499dd844771d0ff342107145bc3890e2e1ad39b73d516"
+    },
+    {
+      "path": "scripts/ui/hero_card.gd.uid",
+      "bytes": 20,
+      "sha256": "b2a2c5e1ac7f6416f45e1b613021177cbef840d622a282adf0db3cf01a584ede"
+    },
+    {
+      "path": "scripts/ui/level_up.gd",
+      "bytes": 1723,
+      "sha256": "5ab09b363b9a048eb5a8cd0573a11903c0fd0d9438bc76d5687eea0adca9a9fc"
+    },
+    {
+      "path": "scripts/ui/level_up.gd.uid",
+      "bytes": 20,
+      "sha256": "8a83b49af8ab275f2f77d4cfd62ed90fc7a4d17ad22599f9e7fc2a10ec48b749"
+    },
+    {
+      "path": "scripts/ui/main_menu.gd",
+      "bytes": 711,
+      "sha256": "72c6fa0d51a7b2eb2edd2d547f385d5c5d1c1d489ae7b527799cf68b270df78d"
+    },
+    {
+      "path": "scripts/ui/main_menu.gd.uid",
+      "bytes": 20,
+      "sha256": "ee73502868cdb2625d3a0bc175a04bbadefa980e9ca992ec4cd0547d22cf5fc4"
+    },
+    {
+      "path": "scripts/ui/pause_menu.gd",
+      "bytes": 651,
+      "sha256": "527cdbbb842212ec1db0c88ccd64001aae381ebff849c50437872bbeb537ce25"
+    },
+    {
+      "path": "scripts/ui/pause_menu.gd.uid",
+      "bytes": 20,
+      "sha256": "d3c170cddbae2fcf8da546fbe3fae36d4a2bc16ebd5d738c27c88fe1e79392b1"
+    },
+    {
+      "path": "scripts/ui/progression_style.gd",
+      "bytes": 5087,
+      "sha256": "cdacf92e6393e5141727c282957551df0f63acd4ffe131b994c4578887f014d4"
+    },
+    {
+      "path": "scripts/ui/progression_style.gd.uid",
+      "bytes": 20,
+      "sha256": "fde7aa1f18f7744402bf9e109f4c4f6817debcb570b54af6b64f86b2c423a7db"
+    },
+    {
+      "path": "scripts/ui/promotion.gd",
+      "bytes": 7205,
+      "sha256": "6ad793fa49e3525f5ba658721d47a9f212ffc4344a0b9f4887c774676b644c84"
+    },
+    {
+      "path": "scripts/ui/promotion.gd.uid",
+      "bytes": 20,
+      "sha256": "8099541f100f1ec0c5bdf8f382bb52e4850c44128247158b8605058298d834c8"
+    },
+    {
+      "path": "scripts/ui/promotion_preview.gd",
+      "bytes": 6600,
+      "sha256": "09714cdddc0cb2b3b323c05a476ff316152f8586bcbda12dc997792255f90645"
+    },
+    {
+      "path": "scripts/ui/promotion_preview.gd.uid",
+      "bytes": 20,
+      "sha256": "6fa519921a0a859cf747f3de66c345ace723bdd16d8af3a65115a3805a7b7ea8"
+    },
+    {
+      "path": "scripts/ui/recruitment.gd",
+      "bytes": 5375,
+      "sha256": "ad54c17d6e38e4ef4481d52bd0308d03bc2407e2595c5abeb4f9981fc86178f0"
+    },
+    {
+      "path": "scripts/ui/recruitment.gd.uid",
+      "bytes": 20,
+      "sha256": "2f0729bbf6a605ab03910ef0abdcdf6421e579e7e20724714fd6bfd2774c3f16"
+    },
+    {
+      "path": "scripts/ui/rescue_prompt.gd",
+      "bytes": 1121,
+      "sha256": "e5789c94d468e85b9ecc93b216edad3e07e73606fda2f6f77c26b3ecfad64af7"
+    },
+    {
+      "path": "scripts/ui/rescue_prompt.gd.uid",
+      "bytes": 19,
+      "sha256": "369d42d0d5c07beaab92aed6d260d02bdc4b0bc02a8bc154b69a342f5bf453c8"
+    },
+    {
+      "path": "scripts/ui/roster.gd",
+      "bytes": 3209,
+      "sha256": "472aa5f8e8633367e369ee452a34177b15484b0bb6ae141883bce1d64fd15ad6"
+    },
+    {
+      "path": "scripts/ui/roster.gd.uid",
+      "bytes": 20,
+      "sha256": "d0f20d57948cb09896a702ee03a2c3772159b335460e46cbb9b9f5c24793c3bd"
+    },
+    {
+      "path": "scripts/ui/run_results.gd",
+      "bytes": 1559,
+      "sha256": "936564c7ac370f1a4983ac958c00a74fddf7194262ebb1446a0e8a5113560056"
+    },
+    {
+      "path": "scripts/ui/run_results.gd.uid",
+      "bytes": 20,
+      "sha256": "12eaa9dd78170010a3730a0cea81740faa31a1374a76dde936331a6b7b74404b"
+    },
+    {
+      "path": "scripts/ui/save_error.gd",
+      "bytes": 1712,
+      "sha256": "2ac951c5452ca97ffcf34aa4d42797ddda47ada70aaf054a0f96a60ad89167e8"
+    },
+    {
+      "path": "scripts/ui/save_error.gd.uid",
+      "bytes": 20,
+      "sha256": "eed4ec34d61d683d543fbf9ab334b784fcbbda7841eded52998979e0bbb04370"
+    },
+    {
+      "path": "scripts/ui/screen.gd",
+      "bytes": 2040,
+      "sha256": "1e4295dceab5770e04d05cafe75d5ed75162e4682e9d5d8770052db845cf6800"
+    },
+    {
+      "path": "scripts/ui/screen.gd.uid",
+      "bytes": 20,
+      "sha256": "129ab8ae246187548e2c3c35e63c721058d152ae84d1cd1ff8c81f41031bc2b7"
+    },
+    {
+      "path": "scripts/ui/upgrade_card.gd",
+      "bytes": 3261,
+      "sha256": "f2884dbf801420147c8d4778b02d29d59f79f48bf6954bb9fb45fac03dc53a14"
+    },
+    {
+      "path": "scripts/ui/upgrade_card.gd.uid",
+      "bytes": 20,
+      "sha256": "de57c233546f629874fb26df359b7b7cea570d4748061fe1bc6a77db41ba36e3"
+    },
+    {
+      "path": "scripts/world/coast_field.gd",
+      "bytes": 4979,
+      "sha256": "33dae2f5bf02a2dc8951870b229e04d535737398bcbe6c06f24028e174c69b17"
+    },
+    {
+      "path": "scripts/world/coast_field.gd.uid",
+      "bytes": 20,
+      "sha256": "f31f49f0885624c58d07aa8b5804d4712dd78b4e478c93778eb2d6664ef8d959"
+    },
+    {
+      "path": "tests/debug_graphical_check.gd",
+      "bytes": 14527,
+      "sha256": "97527914d392d629e10a19d8f915470b292226e8b56e29f3676a092b4ef3cc24"
+    },
+    {
+      "path": "tests/debug_graphical_check.gd.uid",
+      "bytes": 19,
+      "sha256": "024669a6f94197c29afaa89560af4dbb001b6eec3bdf72d186796cfeb38c49e7"
+    },
+    {
+      "path": "tests/debug_release_probe.gd",
+      "bytes": 4088,
+      "sha256": "7224d2a5cfcf6648e1177aebd9913ac98f8eae8aacd20113caebb302c4f51072"
+    },
+    {
+      "path": "tests/debug_release_probe.gd.uid",
+      "bytes": 20,
+      "sha256": "11bfc96ba530c3c067d4b0541e65e9d496e37da7b5a1d2c4da03945b949b8998"
+    },
+    {
+      "path": "tests/error_capture.gd",
+      "bytes": 521,
+      "sha256": "0da8e462510600d339fa66f8525f05f697d040d2db70cb5de5a8de13c31ff947"
+    },
+    {
+      "path": "tests/error_capture.gd.uid",
+      "bytes": 20,
+      "sha256": "f5a31fdfdedfe1a7c42f33a3c28353f589203bbd14d32bfcd540d446201fcabc"
+    },
+    {
+      "path": "tests/expedition_loading_graphical_check.gd",
+      "bytes": 5368,
+      "sha256": "3dff10cdd00a2e62a8f8e587559a90198ab34e83743112b2ded0720d2beb5966"
+    },
+    {
+      "path": "tests/expedition_loading_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "f1d06fd13e5d0018b14ea7b8210a9a90f5242874ebeee3fb417251ce8ea995b5"
+    },
+    {
+      "path": "tests/fixtures/audio_capture.gd",
+      "bytes": 5049,
+      "sha256": "77dee78ae27b7bd9220f3ea889866a2c81e6986c55e09dcbed49a675ed37fbe6"
+    },
+    {
+      "path": "tests/fixtures/audio_capture.gd.uid",
+      "bytes": 20,
+      "sha256": "daf5eee219a391bdd60dcc775da86b6e67c8d641fc0345a4ea5c74408ee01b88"
+    },
+    {
+      "path": "tests/fixtures/fault_file_store.gd",
+      "bytes": 181,
+      "sha256": "9d7726d082d15df3f3ba80319390b4057b3814aa862ed37f47e23fe4c1d72426"
+    },
+    {
+      "path": "tests/fixtures/fault_file_store.gd.uid",
+      "bytes": 20,
+      "sha256": "395593b66b3fdd4e71846db569cbafc7a3c2e309d45a3c3704b871fad2ccf91e"
+    },
+    {
+      "path": "tests/fixtures/pacing_observer.gd",
+      "bytes": 9573,
+      "sha256": "6a417e2d2acdf178d9214bf15e2a9a85b69708b3f606acb8c6d4fc9138dfaded"
+    },
+    {
+      "path": "tests/fixtures/pacing_observer.gd.uid",
+      "bytes": 20,
+      "sha256": "4c781cbcf7987acc6ad9eb9280a3c4ca4a5fe881193b0dd906397ea695c84f79"
+    },
+    {
+      "path": "tests/fixtures/pacing_session.gd",
+      "bytes": 10626,
+      "sha256": "767d4de4580f8e6f8618d246d3ea4b62d4931be7cf732a43d30283ab3d3cfdb2"
+    },
+    {
+      "path": "tests/fixtures/pacing_session.gd.uid",
+      "bytes": 19,
+      "sha256": "c529bdd8ccfaf9537a674f66fe8ed9ef7436ca88b6b1bc9059f7c1da0e63c78c"
+    },
+    {
+      "path": "tests/fixtures/profiles/v1.json",
+      "bytes": 742,
+      "sha256": "8feaf834cdad6670e7f6c668d028e19b9c97e1632507d26f0c0afbfc99a4db33"
+    },
+    {
+      "path": "tests/fixtures/profiles/v2.json",
+      "bytes": 877,
+      "sha256": "6724a562c5d42ad285840f48c1962883002f747de4f4cda6a8c6afe95a68056e"
+    },
+    {
+      "path": "tests/fixtures/profiles/v3.json",
+      "bytes": 888,
+      "sha256": "6910948cf45f5a5001c440f4cf4ba28fd7c53f385f263c94e83ae77f7645f224"
+    },
+    {
+      "path": "tests/fixtures/run_fixture.gd",
+      "bytes": 990,
+      "sha256": "eaa2070a5bfaa222e10c95ac01977df358d226fee44b5e32819059ac53c67c70"
+    },
+    {
+      "path": "tests/fixtures/run_fixture.gd.uid",
+      "bytes": 20,
+      "sha256": "c09421b48fb4659984221c6b45adf1daf9dc0f4bdabf56c40ec2bcfe0277670e"
+    },
+    {
+      "path": "tests/fixtures/sword_identity_session.gd",
+      "bytes": 14281,
+      "sha256": "acae131523192c704469c2fffe250c91d2cb70a7087e2e1e90c8e783bd44a421"
+    },
+    {
+      "path": "tests/fixtures/sword_identity_session.gd.uid",
+      "bytes": 20,
+      "sha256": "14c94014796e1749787b541e0bc8c6f62cc70fa377b2838c636e520955dfb2d8"
+    },
+    {
+      "path": "tests/graphical_check.gd",
+      "bytes": 4965,
+      "sha256": "43f742600bca2c6565730f651d69fc4fa5b7924516f53619a25b5706c5ade208"
+    },
+    {
+      "path": "tests/graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "dda91e173df68ccd77e5d5dde1f18b778102469f78a0e15a01fd502dc709fa35"
+    },
+    {
+      "path": "tests/guild_hub_capture.gd",
+      "bytes": 1230,
+      "sha256": "f95d31f83f20d3f76efcf433ac88d9d5a629a66ba427a434cc8a20613d432fba"
+    },
+    {
+      "path": "tests/guild_hub_capture.gd.uid",
+      "bytes": 20,
+      "sha256": "d6687b504c718bbdd8f31b1d1cb22a0b5e74939a39c0ea61fd86e7d27f7f0d88"
+    },
+    {
+      "path": "tests/guild_hub_graphical_check.gd",
+      "bytes": 8871,
+      "sha256": "a7c2492860b6bfa4b7ec352c1d343117a84139a84494709d170066c58680f030"
+    },
+    {
+      "path": "tests/guild_hub_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "b7b2564df696c2ad0052819995b1ddf92b3c8beeb9b7807e697e567ddf50e1cd"
+    },
+    {
+      "path": "tests/integration/test_audio_facts.gd",
+      "bytes": 7278,
+      "sha256": "0fcda74be34075618f911258a2cf85f699b9b7f7a5b0c0cb8561c1705736a765"
+    },
+    {
+      "path": "tests/integration/test_audio_facts.gd.uid",
+      "bytes": 20,
+      "sha256": "093827deae90bb84b60151ff481da142b6bddeed291f145f294481879e388fb8"
+    },
+    {
+      "path": "tests/integration/test_choice_pause.gd",
+      "bytes": 6299,
+      "sha256": "beb3587af7b330e844acfa25d72e7ea645b24d54d4c4c1c3463f6183e6d3d5cb"
+    },
+    {
+      "path": "tests/integration/test_choice_pause.gd.uid",
+      "bytes": 20,
+      "sha256": "bbe92f5d482b37de6c90fa124fb383c7c7b0b8735bc4d2f30d5c1ebe89cdc125"
+    },
+    {
+      "path": "tests/integration/test_combat_audio.gd",
+      "bytes": 3913,
+      "sha256": "cda55e7b77ef08fe4ab18279b500894c647038ad8cd3b2cd440eb46acf0e3d1c"
+    },
+    {
+      "path": "tests/integration/test_combat_audio.gd.uid",
+      "bytes": 19,
+      "sha256": "131486f386854c656a060797a1c9584f561d956a9013700e2858314bce296ad2"
+    },
+    {
+      "path": "tests/integration/test_corruption_combat.gd",
+      "bytes": 7571,
+      "sha256": "2d913b555b86da8a9384659cbe7e562b782958b1f8e650e3f24545e49b175c37"
+    },
+    {
+      "path": "tests/integration/test_corruption_combat.gd.uid",
+      "bytes": 19,
+      "sha256": "b3b78b0ce9c17df3048238d8fb2d57b18a3bc664cca9667dc5882ee62cf5e94c"
+    },
+    {
+      "path": "tests/integration/test_debug_panel.gd",
+      "bytes": 16413,
+      "sha256": "7c7db6d0a303eb6660e46b313f20b1acf726dd648938b2cedc662ac116a2fcf5"
+    },
+    {
+      "path": "tests/integration/test_debug_panel.gd.uid",
+      "bytes": 20,
+      "sha256": "76cfb277a8a931626f1daeb510657910d44cd03daaed61ae8e9b92087be5c63c"
+    },
+    {
+      "path": "tests/integration/test_expedition_loading.gd",
+      "bytes": 3605,
+      "sha256": "be4a73df011aaa0ca7fea03125515bf6e37d32ad644100b6cfa23a61a5f0a405"
+    },
+    {
+      "path": "tests/integration/test_expedition_loading.gd.uid",
+      "bytes": 20,
+      "sha256": "7916663070523ea65842ea851e9f9130574218112ca0376d7563cf68741f04ad"
+    },
+    {
+      "path": "tests/integration/test_full_run.gd",
+      "bytes": 6051,
+      "sha256": "c8d477a28d2558a5031f0cc051e45472be0b9a781d7024a6198d77cfb97680d9"
+    },
+    {
+      "path": "tests/integration/test_full_run.gd.uid",
+      "bytes": 19,
+      "sha256": "a97b5bf6f914ba4644778ba3e17fe9ac3168af2e0dfa4a0420f07b519905b8f7"
+    },
+    {
+      "path": "tests/integration/test_m1_loop.gd",
+      "bytes": 1832,
+      "sha256": "a09a8623b1c415ca573ef8b09f9c7898f13c15e43a8902c96dab2e4f15037471"
+    },
+    {
+      "path": "tests/integration/test_m1_loop.gd.uid",
+      "bytes": 20,
+      "sha256": "9e0096b49f5978adb3f509c50ea2621f627397b74be8225f0a98541ea904ba9a"
+    },
+    {
+      "path": "tests/integration/test_m2_app.gd",
+      "bytes": 6151,
+      "sha256": "e8bcc018d03194f13e2f81bd70bfba07c9ae0c9dd30e8c7a35800ffe6bad1c87"
+    },
+    {
+      "path": "tests/integration/test_m2_app.gd.uid",
+      "bytes": 19,
+      "sha256": "616a91f6dc9615c7ee3fd3b820d3d29f482d32dd6169f9149328b5f8f85c3117"
+    },
+    {
+      "path": "tests/integration/test_m2_party.gd",
+      "bytes": 6169,
+      "sha256": "ff7a04dca49c50390d91b1a6e3cca6eeae41f7657216831b5282db7eb79e8110"
+    },
+    {
+      "path": "tests/integration/test_m2_party.gd.uid",
+      "bytes": 19,
+      "sha256": "583bb40e307d30534b800e0791d782e1ae2a9d7456f8156a61b881f5b7cc74dc"
+    },
+    {
+      "path": "tests/integration/test_m3_draws.gd",
+      "bytes": 9020,
+      "sha256": "af9956d1f40c55d39015cdaa8f1bf071dd19a7fecd538dc795559a89bc6af0c2"
+    },
+    {
+      "path": "tests/integration/test_m3_draws.gd.uid",
+      "bytes": 20,
+      "sha256": "dbfda276c8865fd217c584622c0ddf371c7813f0583d29f050b8b5555b6e9fec"
+    },
+    {
+      "path": "tests/integration/test_m3_rescue.gd",
+      "bytes": 8581,
+      "sha256": "19e20fa894235a5815d8a6587958c8cdd96121af4b831b37df71c62d67c86683"
+    },
+    {
+      "path": "tests/integration/test_m3_rescue.gd.uid",
+      "bytes": 20,
+      "sha256": "b29c47f38ef76f5525214a8849919d8676bff73579c6c9b839a3bcd9da8546e9"
+    },
+    {
+      "path": "tests/integration/test_m4_chapter.gd",
+      "bytes": 6523,
+      "sha256": "47d4455fc7206b34da7a7935cbf11e479c0087f99e3cabdd2c2fd6e82bf1977b"
+    },
+    {
+      "path": "tests/integration/test_m4_chapter.gd.uid",
+      "bytes": 20,
+      "sha256": "254c3afca8705202faaa7edb496b15142f49d042784f25d89b2d4b3b922a0a1f"
+    },
+    {
+      "path": "tests/integration/test_pacing.gd",
+      "bytes": 8891,
+      "sha256": "d7899fb5d61316b3aeeb59ce8208b9877063795b8cee5b82d0a8354e17b16dfa"
+    },
+    {
+      "path": "tests/integration/test_pacing.gd.uid",
+      "bytes": 19,
+      "sha256": "2c2833a15caa907237ad929484084c1871aa9b7f057d36cee6ca586579dcfda1"
+    },
+    {
+      "path": "tests/integration/test_persistence_v1.gd",
+      "bytes": 10739,
+      "sha256": "2ac64cca453a9b6f20d615bc6914b27168f1e5aff6f09cf1a9f47a85440e0ac6"
+    },
+    {
+      "path": "tests/integration/test_persistence_v1.gd.uid",
+      "bytes": 20,
+      "sha256": "cce35a902bd904a796ddf4f096b5f67d2d98f62ba9e9bb73804c1c3a19fdbdb0"
+    },
+    {
+      "path": "tests/integration/test_persistence_v3.gd",
+      "bytes": 4930,
+      "sha256": "21327705611a41b55cf9c06a7a949a9acae6ae1f6bb3b8443bb58f195e022e39"
+    },
+    {
+      "path": "tests/integration/test_persistence_v3.gd.uid",
+      "bytes": 20,
+      "sha256": "df254888e42e5d3e2b9ec50c270b521cb492a597f34687accd11fb83dbb4ef6d"
+    },
+    {
+      "path": "tests/integration/test_progression_polish.gd",
+      "bytes": 4024,
+      "sha256": "ed664de1157b5f861e4fba6876afd65338f20ad1cc7bc8f07c35bc8e7ef895cf"
+    },
+    {
+      "path": "tests/integration/test_progression_polish.gd.uid",
+      "bytes": 19,
+      "sha256": "513d24016173e3a8853f0df5d70c429180ceb7ff9f9281736bee04c715a0b43e"
+    },
+    {
+      "path": "tests/integration/test_promotion_preview.gd",
+      "bytes": 8524,
+      "sha256": "d6aa07fc885ab95f25fa5304e1692b391d1d3ba4dc0fef443d5eecab66e49b6b"
+    },
+    {
+      "path": "tests/integration/test_promotion_preview.gd.uid",
+      "bytes": 20,
+      "sha256": "6ef3d7c3940034dbb8e35a6b6a86a2dd041aea1b46da1ae482b61e4d3cec44ae"
+    },
+    {
+      "path": "tests/integration/test_replay.gd",
+      "bytes": 7138,
+      "sha256": "5578259e7ea1582e9ca329d815ebb6836bd3b9adfad42612295388ec91f5d8c0"
+    },
+    {
+      "path": "tests/integration/test_replay.gd.uid",
+      "bytes": 20,
+      "sha256": "5756acc8c48377c78cd49c093abbb9acae4aa48f13741f286a0b30fd32615e1a"
+    },
+    {
+      "path": "tests/integration/test_run_promotion.gd",
+      "bytes": 13874,
+      "sha256": "05fca9e9daadb57c5ca2e546f9b419cfee52731ac8b1a0e83754718cc5d3670a"
+    },
+    {
+      "path": "tests/integration/test_run_promotion.gd.uid",
+      "bytes": 20,
+      "sha256": "651f30f56dd1b75720ea3d5f6d563328f9bf98604fcf37d27a360b011d163093"
+    },
+    {
+      "path": "tests/lock_probe.gd",
+      "bytes": 646,
+      "sha256": "1168851961b47ea37c77e0b70b0df6fd9c1454b73be73a23c2ed9ca4286e4afc"
+    },
+    {
+      "path": "tests/lock_probe.gd.uid",
+      "bytes": 19,
+      "sha256": "3ec0c248641f80f8734194ba33b8461a53e8f7a2ebffc063a495843352f8b8ea"
+    },
+    {
+      "path": "tests/m2_evidence_capture.gd",
+      "bytes": 14468,
+      "sha256": "12aff0bdc0570467095365bcb69f7af4d013923e620a27926fa84b3e5b16883f"
+    },
+    {
+      "path": "tests/m2_evidence_capture.gd.uid",
+      "bytes": 19,
+      "sha256": "6aea96926532def724c155877714c611df453cc67e37e67615fece62dec1f799"
+    },
+    {
+      "path": "tests/m2_graphical_check.gd",
+      "bytes": 5295,
+      "sha256": "c20b8b71b314ea4c8f1f3c522ea79359cdf22744d2beac6c56659292f9519f89"
+    },
+    {
+      "path": "tests/m2_graphical_check.gd.uid",
+      "bytes": 19,
+      "sha256": "627ff231cb35694c7a9378a3a9363d2a78a8851d9e98277c77cfe4a0076c18b1"
+    },
+    {
+      "path": "tests/m3_graphical_check.gd",
+      "bytes": 6975,
+      "sha256": "df9ed3f523cbc67fc5ccd4c1f5d252fd6f9b2e87bf066a14fbe439e8c4aa1ad3"
+    },
+    {
+      "path": "tests/m3_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "d7486941860bdd6af635ba7fba95989ac5184a050a8355864dc28c4f4300fded"
+    },
+    {
+      "path": "tests/m4_graphical_check.gd",
+      "bytes": 7787,
+      "sha256": "2a5f3e7dd494617eb10c860b2e1914b87d934715f00b9c55bd5e53e8b5943928"
+    },
+    {
+      "path": "tests/m4_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "4c7e47e5f21cb42448e04d459c111bd936d84e4c9ca9be3a6e5894d766499adf"
+    },
+    {
+      "path": "tests/pacing_audio_graphical_check.gd",
+      "bytes": 3798,
+      "sha256": "909da817dd527151ace12ceacd22fa51b5af3d3ba588c8aed43c1a07617af86e"
+    },
+    {
+      "path": "tests/pacing_audio_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "3059df57a6602f955b41304a23bd980fed9e4ed73c9f2e1766305f458545f713"
+    },
+    {
+      "path": "tests/performance/benchmark_capture.gd",
+      "bytes": 13843,
+      "sha256": "7f77b03b597df2acbb2ab0ece420a092bc15c44ec5e214301820323969631c85"
+    },
+    {
+      "path": "tests/performance/benchmark_capture.gd.uid",
+      "bytes": 20,
+      "sha256": "906aa43a22f2d8870798abf94c6b8a5707d4de632e2d7cfb34dd037daa9a44d4"
+    },
+    {
+      "path": "tests/performance/combat_stress.tscn",
+      "bytes": 186,
+      "sha256": "1af921452a4912b49285a635cf295bcb6c01dd50625de5e9da90a3cfd06b3aed"
+    },
+    {
+      "path": "tests/performance/progression_presentation_check.gd",
+      "bytes": 3660,
+      "sha256": "417814e9ed13c61e62972a9a293af4c19250834c4dd3d2521803655eaefe91aa"
+    },
+    {
+      "path": "tests/performance/progression_presentation_check.gd.uid",
+      "bytes": 20,
+      "sha256": "d8216fe1fb8bc81716d6be8bceaa048f4bb7d1985b373784586255245fabb4df"
+    },
+    {
+      "path": "tests/performance/sword_identity_benchmark.gd",
+      "bytes": 8577,
+      "sha256": "cb9ec10632f226e0cc15e883e74b949ac1212c0e5215fcade023f70b805c1ca7"
+    },
+    {
+      "path": "tests/performance/sword_identity_benchmark.gd.uid",
+      "bytes": 20,
+      "sha256": "e75fd1f06019c6df1f7b75a9b0190722f6c0f3faf592971b976c035b5c6f659d"
+    },
+    {
+      "path": "tests/progression_polish_graphical_check.gd",
+      "bytes": 5738,
+      "sha256": "a5ff2297cdfc5dedce881b25876ac1ebabbf07c20b455c4632f35e1df37c6e31"
+    },
+    {
+      "path": "tests/progression_polish_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "fc492669ebc52a44ff12e4b86ba2e17a3d99a999699e6abd8deef71f9697617b"
+    },
+    {
+      "path": "tests/quality_capture.gd",
+      "bytes": 3328,
+      "sha256": "df97d4cce47a920ec6d201b0f2a104e8db707ad1f7f25d6357b30ee38e3c4b6e"
+    },
+    {
+      "path": "tests/quality_capture.gd.uid",
+      "bytes": 20,
+      "sha256": "0dd360fe277d034b60a5b78313c57bde2b8e9451a23a5d1a3effc5882da78529"
+    },
+    {
+      "path": "tests/quality_draw_probe.gd",
+      "bytes": 771,
+      "sha256": "c49069ef36086a6f89a96b81b563f8a462b13791c36d87ed2b896fe3ff662d9e"
+    },
+    {
+      "path": "tests/quality_draw_probe.gd.uid",
+      "bytes": 20,
+      "sha256": "c5ab46b60f59bcd88a330057385d824edf980d2aa122de875249d5da7f2708df"
+    },
+    {
+      "path": "tests/quality_gallery.gd",
+      "bytes": 2279,
+      "sha256": "a614a496c9635c2e8747cbfcd23561a4fd2587501a16c541f2a690602e591476"
+    },
+    {
+      "path": "tests/quality_gallery.gd.uid",
+      "bytes": 19,
+      "sha256": "9b4c51c6daa7e8e4853e758168290076d3240d423ae8b9b4967d6017cebb2277"
+    },
+    {
+      "path": "tests/quality_image_compare.gd",
+      "bytes": 1508,
+      "sha256": "a48eb493f3e2e28e5ce8e6a7bcbc9bdc4ce52eb1cfe11214b1e202da5f1f92df"
+    },
+    {
+      "path": "tests/quality_image_compare.gd.uid",
+      "bytes": 20,
+      "sha256": "45f318e7b5df4b9958958cfe6acd8cc05050a2a880ab1f7e1a202b141efa0004"
+    },
+    {
+      "path": "tests/run_promotion_graphical_check.gd",
+      "bytes": 4975,
+      "sha256": "f3061520addf4c1e837883b4a8e2c79a1b4cdc285713d247149fb791925f009c"
+    },
+    {
+      "path": "tests/run_promotion_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "e3646b2c47944d381bdb4c48f314ca142f30824a15b85d7b83455b0a574ec4c8"
+    },
+    {
+      "path": "tests/run_tests.gd",
+      "bytes": 4439,
+      "sha256": "12503fc683e6014193201d66db4a1edff13061aea82d9681735436d95c99def4"
+    },
+    {
+      "path": "tests/run_tests.gd.uid",
+      "bytes": 20,
+      "sha256": "51135f24c3344bbe93a2e6284cc3b7cd04b871465b2aa984ad1cddd2780a6ce3"
+    },
+    {
+      "path": "tests/scenes/test_m1_ui.gd",
+      "bytes": 1267,
+      "sha256": "75871db26694d94ed2354d08db9a3acb75069f203f71d3410ce299c22b405049"
+    },
+    {
+      "path": "tests/scenes/test_m1_ui.gd.uid",
+      "bytes": 20,
+      "sha256": "d190df04ac1f13e231558aab51e562062930948cfded4cc0a09a45821192a78c"
+    },
+    {
+      "path": "tests/scenes/test_scene_smoke.gd",
+      "bytes": 1577,
+      "sha256": "c07de89ad2526e866024a1ba8a12580124341d9d88c534b7e157f7533f81d15f"
+    },
+    {
+      "path": "tests/scenes/test_scene_smoke.gd.uid",
+      "bytes": 19,
+      "sha256": "b2db23467dc0203de01d908ffd63324385ee090d3c37c00a637519846547dbf0"
+    },
+    {
+      "path": "tests/script_manifest.gd",
+      "bytes": 5550,
+      "sha256": "c603839783afdc93b4edb86808c837db765dc5ab1b899ca07e0a1334b27cf1f8"
+    },
+    {
+      "path": "tests/script_manifest.gd.uid",
+      "bytes": 19,
+      "sha256": "e8b8aac73ca69c1d6dc4bd0e2fbcca74004713dfc304b08ddad3a068417d0b22"
+    },
+    {
+      "path": "tests/startup_timing_check.gd",
+      "bytes": 1416,
+      "sha256": "5ec6e05ddd1cbd04a77bf4e62c097e4887a62f2dd518183770b073b3e3079d87"
+    },
+    {
+      "path": "tests/startup_timing_check.gd.uid",
+      "bytes": 20,
+      "sha256": "4a154c3514444bf1d7f32c18bba3970c307dc5afb7de2fc29b84938bd0848ff2"
+    },
+    {
+      "path": "tests/sword_identity_graphical_check.gd",
+      "bytes": 12731,
+      "sha256": "3c631b0acfda6cea425a0be70f19712df3600068162127198dbc2f14a0a9d87d"
+    },
+    {
+      "path": "tests/sword_identity_graphical_check.gd.uid",
+      "bytes": 20,
+      "sha256": "f0369f0afea250b6ee20de3537722b5eab384abcc0280002cbefad20bf42ca7c"
+    },
+    {
+      "path": "tests/sword_identity_stimuli.gd",
+      "bytes": 8875,
+      "sha256": "7e55243f9a32227e82fcfa05b1c4320aa383d4e688aed96b5fc007e01647a38c"
+    },
+    {
+      "path": "tests/sword_identity_stimuli.gd.uid",
+      "bytes": 20,
+      "sha256": "932435ffadaa48be217d28e01bc401f3aa566fc85f988b9aeb1844c24f405ab8"
+    },
+    {
+      "path": "tests/sword_preview_realtime_check.gd",
+      "bytes": 10381,
+      "sha256": "36b0fe2dfce88bae87bbcf131231530f58476778fbd79cf8889058cd38bcecb4"
+    },
+    {
+      "path": "tests/sword_preview_realtime_check.gd.uid",
+      "bytes": 19,
+      "sha256": "eba3ced11f68e954686cf9cbabafd409f20b7435b3e656cfccc455cb3e06783d"
+    },
+    {
+      "path": "tests/unit/test_audio_content.gd",
+      "bytes": 1729,
+      "sha256": "249fb7c0e1d42f2eefb5a0de1ecdf306f4198fefdec680393562dded23d1f2c8"
+    },
+    {
+      "path": "tests/unit/test_audio_content.gd.uid",
+      "bytes": 19,
+      "sha256": "e91c3ae1bd4cecb22c8e4c5c4add459b4f61097124fa2c461a02496a9e237655"
+    },
+    {
+      "path": "tests/unit/test_benchmark_contract.gd",
+      "bytes": 2178,
+      "sha256": "fe7916cc03a3a687c03f2908520c65a3a9db31145ce09f8c2529db5feea0bb2e"
+    },
+    {
+      "path": "tests/unit/test_benchmark_contract.gd.uid",
+      "bytes": 20,
+      "sha256": "70db8023bf4d2422a06cebea6bd3b21c61a27bc0da9fa1c60c03d04980a6aff4"
+    },
+    {
+      "path": "tests/unit/test_combat.gd",
+      "bytes": 5566,
+      "sha256": "0fae93c56e084fc4001c3597d565ffa87310281948305d9c7ee7c136c962a5e7"
+    },
+    {
+      "path": "tests/unit/test_combat.gd.uid",
+      "bytes": 20,
+      "sha256": "248a7b42871576f7f37ba684af7363b6abb70463e57265672690999a1b78c835"
+    },
+    {
+      "path": "tests/unit/test_combat_feedback.gd",
+      "bytes": 6579,
+      "sha256": "b66840e18cb6fceccf2a8fa3c43be94f6ca26b3f0308a7406d725f4e3a7663ca"
+    },
+    {
+      "path": "tests/unit/test_combat_feedback.gd.uid",
+      "bytes": 20,
+      "sha256": "1adbf7e4ef807f658710ee96d0ee9f5a35986da418534f2dafe57bc9c42b86f7"
+    },
+    {
+      "path": "tests/unit/test_companions.gd",
+      "bytes": 2778,
+      "sha256": "de6fc76d499038f8b16a57665933c7a6c8fe41b26398468d8ce221b63fe3f75a"
+    },
+    {
+      "path": "tests/unit/test_companions.gd.uid",
+      "bytes": 20,
+      "sha256": "1f345e7f3df581230dd0437fdfbc718a68fd8034457fc79ccce91fedd41f7f82"
+    },
+    {
+      "path": "tests/unit/test_configured_upgrades.gd",
+      "bytes": 1100,
+      "sha256": "afa6252ab5f9adc65ed54be4e1e629afa51d057c401c3beca50e9ee5b61ddcd1"
+    },
+    {
+      "path": "tests/unit/test_configured_upgrades.gd.uid",
+      "bytes": 19,
+      "sha256": "5cd02815ad47259786d6f7f8b5112d0633433dd2f7ca3696a387e00f5f46356b"
+    },
+    {
+      "path": "tests/unit/test_content_contract.gd",
+      "bytes": 5713,
+      "sha256": "979a3c16af5ccbf47da3e33a822fffb23e5658967dfe96d41b41c75a041aa4ba"
+    },
+    {
+      "path": "tests/unit/test_content_contract.gd.uid",
+      "bytes": 19,
+      "sha256": "11f8b6127660f9ff7a94718dc838cc4900ce89914efd77ba8deb21aa9ec64285"
+    },
+    {
+      "path": "tests/unit/test_corruption.gd",
+      "bytes": 1106,
+      "sha256": "4407fdcbea6f75009605210795cd82d7a24e7159d54b51fd595880f56538687c"
+    },
+    {
+      "path": "tests/unit/test_corruption.gd.uid",
+      "bytes": 19,
+      "sha256": "96a5e3472054140199e1e29d921848d46bcf66e1968dd9ede7a01034421dd7fe"
+    },
+    {
+      "path": "tests/unit/test_events.gd",
+      "bytes": 1332,
+      "sha256": "344f0c784f0864e94cf46bd0cf300ed201099511e93ba7581e7ce7ac4427b680"
+    },
+    {
+      "path": "tests/unit/test_events.gd.uid",
+      "bytes": 20,
+      "sha256": "5d4930829ce8e59394f3305c6ba83fecd1aa25c7e143345380e2b212585ad50d"
+    },
+    {
+      "path": "tests/unit/test_m3_passives.gd",
+      "bytes": 4127,
+      "sha256": "fecaea51b82c45a06779289e8dbb9f7f451245d7391b677a932c0106635af9cf"
+    },
+    {
+      "path": "tests/unit/test_m3_passives.gd.uid",
+      "bytes": 20,
+      "sha256": "cfd58454b4f3bbfda0df8e33f9a55f4a91bf2a7a595bcba3e5ba5321a21e32bc"
+    },
+    {
+      "path": "tests/unit/test_permanent_progression.gd",
+      "bytes": 1133,
+      "sha256": "f2a5271aa043c2e76e9ff7fe9f6457e8f7ab57b4b5dc348d1f6d3f2682adc8d7"
+    },
+    {
+      "path": "tests/unit/test_permanent_progression.gd.uid",
+      "bytes": 20,
+      "sha256": "7dfc75a4e5a7e661d70f385e60cc041e34ca20ba5395db21dfe21625f8e75834"
+    },
+    {
+      "path": "tests/unit/test_profession_abilities.gd",
+      "bytes": 20148,
+      "sha256": "7dcea085387a191f1124fa0cfdb923e2ccd8c07a7ea94bb4ceaacedfed2b2e34"
+    },
+    {
+      "path": "tests/unit/test_profession_abilities.gd.uid",
+      "bytes": 20,
+      "sha256": "cadc31d256239e25c4fc2c8b60b52149f17e7523c4667bece81edfbf0a641e78"
+    },
+    {
+      "path": "tests/unit/test_promotion.gd",
+      "bytes": 2140,
+      "sha256": "d9da1f14f8c869362d0c2dd7006af76f697abfe201faa5ecb1f1b19f28b5da6e"
+    },
+    {
+      "path": "tests/unit/test_promotion.gd.uid",
+      "bytes": 20,
+      "sha256": "fb7cec308bd7e40a59dd41dc2d49c6c5dc7d2a25fc80a4486d8e73d268570547"
+    },
+    {
+      "path": "tests/unit/test_recruitment.gd",
+      "bytes": 5460,
+      "sha256": "6ebefc083fae616e34177646623f415b6344bf096ad3238411582c9526f73c5c"
+    },
+    {
+      "path": "tests/unit/test_recruitment.gd.uid",
+      "bytes": 20,
+      "sha256": "d566f0c52baae5549a29c0b6194ed8e0830cf4992376692ef9539105aaef1101"
+    },
+    {
+      "path": "tests/unit/test_rescue.gd",
+      "bytes": 2419,
+      "sha256": "bccefddb770604b23ce261058a748a8e5433cc11c4ac369b776c6e23cccc0bbb"
+    },
+    {
+      "path": "tests/unit/test_rescue.gd.uid",
+      "bytes": 20,
+      "sha256": "035a3e1387b9cf7cc05df053716c4c1e356d6d922a0ba07890226778984c4167"
+    },
+    {
+      "path": "tests/unit/test_run_outcomes.gd",
+      "bytes": 2271,
+      "sha256": "332022acee5fb293b21633bbce9629e8f6efbac8a8a904c25211aa9aca696be6"
+    },
+    {
+      "path": "tests/unit/test_run_outcomes.gd.uid",
+      "bytes": 19,
+      "sha256": "2750b2acb44dcff9e44615182ba94a4bf9b2bf05e073b331d266297ea14c6b0b"
+    },
+    {
+      "path": "tests/unit/test_run_upgrades.gd",
+      "bytes": 3085,
+      "sha256": "1f7479f57bc785eef184883d2ebcd97a5c16ccd8b598b7a300af931a9707020e"
+    },
+    {
+      "path": "tests/unit/test_run_upgrades.gd.uid",
+      "bytes": 19,
+      "sha256": "b87a4ab77ee1a1e2066a467ea9e49dcb05b5eef6401c321b741cd43dada49485"
+    },
+    {
+      "path": "tests/unit/test_seed_streams.gd",
+      "bytes": 1071,
+      "sha256": "82f082ae71ba42f4425845b2cffdcc8cd130d8cbb8d3f58b27784c4f65184a55"
+    },
+    {
+      "path": "tests/unit/test_seed_streams.gd.uid",
+      "bytes": 19,
+      "sha256": "e93c5bd2413a17d049cc3416e12c6ec62f25976433922711ad50c7d9c845b1f4"
+    },
+    {
+      "path": "tests/unit/test_voice_allocator.gd",
+      "bytes": 2248,
+      "sha256": "a3e0a15c5614a0cc4302d8c3e65cdab0d4a2b7df550d6aa761e201d07275c96b"
+    },
+    {
+      "path": "tests/unit/test_voice_allocator.gd.uid",
+      "bytes": 20,
+      "sha256": "bb49d903527e061c7ec97c441893cc62ce27b1fd93ad99326be4b5cdb2d4b6b4"
+    },
+    {
+      "path": "tests/unit/test_waves.gd",
+      "bytes": 8355,
+      "sha256": "17f2673423d9857d7ad4008d9b31e094121d3877a30ead9bda2d97645f47cc76"
+    },
+    {
+      "path": "tests/unit/test_waves.gd.uid",
+      "bytes": 20,
+      "sha256": "f6111339ae4f7b8713cae876009e5122e50a7bdbc2d97c02f8365ea3f4d05e20"
+    },
+    {
+      "path": "tests/validate_content.gd",
+      "bytes": 1469,
+      "sha256": "9c53e76a8eafde050ad36f0762506999c591b7197574197c40304206cb6cf5ab"
+    },
+    {
+      "path": "tests/validate_content.gd.uid",
+      "bytes": 19,
+      "sha256": "39425da31fa20b43b29d0ad6b4e8c5840ee16015d64d151bce244707a1eec66f"
+    },
+    {
+      "path": "tools/bake_coast_art.gd",
+      "bytes": 1114,
+      "sha256": "c7d62a3725132f54f458eb5b2931a474aaa5b4d81a224de84ba5f6e5de71815f"
+    },
+    {
+      "path": "tools/bake_enemy_art.gd",
+      "bytes": 1558,
+      "sha256": "ce4db7583634a7187ea185d85a8afd933a84f01adf1abfd8a746b43e61030946"
+    },
+    {
+      "path": "tools/benchmark_quality.ps1",
+      "bytes": 3027,
+      "sha256": "838694f348cfd105b31cbdb005f897e8af089f8f18f640f577296bf2f861b0a4"
+    },
+    {
+      "path": "tools/build_m2_evidence_gallery.py",
+      "bytes": 16413,
+      "sha256": "ecbbd063c501caaed10beeab48d0e18ea6aaeb702f659b30e11c022bd528550b"
+    },
+    {
+      "path": "tools/build_sword_stimuli.py",
+      "bytes": 9612,
+      "sha256": "d1612220b3202fdf222974d31b06bce1ec14556d5de0e667c68f0a697a587220"
+    },
+    {
+      "path": "tools/capture_loopback.ps1",
+      "bytes": 8743,
+      "sha256": "9f6f23ce6a112ae9daa1b7465860587aebe6c478d10cef779a4a64f6d57b19d7"
+    },
+    {
+      "path": "tools/check_002_docs.py",
+      "bytes": 5770,
+      "sha256": "f03138046fe2b357d651e01f4a647226d85e0da1fea080651fd0c10e49f1b482"
+    },
+    {
+      "path": "tools/check_003_docs.py",
+      "bytes": 6257,
+      "sha256": "f69854d4edeaff7a8a806ddb1b66e511f0d92d27282352bd57424a3330656b2f"
+    },
+    {
+      "path": "tools/check_m2_lock.ps1",
+      "bytes": 2387,
+      "sha256": "5494a7ffc06c47de99326a899ce36f3b0bed1cd92699d040e6efa130e22fd163"
+    },
+    {
+      "path": "tools/check_quality_docs.mjs",
+      "bytes": 2276,
+      "sha256": "b918aa0363099e99a94629526239c7300fc6ae3f679fba05bb34e9eba5a3c8c3"
+    },
+    {
+      "path": "tools/create_m1_content.ps1",
+      "bytes": 10373,
+      "sha256": "d861f56370877c0bb07ea6dea5fc6824688cfabfe7b285ebfa5df1d3c5a2b08c"
+    },
+    {
+      "path": "tools/create_m3_fixture.gd",
+      "bytes": 475,
+      "sha256": "eb5a88d7f55620291ae4b6489e51394354e4ed371dc884b076cd76271563b0cf"
+    },
+    {
+      "path": "tools/generate_combat_audio.py",
+      "bytes": 4652,
+      "sha256": "1e4b7bb7f61776be50366414d4e84fdc4128721133da17f0d76b9f0222ac7009"
+    },
+    {
+      "path": "tools/inspect_openings_002.gd",
+      "bytes": 784,
+      "sha256": "9f73eaec0904ac28982728eb961fabb6f70e6e87e520402cf8351b493e246a21"
+    },
+    {
+      "path": "tools/m2_release_graphical.gd",
+      "bytes": 4653,
+      "sha256": "b6482dbad7496765bcd9ea834bd5c0a2db36d0c480b21846cc5da01f0af01973"
+    },
+    {
+      "path": "tools/m3_release_graphical.gd",
+      "bytes": 6911,
+      "sha256": "e2033696b204c66bbc47957cc493cfd0bcbf524a78ad3b40aaeaaec8d2781943"
+    },
+    {
+      "path": "tools/m4_m2_release_graphical.gd",
+      "bytes": 5208,
+      "sha256": "6cb090b15807960a2ef2d2760cbce260cacc50b18586dcf709e996eace5a6244"
+    },
+    {
+      "path": "tools/m4_m3_release_graphical.gd",
+      "bytes": 6919,
+      "sha256": "8a55cdf897912d7951d8d22e7df593eb04307707551c8c9ab70713faa226012a"
+    },
+    {
+      "path": "tools/m4_m4_release_graphical.gd",
+      "bytes": 7286,
+      "sha256": "0072d65abfa7cbd42936200d45de343e1ac111f3ee35cd1ce40c29a0efda3acc"
+    },
+    {
+      "path": "tools/m4_release_graphical.gd",
+      "bytes": 8370,
+      "sha256": "c4d4a6bbc112a9f9f4f32831f3b82d9740746c3b2da6e8030180f9742549dbb3"
+    },
+    {
+      "path": "tools/pacing_benchmark_contract.ps1",
+      "bytes": 3475,
+      "sha256": "8c849c72b045a55b7c6db00019f4abe4f407b9a5d9f1c61d3dac194771b0e04e"
+    },
+    {
+      "path": "tools/quality_metrics.mjs",
+      "bytes": 582,
+      "sha256": "695da75e78f6be11a342bff82cacd4c14d78ad4fcebcf05538a70b2b4e02e3f0"
+    },
+    {
+      "path": "tools/run_benchmarks.ps1",
+      "bytes": 8110,
+      "sha256": "d38f679bb3431d44763ec35a97cd7f6fd90eae8800a94949096d14b3bb16cc8b"
+    },
+    {
+      "path": "tools/run_debug_validation.ps1",
+      "bytes": 3737,
+      "sha256": "4ed5269c19e90dcf8b62730dbb2f88c3b3da0d7c26e00ee7cb0936aebbb615e5"
+    },
+    {
+      "path": "tools/run_m2_benchmarks.ps1",
+      "bytes": 190,
+      "sha256": "1d7454e288e19320b7d65581d7005fc720c1c62acdd7619ba88ad81d95c9f838"
+    },
+    {
+      "path": "tools/run_m4_benchmarks.ps1",
+      "bytes": 190,
+      "sha256": "d87b20219cf243aace5597b98666094ba29e0efaa8320858718797472c108f01"
+    },
+    {
+      "path": "tools/run_m4_release_regressions.ps1",
+      "bytes": 4366,
+      "sha256": "1afb1fc6b690412b0e23bc9cfe3cb4a8784e95ffbebb756e1cefd07082861721"
+    },
+    {
+      "path": "tools/run_validation.ps1",
+      "bytes": 16770,
+      "sha256": "d9426096816f985f735400a6f93d480857a019700fe53a636853b9127cc169c5"
+    },
+    {
+      "path": "tools/score_listening.py",
+      "bytes": 3564,
+      "sha256": "f29e37fcbfe725afe90732380f7838d15a641a29e85781d607ab057880fe83b4"
+    },
+    {
+      "path": "tools/sword_identity_compare.py",
+      "bytes": 13062,
+      "sha256": "330f171f9f856020e7049dd1d8f2517cd1608ce4455f7f4073b7794b3c42d644"
+    },
+    {
+      "path": "tools/sword_identity_contract.ps1",
+      "bytes": 8555,
+      "sha256": "59f09a73156a973271a576a741a669b5568fcbe8a8f047725b3d15be2c76609e"
+    },
+    {
+      "path": "tools/test_003_task_audit.py",
+      "bytes": 1844,
+      "sha256": "074e19488cc52130a144f070210e6a72785d5aedd820eb85e684368a9b7bc63e"
+    },
+    {
+      "path": "tools/test_pacing_benchmark.ps1",
+      "bytes": 3314,
+      "sha256": "db305ed4ebca99a5ac6da229e998a92422fdbd8217380b5ddccdf63dcb5953f0"
+    },
+    {
+      "path": "tools/test_sword_identity.ps1",
+      "bytes": 7776,
+      "sha256": "4c6d259d8bdb52e6f2ea68767d74b529498c0c676bf9bed9a68d1b70c06cb563"
+    },
+    {
+      "path": "tools/test_sword_lifecycle.py",
+      "bytes": 4173,
+      "sha256": "7f31109f6818581ec0f0e4752a17ead4e83951b29ae96cbd1576e71bf605b69d"
+    },
+    {
+      "path": "tools/validate_pacing_audio.ps1",
+      "bytes": 21623,
+      "sha256": "94affe6ea4dcd9beac4aa483345e6188391f4f20c852bd06dfe0c785fc6b1544"
+    },
+    {
+      "path": "tools/validate_quality.ps1",
+      "bytes": 4506,
+      "sha256": "5834bc79a7318de7948fbde07398541486d77a82b383830750544d1dd9136735"
+    },
+    {
+      "path": "tools/validate_sword_identity.ps1",
+      "bytes": 13781,
+      "sha256": "8dd1658aa9f0324c7c94fa60f39eb3340bb062e2a200f53c9719adcb3941b4cc"
+    }
+  ],
+  "engine_templates": [
+    {
+      "path": "tools/godot-4.5/Godot_v4.5-stable_win64.exe",
+      "bytes": 162825224,
+      "sha256": "5ea93bab9cb6d2dc0824a41e8465828390f7e870535cd8f0690dcf6fa9db0fd2"
+    },
+    {
+      "path": "tools/godot-4.5/Godot_v4.5-stable_win64_console.exe",
+      "bytes": 197640,
+      "sha256": "7b77f3735dec3a32bb20af29cc1900583795d1de82a14f23d23350a88ec85faf"
+    },
+    {
+      "path": "tools/godot-4.5-templates/templates/windows_debug_x86_64.exe",
+      "bytes": 94566400,
+      "sha256": "9764f2cf12f62060c3e80777f5503c3e6bd755da1ad47a97512c8505aa05c219"
+    },
+    {
+      "path": "tools/godot-4.5-templates/templates/windows_debug_x86_64_console.exe",
+      "bytes": 188928,
+      "sha256": "0c7e025893c854ae9498f1807b0c1a3cd82405b9b5c0afb0006c72437f3f0bcf"
+    },
+    {
+      "path": "tools/godot-4.5-templates/templates/windows_release_x86_64.exe",
+      "bytes": 96762368,
+      "sha256": "5bae54022c7e699b6f0f26230cf49a01c3582640623c6cf7f055c15eac9c5f29"
+    },
+    {
+      "path": "tools/godot-4.5-templates/templates/windows_release_x86_64_console.exe",
+      "bytes": 188928,
+      "sha256": "4002eeffb14a7af3da16e5b0be5b7f5da773f2117d819b33226dbcd1d6562951"
+    },
+    {
+      "path": "tools/godot-4.5-templates/templates/version.txt",
+      "bytes": 11,
+      "sha256": "cc8b8ef80281f16b5d4fc3ca7c0889e440859164753e5f24dc84f80fe00fb0fc"
+    }
+  ],
+  "bus_layout": "default_bus_layout.tres",
+  "pack_mode": "embedded PCK, export_presets.cfg binary_format/embed_pck=true",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "decision_protocol": {
+    "party": [
+      "aren",
+      "lia",
+      "milo"
+    ],
+    "upgrades": 10,
+    "selection": "first authoritative option at each mounted offer",
+    "promotions": 3,
+    "branches": "first authoritative branch for each member, existing coordinator order",
+    "input_guard_ms": 180,
+    "controls": "upgrade 1; branch 1 then native Confirm; no added waits"
+  },
+  "host": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "processor_env": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "hardware_status": "CIM queries denied; CPU/GPU/RAM/driver not independently verified; reference acceptance pending",
+    "power": "Balanced (powercfg /getactivescheme)",
+    "gpu_observed": "NVIDIA GeForce GTX 1650; OpenGL 3.3.0 NVIDIA 546.30 (actual validation engine log); not specified GTX1050Ti reference"
+  },
+  "profiles": "test-only isolated APPDATA; no real-profile source included",
+  "baseline_screenshots_audio": "pending capture; not established by archive",
+  "exports": [
+    {
+      "path": "builds/baselines/007-level-promotion-experience/exports-v1/AbyssExpedition-debug.console.exe",
+      "bytes": 188928,
+      "sha256": "0c7e025893c854ae9498f1807b0c1a3cd82405b9b5c0afb0006c72437f3f0bcf",
+      "pack": "embedded"
+    },
+    {
+      "path": "builds/baselines/007-level-promotion-experience/exports-v1/AbyssExpedition-debug.exe",
+      "bytes": 96903040,
+      "sha256": "f544643ebb3d6edb3ccd002a67622410324b8802f76bb8f8279a00ab3a4ac616",
+      "pack": "embedded"
+    },
+    {
+      "path": "builds/baselines/007-level-promotion-experience/exports-v1/AbyssExpedition.console.exe",
+      "bytes": 188928,
+      "sha256": "4002eeffb14a7af3da16e5b0be5b7f5da773f2117d819b33226dbcd1d6562951",
+      "pack": "embedded"
+    },
+    {
+      "path": "builds/baselines/007-level-promotion-experience/exports-v1/AbyssExpedition.exe",
+      "bytes": 99099008,
+      "sha256": "c550bc5bb191bcc1f59c1f31d733aaa58cdea8d77b04e60337f6aa0df770cfbf",
+      "pack": "embedded"
+    }
+  ],
+  "export_evidence": "baseline/validation-v1/export.log, debug-export.log, debug-release-denial.log, debug-exported-graphical.log",
+  "source_after_validation": {
+    "runtime_changes": [],
+    "generated_tool_changed": [
+      "tools/m2_release_graphical.gd"
+    ],
+    "explanation": "Existing wrapper regenerates an external test harness, excluded from exports. Archived original retained; no runtime/source/data/scene changes."
+  },
+  "adapters": [
+    {
+      "path": "docs/validation/level-promotion-experience/baseline/paired_input_capture.gd",
+      "sha256": "5f2fd029ae81773dd30b606361d9095214259ba227dca92c359e92601407d116",
+      "status": "frozen before first execution; validation only; current source frozen runtime unchanged",
+      "purpose": "three-seed real-input traces/PCM/screenshots/dense human stimuli and authoritative derive golden fixtures"
+    }
+  ],
+  "paired_capture": {
+    "directory": "docs/validation/level-promotion-experience/baseline/paired-v1",
+    "exit": 0,
+    "seed_steps": {
+      "101": 13,
+      "202": 13,
+      "303": 13
+    },
+    "failures": [],
+    "files": [
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-101-0.png",
+        "sha256": "f41e404595b2905846e66a38829f4d312d3f7c7f5a402572d25c114c09259e2d"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-101-1.png",
+        "sha256": "91ff93fae20b0e88253cb58404c6c657d37660bc683ba28cef9e442f52b9462e"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-101-2.png",
+        "sha256": "c234a91dcd1cd8e304a4ca4042edaeb38d849bfa923d6c814d5f55a654d97392"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-101-3.png",
+        "sha256": "96c2b2324c1b4c51fc530bebd21f3c24e8bf717cdc7cc3c271e078ea42376f3c"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-202-0.png",
+        "sha256": "1097e3cf1f685900b32ca47108eac2ef532b979bbf84cd90953456d88f825ea8"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-202-1.png",
+        "sha256": "cc36808cbba9d0ca6a4f2cbadcadf474fd87706b9514d66095ab247db43d0dbe"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-202-2.png",
+        "sha256": "2b5ca42eb19add5be7cf71b5cc5b2ce9d114372b1112e916bafd2cd121dddcf4"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-303-0.png",
+        "sha256": "773fe449975bda070d3e35be436316903bd7590b2074c75f9f3d1c6f2d1dde6f"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-303-1.png",
+        "sha256": "3437b9f85b53fc2aadd06c171d2d10562e1891f6cff9b41e12d271007b5e0f5e"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/danger-303-2.png",
+        "sha256": "0908ed3a52d64b25f7fa0f4bf75f9548127a5d3cb9313c15d13c164113b28690"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/frozen-derivation.json",
+        "sha256": "784521d7ef637271902651b77ad0db361d45e47aad45c7a89ff3b49d9da650e8"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/invocation.json",
+        "sha256": "d443b2ed63890444157009a78735ce8f50b11e48ebdf3e6b2bcb9b396b387172"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/paired-input.json",
+        "sha256": "80205e01fa900a9e2cac7abee064d49b52b1cbddcef51d03148668fa045fb07c"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-101-accepted.png",
+        "sha256": "a30eb542d435bda96c4c83d9f6e62feddbdf7e2fecfaaa0a0542d675abd38c42"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-101-branch-0.png",
+        "sha256": "2eb64c39ff0f7f3f94db0024f9200e0ef95a45f0185dc8d0f1a9ac05eb62e866"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-101-branch-1.png",
+        "sha256": "5d49420a745529109b86b5696a5c6dff098e5d740cab9ffa0c54c8779523af64"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-101-branch-2.png",
+        "sha256": "30ea19304054142ab0752065f5bc4b88d185601190a31baa7d7fe910897b31d8"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-101-first-upgrade.png",
+        "sha256": "4ce0381c993b760f4acbf51af49bfd998d2136cfed8a017e74bed9b8f0317e7e"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-202-accepted.png",
+        "sha256": "cf006357ee3e57aacac721d9ccc8fa0ca7ab82f3eb15fa3806dcaba9d9afddfe"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-202-branch-0.png",
+        "sha256": "21154be25b01146179cad0ee1eaa332f44aedd23f948c9ce4c8013ef894f8f51"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-202-branch-1.png",
+        "sha256": "b1868ce765e45e1ca23a8e7595584a0c3b149cb30f26251dd0bfa810e041807f"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-202-branch-2.png",
+        "sha256": "5dcc1c9de285f837479afa9437e9d2ad07d3cc4e6158fdf0aed7848c70a771bd"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-202-first-upgrade.png",
+        "sha256": "6cb8f93e19f6f145f2d940eb102de8a07918e9b6115b8701eeb24d1708e9a077"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-303-accepted.png",
+        "sha256": "be7829172e1bf7a0812e99fdd65a423a35c535bb32a5b5d1225883f83a2d900a"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-303-branch-0.png",
+        "sha256": "9e0ad5992d1d4e783bf3048b1341ae462bff0440bb71e3e60ebfa3c6e151de11"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-303-branch-1.png",
+        "sha256": "ed82e9741716c346fbe876334480adf210723717eb8c724afc87128478454e2a"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-303-branch-2.png",
+        "sha256": "de6743b1742db1e00a3b8e4976890823b98705e259cd82c35996f30799e71d2e"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/seed-303-first-upgrade.png",
+        "sha256": "93e33d2d76e0a38c05546ea8a9f9b639d7cc72a8b5c2e20463cf14d272d25712"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/source-pcm-entry.wav",
+        "sha256": "5c68cd35644b011e5e8d58eff87c631a3565ad9f0bc7382aa46f03ff0b87c077"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/source-pcm-promotion.wav",
+        "sha256": "9a7e41a513a8c7f3e1b56301c0a30e21ca3b055a00b9f3322a32d1ff0fe850ea"
+      },
+      {
+        "path": "docs/validation/level-promotion-experience/baseline/paired-v1/source-pcm-upgrade.wav",
+        "sha256": "dea9a8a2d814567f9e46177da5be249066093e42be8bb65d79b8e7b24c594fd1"
+      }
+    ]
+  }
+}

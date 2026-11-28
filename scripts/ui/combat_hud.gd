@@ -25,35 +25,44 @@ var corruption_bar: ProgressBar
 var health_trail: ProgressBar
 var trail_value: float = -1
 var previous_tick: int = -1
+var build_rack: Control
+var hp_panel_style: StyleBoxTexture
+var last_hero_hurt_until: int = -1
+var hurt_pulse_until: int = -1
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel(Rect2(8, 7, 206, 44))
+	theme = UITheme.make_game_theme()
+	hp_panel_style = panel(Rect2(8, 7, 206, 44))
 	panel(Rect2(252, 5, 136, 44))
 	panel(Rect2(430, 7, 202, 44))
 	hero_label = label_at(Vector2(16, 9), 11, MINT)
-	values = label_at(Vector2(16, 23), 10, Color("dce9e3"))
-	health_trail = bar(Vector2(16, 37), Vector2(190, 7), Color("d39a67"))
-	health_bar = bar(Vector2(16, 37), Vector2(190, 7), MINT)
+	values = label_at(Vector2(16, 22), 10, Color("dce9e3"))
+	health_trail = bar(Vector2(16, 36), Vector2(190, 9), Color("d39a67"))
+	health_bar = bar(Vector2(16, 36), Vector2(190, 9), MINT)
 	var empty = StyleBoxEmpty.new()
 	health_bar.add_theme_stylebox_override("background", empty)
 	xp_title = label_at(Vector2(438, 9), 11, Color("a7ccee"))
-	xp_label = label_at(Vector2(438, 23), 10, Color("dce9e3"))
-	xp_bar = bar(Vector2(438, 37), Vector2(186, 7), Color("75a9d0"))
-	clock_label = label_at(Vector2(252, 4), 22, GOLD, 136)
+	xp_label = label_at(Vector2(438, 22), 10, Color("dce9e3"))
+	xp_bar = bar(Vector2(438, 36), Vector2(186, 9), Color("75a9d0"))
+	clock_label = label_at(Vector2(252, 4), 20, GOLD, 136)
+	clock_label.add_theme_font_override("font", UITheme.body_bold_font())
+	clock_label.add_theme_constant_override("outline_size", 2)
+	clock_label.add_theme_color_override("font_outline_color", UITheme.OUTLINE)
 	goal_label = label_at(Vector2(252, 32), 9, MUTED, 136)
 	panel(Rect2(452, 284, 180, 66))
-	corruption_label = label_at(Vector2(461, 289), 11, Color("c6a6e8"))
-	corruption_bar = bar(Vector2(461, 309), Vector2(162, 4), Color("a780ce"))
-	corruption_detail = label_at(Vector2(461, 316), 9, MUTED)
+	corruption_label = label_at(Vector2(461, 289), 10, Color("c6a6e8"))
+	corruption_bar = bar(Vector2(461, 307), Vector2(162, 7), Color("a780ce"))
+	corruption_detail = label_at(Vector2(461, 317), 9, MUTED)
 	seed_label = label_at(Vector2(461, 332), 9, MUTED)
 	party_label = label_at(Vector2(12, 310), 10, MINT)
 	rescue_label = label_at(Vector2(100, 263), 11, GOLD, 440)
 	var help = label_at(Vector2(12, 338), 10, MUTED)
 	help.text = "WASD move   /   Auto attack   /   Esc pause"
-	boss_label = label_at(Vector2(170, 61), 11, Color("f4baac"), 300)
-	boss_bar = bar(Vector2(200, 80), Vector2(240, 5), Color("c76b79"))
+	boss_label = label_at(Vector2(170, 58), 16, Color("f4baac"), 300)
+	UITheme.style_title(boss_label, 16, Color("f4baac"))
+	boss_bar = bar(Vector2(200, 80), Vector2(240, 8), Color("c76b79"))
 	boss_bar.hide()
 	promotion_button = Button.new()
 	promotion_button.name = "RunPromotion"
@@ -61,30 +70,28 @@ func _ready() -> void:
 	promotion_button.size = Vector2(156, 26)
 	promotion_button.add_theme_font_size_override("font_size", 11)
 	promotion_button.text = "Promotion / RUN Lv15"
+	UITheme.apply_primary_button(promotion_button)
 	promotion_button.pressed.connect(func(): run.choices.request_promotion(run))
 	promotion_button.hide()
 	add_child(promotion_button)
+	build_rack = preload("res://scripts/ui/build_rack.gd").new()
+	add_child(build_rack)
 
-func panel(rect: Rect2) -> void:
+func panel(rect: Rect2) -> StyleBoxTexture:
 	var box = Panel.new()
 	box.position = rect.position
 	box.size = rect.size
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(INK, 0.96)
-	style.border_color = Color("34444c")
-	style.set_border_width_all(1)
+	var style = UITheme.panel_box("surface", 0, 0)
 	box.add_theme_stylebox_override("panel", style)
 	add_child(box)
+	return style
 
 func label_at(at: Vector2, size_value: int, tint: Color, width: float = 0) -> Label:
 	var item = Label.new()
 	item.position = at
 	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	item.add_theme_font_size_override("font_size", size_value)
-	item.add_theme_color_override("font_color", tint)
-	item.add_theme_color_override("font_shadow_color", Color("071018"))
-	item.add_theme_constant_override("shadow_offset_y", 1)
+	UITheme.style_label(item, size_value, tint)
 	if width > 0:
 		item.size.x = width
 		item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -96,18 +103,17 @@ func bar(at: Vector2, dimensions: Vector2, tint: Color) -> ProgressBar:
 	item.position = at
 	item.show_percentage = false
 	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fill = StyleBoxFlat.new()
-	fill.bg_color = tint
-	item.add_theme_stylebox_override("fill", fill)
-	var background = StyleBoxFlat.new()
-	background.bg_color = Color("26343f")
-	item.add_theme_stylebox_override("background", background)
+	item.add_theme_stylebox_override("fill", UITheme.bar_fill_box(tint))
+	item.add_theme_stylebox_override("background", UITheme.bar_frame_box())
 	add_child(item)
 	item.size = dimensions
 	return item
 
 func bind_run(expedition) -> void:
 	run = expedition
+	last_hero_hurt_until = -1
+	hurt_pulse_until = -1
+	build_rack.bind_run(run)
 	run.state_changed.connect(refresh)
 	refresh()
 
@@ -118,6 +124,14 @@ func refresh() -> void:
 	var maximum: float = run.hero.health.maximum
 	hero_label.text = "%s / %s" % [run.hero.definition.display_name.to_upper(), String(run.hero.profession.id).capitalize()]
 	values.text = "HP  %d / %d" % [ceili(hp), ceili(maximum)]
+	# Localized hurt pulse on the HP panel; active-tick driven so pause freezes it. No full-screen effect.
+	var hurt_until: int = run.hero.health.hurt_until
+	if hurt_until > run.clock.tick and hurt_until != last_hero_hurt_until:
+		last_hero_hurt_until = hurt_until
+		hurt_pulse_until = run.clock.tick + 14
+	var pulse: float = clampf((hurt_pulse_until - run.clock.tick) / 14.0, 0.0, 1.0)
+	hp_panel_style.modulate_color = Color.WHITE.lerp(Color("ff9387"), pulse * 0.85)
+	values.add_theme_color_override("font_color", Color("dce9e3").lerp(Color("ff9387"), pulse * 0.85))
 	health_bar.max_value = maximum
 	health_bar.value = hp
 	# An active-tick-only damage trail; it cannot animate through a pause.
@@ -152,9 +166,9 @@ func refresh() -> void:
 		"declined": rescue_label.text = "Rescue declined / Available next expedition"
 		_: rescue_label.text = ""
 	if run.boss_actor != null:
-		boss_label.text = "T I D E B O U N D   H I E R O P H A N T"
+		boss_label.text = "Tidebound Hierophant"
 		boss_bar.show()
 		boss_bar.max_value = run.boss_actor.health.maximum
 		boss_bar.value = run.boss_actor.health.current
 	elif run.clock.tick >= 32400:
-		boss_label.text = "THE HIEROPHANT APPROACHES"
+		boss_label.text = "The Hierophant Approaches"

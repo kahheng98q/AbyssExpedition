@@ -95,6 +95,7 @@ This complements injected engine input and screenshots; automation cannot confir
 
 - Double-click **Play Debug.cmd** from Explorer. Confirm current Q1 visuals, **Developer Build** title and unobtrusive, readable **DEV** button. Test a physical F9/Fn+F9 with game focus and a real mouse click.
 - Visit guild → selection → roster → promotion → recruitment → guild; use DEV/F9 on each screen. Tab through XP input and close with F9. No extra panel should appear.
+- During Start Expedition loading, open DEV with the mouse or physical F9: the pending normal launch should cancel, the existing sandbox should open, and no stale run should appear afterward. Loading feedback is brief on fast machines; this remains a human check, separate from injected-input automation.
 - Start seed 101; open DEV, change XP/level, reach RUN Lv15, preview a promotion, add an owned companion, heal/toggle God Mode, reserve enemy/boss, inspect FPS/seed and try speed. Resume to see warnings/attacks.
 - Esc pause → DEV → close: the manual pause remains. Resume, reopen and restart; same seed returns, temporary modifiers reset, DEV/F9 still work. Abandon to results and return to guild; entry persists.
 - Resize to 1280×720, 1920×1080 and 1371×813. Confirm DEV does not obscure HUD actions and the overlay draws above menus/modals. Scroll all tabs. End sandbox; normal save remains unchanged.
@@ -135,3 +136,15 @@ Modified:
 ## 002 暂停与音效补充 · 2026-10-19
 
 失焦单独持有focus暂停；回到窗口只释放自身token。DEV打开时战斗声及升级声随debug token冻结，关闭后仍尊重level/manual/focus等原因。App继续持有唯一面板，原控件/沙盒与Play Debug.cmd启动方式保留。物理键鼠清单仍待人工执行；本切片证据见[验收矩阵](validation/combat-pacing-audio/acceptance.md)。
+
+## 005 公会改版验证 · 2026-10-22
+原面板、App单例、DEV/F9、沙盒及发布防护源码保留。最新逻辑140项、源码图形116项通过。
+新导出实际启动被Windows Application Control 4551拒绝，故导出Debug图形和实际Release
+拒绝检查受阻，不能记为通过。原有人工烟测清单继续有效。
+[完整记录](validation/guild-hub-20261022/results.md)。
+
+## 006成长界面回归 · 2026-10-23
+当前升级卡/转职页仍复用App-owned DEV与F9。源码debug_panel140、受控DEV图形116通过；普通/DEV1×/2×/4×剑系真实时钟各十轮通过。新Debug/Release导出已生成，但实际启动返回Windows4551，本轮导出Debug图形与发布版拒绝调试未验；不要把旧发布结果替代本轮结果。最新完整证据见[006成长打磨](validation/progression-polish-20261022/results.md)。以上不代替本页原有真人鼠标/F9/暂停/重启清单。
+
+### 2026-10-24 出征加载修复
+加载层50低于原DEV层100；打开原面板会取消尚未完成的正常出征，避免延迟继续进入错误存档。源码与新导出DEV图形各116项、实际Release拒绝41项通过；历史4551记录保留。新加载鼠标/F9受控检查通过，物理输入与人工体验仍按上方清单待验。[本轮证据](validation/expedition-loading-20261024/results.md)。

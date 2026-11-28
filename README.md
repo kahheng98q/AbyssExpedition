@@ -1,16 +1,37 @@
 # Abyss Expedition — Milestone 4 — Abyss and Aetheran Coast
 
-> Current work: [004 Run Level Promotion](specs/004-run-level-promotion/spec.md). Every expedition starts BASE / RUN Lv1; at RUN Lv15 each living member chooses a run-only branch. No permanent levels, XP, saved branches or promotion materials. 17 native suites (10,152 assertions across incremental runs), source/export graphics and actual release denial passed. Native-focus long checks and human/natural-Lv15 acceptance remain open. [Current evidence](docs/validation/run-level-promotion/results.md).
+> 2026-11-27：**Neris已接入Pixel Snapper处理稿**，保留四方向原生像素，补齐88帧基础切片动画与头像；人物比旧版更高，碰撞/属性不变。双击 **Play Debug.cmd** → Begin Expedition → Neris。6组2,708项、角色图形25项通过；DEV图形最终116项通过，首次不稳定与原有replay 6项失败均保留。未导出新EXE。[当前设计](docs/visual-design/neris.md) · [验证](docs/validation/neris-pixelsnapper-20261127/results.md) · [范围](specs/008-tide-lantern-ranger/pixelsnapper-integration.md)。
 
-Offline Godot 4.5 survivor-style combat prototype with a guild hub, six collectible heroes, Sera's story rescue, earned-ticket recruitment, duplicate-token exchange and permanent collection progress. Six promotion branches and up to two AI companions remain available. Corruption brings XP rewards and tougher future waves; seeded contracts and three event types shape each coastal expedition. Original procedural placeholders; fully offline.
+> 2026-10-24 startup feedback: Start / Retry / New Expedition now render a loading page before saving and preparing combat; repeated clicks are coalesced. Related regression, full source graphical checks and three-window loading checks in new Debug/Release exports passed. The reported multi-second stall was not reproduced. [Screenshots, timings and limits](docs/validation/expedition-loading-20261024/results.md).
+
+> Current enhancement: [006 In-run Progression Polish](specs/006-progression-polish/spec.md) — visual upgrade cards, compact class paths, accepted-choice feedback and build icons. [Game Polish report](docs/visual-design/progression-polish.md) · [Evidence](docs/validation/progression-polish-20261022/results.md). Run current source with Play Debug.cmd.
+
+006 initial verification: 18 regression suites passed (10,188 assertions); new UI checks 297 and original sword checks 720 passed. That export attempt was blocked by Windows4551. The 2026-10-24 repair builds now pass exported DEV graphics and actual Release denial; [current evidence](docs/validation/expedition-loading-20261024/results.md). Human listening, natural Lv15 and reference performance acceptance remain open.
+
+> Previous hub enhancement: [005 Guild Hub](specs/005-guild-hub/spec.md) — visual collection, party editing, expedition preparation and recruitment. [Design and sources](docs/visual-design/guild-hub.md) · [Validation](docs/validation/guild-hub-20261022/results.md). Run current source with Play Debug.cmd.
+
+> Retained gameplay: [004 Run Level Promotion](specs/004-run-level-promotion/spec.md). Every expedition starts BASE / RUN Lv1; at RUN Lv15 each living member chooses a run-only branch. No permanent levels, XP, saved branches or promotion materials. 17 native suites (10,152 assertions across incremental runs), source/export graphics and actual release denial passed. Native-focus long checks and human/natural-Lv15 acceptance remain open. [Current evidence](docs/validation/run-level-promotion/results.md).
+
+Offline Godot 4.5 survivor-style combat prototype with a guild hub, seven collectible heroes, Sera's story rescue, earned-ticket recruitment, duplicate-token exchange and permanent collection progress. Six promotion branches and up to two AI companions remain available. Corruption brings XP rewards and tougher future waves; seeded contracts and three event types shape each coastal expedition. Original procedural placeholders; fully offline.
 
 
 ## Documentation / 开发文档
 
-- 当前004：[规格](specs/004-run-level-promotion/spec.md) · [计划](specs/004-run-level-promotion/plan.md) · [任务](specs/004-run-level-promotion/tasks.md) · [验证](docs/validation/run-level-promotion/results.md)。
+- 2026-11-28 Power Awakens 升级图标与卡片精修：[验证与实机截图](docs/validation/upgrade-icons-20261128/results.md) · [确定性烘焙脚本](tools/bake_upgrade_icons.gd) · [来源记录](assets/provenance.md)。12 种全彩 Neris Pixel Snapper 像素图标（`40×40` 卡片 + `16×16` HUD 构筑栏）、`54×54` 八角黄铜勋章与顶部布局精修；`Play Debug.cmd` 直接体验，未新导出 EXE。
+
+- 2026-11-27 Aren原稿重设计：[009规格](specs/009-aren-pixel-redesign/spec.md) · [任务](specs/009-aren-pixel-redesign/tasks.md) · [设计](docs/visual-design/aren.md) · [验证与实机截图](docs/validation/aren-redesign-20261127/results.md)。当前源码含原稿四向／头像／基础动作和转职武器；从 **Play Debug.cmd → Begin Expedition → Aren** 游玩。未新导出EXE。
+
+- 007基础层已实现并验证：[规格](specs/007-level-promotion-experience/spec.md) · [计划](specs/007-level-promotion-experience/plan.md) · [68项任务](specs/007-level-promotion-experience/tasks.md) · [验证指南](specs/007-level-promotion-experience/quickstart.md) · [当前基线](docs/validation/level-promotion-experience/baseline/results.md) · [验收账本](docs/validation/level-promotion-experience/acceptance.md)。[基础层证据](docs/validation/level-promotion-experience/foundation-v2/results.md)：11组2,886项、源码图形及四模式长时钟通过；纯计算／选择身份保护已实现。US1–US3、新实现导出、人工与配对性能待验。
+
+- 当前006：[规格](specs/006-progression-polish/spec.md) · [任务](specs/006-progression-polish/tasks.md) · [Game Polish报告](docs/visual-design/progression-polish.md) · [验证](docs/validation/progression-polish-20261022/results.md)。
+
+- 005公会：[规格](specs/005-guild-hub/spec.md) · [任务](specs/005-guild-hub/tasks.md) · [界面设计](docs/visual-design/guild-hub.md) · [验证与截图](docs/validation/guild-hub-20261022/results.md)。
+
+- 004局内成长：[规格](specs/004-run-level-promotion/spec.md) · [计划](specs/004-run-level-promotion/plan.md) · [任务](specs/004-run-level-promotion/tasks.md) · [验证](docs/validation/run-level-promotion/results.md)。
 
 - [Visual Development Dashboard / 离线开发图鉴](docs/game-development-dashboard.html) — screenshots, characters, promotion trees and verified status; open locally in a browser.
 - [Implementation Overview / 中文实现概览](docs/IMPLEMENTATION_OVERVIEW.md) — playable scope, limits and quick launch.
+- [Art Direction & Rules / 美术规范](docs/art-direction.md) — canonical Neris Pixel Snapper style, entity scale hierarchy, semantic color lock, promotion/portrait rules, and asset pipeline.
 - Spec Kit: [Spec](specs/001-abyss-expedition-mvp/spec.md) · [Plan](specs/001-abyss-expedition-mvp/plan.md) · [Tasks](specs/001-abyss-expedition-mvp/tasks.md) · [Constitution](.specify/memory/constitution.md).
 - 历史002实施： [002 计划](specs/002-combat-pacing-audio/plan.md) · [任务清单](specs/002-combat-pacing-audio/tasks.md) · [验证指南](specs/002-combat-pacing-audio/quickstart.md) · [2026-10-20 Phase 7实施](docs/validation/combat-pacing-audio/phase7-20261020/results.md) — 完整快照/终结计数/性能守卫已修复并通过窄测；完整M4/图形/新Debug及Release通过，人工验收开放。
 - Evidence: [Convergence fixes / 收敛修复与当前验收](docs/validation/convergence-2026-10-15.md) · [Previous full verification / 此前完整验证](docs/validation/verification-2026-10-15.md) · [M4 gate](docs/validation/m4-gate.md) · [Documentation audit](docs/validation/documentation-dashboard.md).
@@ -22,9 +43,9 @@ Offline Godot 4.5 survivor-style combat prototype with a guild hub, six collecti
 
 ## Play the Windows demo
 
-1. For current004, double-click `Play Debug.cmd` for pinned current source, or run `builds/windows/run-level-promotion/final-v9/AbyssExpedition-debug.exe` (DEV/F9) or `AbyssExpedition.exe` in the same folder (Release). Both exports passed actual launch and core graphical checks; Release rejects debug actions. Native real-clock focus checks and human/performance acceptance remain open. Older milestone builds are historical. Embedded exports need no separate PCK or Godot installation.
-2. In the guild, choose **Expedition**, then Aren (melee arc), Lia (straight arrows), or Milo (homing stars). All three starting classes are owned permanently without drawing. Recruited heroes become additional next-run selections.
-3. Use the displayed random seed or enter a decimal seed from **0 to 2147483647**, then choose **Start Expedition**. Clearing the field generates a new seed on the first press; press Start again to use it.
+1. Double-click **Play Debug.cmd** to run the current Guild Hub through pinned Godot 4.5. Export status and exact build paths are recorded in [005 validation](docs/validation/guild-hub-20261022/results.md); do not infer successful executable launch from export completion. Older milestone builds are historical.
+2. In the guild, choose **Begin Expedition**, then Aren (melee arc), Lia (straight arrows), Milo (homing stars), or Neris (tidebow, +15% speed). All starting classes are owned permanently without drawing. Recruited heroes become additional next-run selections.
+3. Expand **Expedition seed** to inspect or enter a decimal seed from **0 to 2147483647**, then choose **Start Expedition**. Clearing the field generates a new seed on the first press; press Start again to use it.
 4. Move with **WASD or arrow keys**. Attacks fire automatically toward nearby enemies. Collect the cyan diamond gems.
 5. At level-up, choose one of three upgrades by clicking, pressing **1/2/3**, or using arrows and **Enter**. The world stays frozen until you choose.
 6. Losing window focus pauses the run; regaining focus releases only its own pause reason. **Escape** pauses; Resume continues. Abandon requires a second confirmation. Escape cannot skip an upgrade.

@@ -13,9 +13,10 @@ Instructions for Codex/AI coding agents working in this repository. Apply them a
 1. Inspect relevant code, data, scene, requirements and existing tests first; preserve working behavior and module boundaries.
 2. Follow the active Spec Kit specification and constitution. For significant new scope, first update or request appropriate specification/task approval. Never treat unimplemented roadmap items as implicitly authorized.
 3. Use small changes, reusable systems, original assets, and data-driven `data/` Resources. Keep gameplay logic out of UI and visual assets. No backend, paid gacha or unauthorized dependencies.
-4. Keep deterministic runs, profile/save safety, the isolated developer F9 sandbox, and release-build debug restrictions intact.
-5. Test affected behavior. Use the pinned `tools/godot-4.5/` binary and applicable `tools/run_validation.ps1` switches; M4 full check: `./tools/run_validation.ps1 -M4 -Graphical -Export`. Run narrower checks when suitable. Do not claim graphical/manual testing from headless runs.
-6. Do not rerun the historical `tools/create_m1_content.ps1` over current content; it overwrites starter data.
+4. Follow the canonical art policy in `docs/art-direction.md`, `.agents/rules/art-rules.md`, and `.agents/skills/create-pixel-character/SKILL.md` for any character, enemy/boss, environment, VFX, or UI visual work (Neris Pixel Snapper baseline, 1:1 native texel hierarchy on `640×360`, semantic color lock, preview-first gate before game integration, and SHA256/provenance tracking).
+5. Keep deterministic runs, profile/save safety, the isolated developer F9 sandbox, and release-build debug restrictions intact.
+6. Test affected behavior. Use the pinned `tools/godot-4.5/` binary and applicable `tools/run_validation.ps1` switches; M4 full check: `./tools/run_validation.ps1 -M4 -Graphical -Export`. Run narrower checks when suitable. Do not claim graphical/manual testing from headless runs.
+7. Do not rerun the historical `tools/create_m1_content.ps1` over current content; it overwrites starter data.
 
 ## Protected Developer Debug Panel
 

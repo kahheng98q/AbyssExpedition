@@ -11,14 +11,15 @@ class Controlled:
 
 func run(t) -> void:
 	var p = ProfileData.fresh()
+	var initial_owned: int = p.owned.size()
 	p["tickets"] = 10
 	var provider = Controlled.new()
 	provider.values = [0, 1]
 	var candidate = RecruitmentService.candidate(p, 10, "test-draw", provider)
 	t.check(not candidate.is_empty(), "ten pull produces an atomic recruitment candidate")
 	if candidate.is_empty(): return
-	t.check(candidate.tickets == 0 and candidate.tokens == 8 and candidate.owned.size() == 5, "ten ordered pulls acquire two heroes and convert eight duplicates")
-	t.check(p.tickets == 10 and p.owned.size() == 3, "candidate does not change committed input")
+	t.check(candidate.tickets == 0 and candidate.tokens == 8 and candidate.owned.size() == initial_owned + 2, "ten ordered pulls acquire two heroes and convert eight duplicates")
+	t.check(p.tickets == 10 and p.owned.size() == initial_owned, "candidate does not change committed input")
 	t.check(candidate.history[0].results[0].hero == "brann" and candidate.history[0].results[1].hero == "nyra", "integer intervals zero Brann / one Nyra")
 	for balance in [0, 1, 9, 10]:
 		p.tickets = balance
@@ -40,7 +41,7 @@ func run(t) -> void:
 				if not duplicate:
 					tentative.append(result.hero)
 					newly += 1
-			t.check(candidate.tokens == 10 - newly and candidate.owned.size() == 3 + tentative.size(), "reward distribution for each ownership/outcome combination")
+			t.check(candidate.tokens == 10 - newly and candidate.owned.size() == initial_owned + tentative.size(), "reward distribution for each ownership/outcome combination")
 	# Statistical verification of the real generator and pool mapping, fixed before sampling.
 	var rng = DrawRng.restore(DrawRng.initial("20261015"))
 	var brann = 0
@@ -68,7 +69,7 @@ func run(t) -> void:
 		for result in candidate.history[0].results:
 			if result.hero == "brann": count += 1
 		histogram[count] += 1
-		if candidate.tokens + candidate.owned.size() - 3 != 10: reward_totals_valid = false
+		if candidate.tokens + candidate.owned.size() - initial_owned != 10: reward_totals_valid = false
 	var binomial = [1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1]
 	var batch_chi = 0.0
 	for i in range(11):

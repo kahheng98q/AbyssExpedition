@@ -18,11 +18,11 @@ static func payload_error(p, schema: int = ProfileData.SCHEMA) -> String:
 	if not p is Dictionary: return "Payload must be an object."
 	for key in ["owned", "active", "companions", "seed", "receipt"]:
 		if not p.has(key): return "Missing payload field: " + key
-	if not p.owned is Dictionary or p.owned.size() < 3 or p.owned.size() > (3 if schema == 1 else 6): return "Invalid owned roster size."
+	if not p.owned is Dictionary or p.owned.size() < 3 or p.owned.size() > (3 if schema == 1 else (6 if schema < 4 else ProfileData.BASES.size())): return "Invalid owned roster size."
 	for id in ProfileData.STARTERS:
 		if not p.owned.has(id): return "Missing starter " + id
 	for id in p.owned:
-		if not ProfileData.BASES.has(id) or (schema == 1 and id not in ProfileData.STARTERS): return "Unknown hero."
+		if not ProfileData.BASES.has(id) or (schema == 1 and id not in ProfileData.STARTERS) or (schema < 4 and id in ProfileData.BONUS_STARTERS): return "Unknown hero."
 		var h = p.owned[id]
 		if not h is Dictionary: return "Invalid owned record."
 		if schema >= 4:

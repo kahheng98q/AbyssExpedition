@@ -1,0 +1,207 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+Profile storage: C:/Users/kahhe/Documents/Codex/2026-11-26/referenced-chatgpt-conversation-this-is-an/work/neris-project/tools/runtime-appdata/Abyss Expedition/tests/debug-access-27248-1780849/
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-access-menu.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-access-menu
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-access-combat.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-access-combat
+FAIL: physical F9 closes from a focused XP input
+FAIL: mouse Close releases only debug combat pause
+FAIL: restart restores accessible unpaused existing panel
+Profile storage: C:/Users/kahhe/Documents/Codex/2026-11-26/referenced-chatgpt-conversation-this-is-an/work/neris-project/tools/runtime-appdata/Abyss Expedition/tests/debug-xp-buttons-27248-4157079/
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-xp-level-buttons.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-xp-level-buttons
+FAIL: cancel and upgrade completion release choice tokens
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-xp-level-hud.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-xp-level-hud
+Profile storage: C:/Users/kahhe/Documents/Codex/2026-11-26/referenced-chatgpt-conversation-this-is-an/work/neris-project/tools/runtime-appdata/Abyss Expedition/tests/debug-graphical-27248-4946896/
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-0.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-0
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-0-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-0-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-1.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-1
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-1-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-1-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-2.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-2
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-2-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-2-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-3.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-3
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-3-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-tab-3-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-promotion.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1280-promotion
+DEBUG GRAPHICAL window=(1280, 720) actual=(1280, 720) four tabs / scroll / promotion / paused native input
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-0.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-0
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-0-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-0-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-1.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-1
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-1-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-1-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-2.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-2
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-2-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-2-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-3.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-3
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-3-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-tab-3-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-promotion.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1920-promotion
+DEBUG GRAPHICAL window=(1920, 1080) actual=(1920, 1080) four tabs / scroll / promotion / paused native input
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-0.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-0
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-0-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-0-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-1.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-1
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-1-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-1-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-2.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-2
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-2-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-2-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-3.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-3
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-3-bottom.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-tab-3-bottom
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-promotion.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-1371-promotion
+DEBUG GRAPHICAL window=(1371, 813) actual=(1371, 813) four tabs / scroll / promotion / paused native input
+FAIL: native F9 closes panel
+ERROR: Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-promoted-party-combat.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] capture (res://tests/debug_graphical_check.gd:39)
+FAIL: capture debug-promoted-party-combat
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-access-menu.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-access-combat.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-xp-level-buttons.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-xp-level-hud.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-0.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-0-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-1.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-1-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-2.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-2-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-3.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-tab-3-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1280-promotion.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-0.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-0-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-1.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-1-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-2.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-2-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-3.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-tab-3-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1920-promotion.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-0.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-0-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-1.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-1-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-2.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-2-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-3.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-tab-3-bottom.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-1371-promotion.png'.
+FAIL: drivers/png/resource_saver_png.cpp:56 Condition "err" is true. Returning: err Can't save PNG at path: 'C:\Users\kahhe\Documents\Codex\2026-11-26\referenced-chatgpt-conversation-this-is-an\work\neris-project\docs\validation\neris-20261127\debug-captures/debug-promoted-party-combat.png'.
+DEBUG GRAPHICAL: assertions=148 failures=69

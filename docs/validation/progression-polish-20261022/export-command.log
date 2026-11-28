@@ -1,0 +1,13 @@
+ABYSS_GODOT_EXE=C:\Users\kahhe\Desktop\Project\new-game-project\tools\godot-4.5\Godot_v4.5-stable_win64_console.exe; engine=4.5.stable.official.876b29033
+import PASS (exit 0)
+parse-runner PASS (exit 0)
+content PASS (exit 0)
+CONTENT: 52 root Resources; 27 scenes; 132 scripts; valid=true; digest=9c0a6264a2af9f24610c31fd91ed2a6810821ec45fb9692a1e2c356f7644273f
+progression_polish PASS (exit 0)
+SUITE progression_polish: 30 assertions; 0 failures; 0 skipped
+debug_panel PASS (exit 0)
+SUITE debug_panel: 140 assertions; 0 failures; 0 skipped
+reject-unknown-suite PASS (exit 2)
+Unknown suite: missing_suite
+reject-invalid-seed PASS (exit 2)
+export PASS (exit 0)

@@ -6,10 +6,10 @@ signal quit_requested
 var confirmation: Button
 
 func _ready() -> void:
-	build(350)
-	label("EXPEDITION PAUSED", 23, Color(0.57, 0.93, 0.89))
-	label("Combat and active time are frozen.")
-	button("Resume", func(): resume_requested.emit()).grab_focus()
+	build(360)
+	title("Expedition Paused", 24, UITheme.TEAL)
+	label("Combat and active time are frozen.", 11, UITheme.MUTED)
+	button("Resume", func(): resume_requested.emit(), true).grab_focus()
 	confirmation = button("Abandon expedition…", confirm_abandon)
 	button("Quit game", func(): quit_requested.emit())
 

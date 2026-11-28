@@ -33,3 +33,12 @@ Replay display explains that same seed requires matching version/party/progressi
 ## Graphical verification
 
 Review real-window and exported Windows play at 1280×720 and 1920×1080 plus an irregular size. Check crisp pixels, letterboxing, text/focus, shape-based hero/enemy differentiation, 0.75-second minimum warnings, hit direction, invulnerability and all five animation states. Dense-scene feedback, input latency and human comprehension require graphical/human evidence; headless UI scene loading proves neither. See [quickstart](../quickstart.md) for counts and reporting.
+
+## 005 presentation supersedes historical M2 labels (2026-10-22)
+Roster now shows visual owned/locked cards, leader/companions and base stats.
+There are no permanent levels, XP, saved promotion branches or materials.
+Promotion previews are read-only outside combat; actual choices occur at run Lv15.
+Guild cards allow inspecting locked heroes, never assigning them to a party.
+Help and hero details expose acquisition/reset rules through click and keyboard.
+Recruitment preserves the existing services, ordered receipts and confirmation;
+short cosmetic reveals are skippable. See [005 spec](../../005-guild-hub/spec.md).

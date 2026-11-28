@@ -41,4 +41,12 @@ func run(t) -> void:
 	t.check(status.next_burn == 60 and status.burn_until == 210 and status.burn_damage == 3, "burn refresh does not stack/reset tick deadline")
 	t.check(status.speed_multiplier(119, false) == 0.8 and status.speed_multiplier(120, false) == 1, "frost 20% / 120 ticks")
 	t.check(status.speed_multiplier(1, true) == 1, "resistant enemy ignores slow")
+	var pure = UpgradeEffects.new()
+	if pure.has_method("calculate"):
+		var hp = run.hero.health.current
+		var result = pure.call("calculate", run.hero.starting_stats, run.progression.stacks, catalog, false, run.hero.contract_bonuses)
+		for category in EffectDefinition.STATS:
+			t.check(result.get(category) == run.hero.stats.get(category), "007 live wrapper agrees with pure seam " + String(category))
+		t.check(run.hero.health.current == hp, "007 pure calculation never heals/clamps a live actor")
+	else: t.check(false, "007 missing pure derivation seam")
 	Fixture.dispose(f)

@@ -1,0 +1,10 @@
+{
+  "kind": "release",
+  "host": "normal",
+  "speed": 1,
+  "executable": "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\builds\\baselines\\007-level-promotion-experience\\exports-v1\\AbyssExpedition.console.exe",
+  "executable_sha256": "4002EEFFB14A7AF3DA16E5B0BE5B7F5DA773F2117D819B33226DBCD1D6562951",
+  "fixture_sha256": "36B0FE2DFCE88BAE87BBCF131231530F58476778FBD79CF8889058CD38BCECB4",
+  "clock": "production monotonic",
+  "wall_deadline_seconds": 180
+}

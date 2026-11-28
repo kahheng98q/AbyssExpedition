@@ -2,3 +2,4 @@
 [ext_resource type="Script" path="res://scripts/ui/level_up.gd" id="1"]
 [node name="level_up" type="Control"]
 script = ExtResource("1")
+metadata/progression_ribbon_reserve = 28

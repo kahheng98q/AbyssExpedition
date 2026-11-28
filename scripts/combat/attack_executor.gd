@@ -43,6 +43,8 @@ static func fire_shot(actor, run, tick: int, target, facing: Vector2, value: flo
 	shot.run = run
 	shot.position = actor.position + offset
 	shot.direction = facing
+	shot.visual_launch_offset = actor.visual().projectile_visual_offset
+	shot.visual_target_distance = shot.position.distance_to(target.position)
 	shot.speed = weapon.speed
 	shot.damage = value
 	shot.reach = actor.stats.reach
@@ -58,6 +60,10 @@ static func fire_shot(actor, run, tick: int, target, facing: Vector2, value: flo
 	if actor.profession.attack_policy == &"elemental_sage":
 		shot.element = "fire" if actor.activations % 2 else "frost"
 		shot.frost = shot.frost or shot.element == "frost"
+	if actor.profession.attack_policy == &"sharpshooter": shot.hit_tag = &"pierce"
+	elif shot.element == "frost": shot.hit_tag = &"frost"
+	elif shot.element == "fire": shot.hit_tag = &"burn"
+	elif shot.homing: shot.hit_tag = &"homing"
 	run.projectiles.add_child(shot)
 
 static func fire_arc(actor, run, tick: int, direction: Vector2, scale: float) -> void:

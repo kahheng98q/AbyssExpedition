@@ -1,0 +1,4 @@
+interface:
+  display_name: "像素角色制作"
+  short_description: "Match bundled Neris style across chats; clean pixel art"
+  default_prompt: "Use $create-pixel-character to create or refine a pixel-art character using the bundled Neris visual reference by default, match its proportions and pixel treatment, clean with Pixel Snapper, and show a native-size comparison; follow any explicit alternate style and integrate only if I request it."

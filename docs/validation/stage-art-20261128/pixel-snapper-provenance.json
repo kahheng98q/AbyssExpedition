@@ -1,0 +1,13 @@
+{
+  "tool": "Sprite Fusion Pixel Snapper official WASM",
+  "input": "C:\\Users\\kahhe\\.gemini\\antigravity\\brain\\9b881fa7-acde-46f0-8e35-3a1949162e3d\\scratch\\stage-preview\\coast-tiles-raw.png",
+  "output": "C:\\Users\\kahhe\\.gemini\\antigravity\\brain\\9b881fa7-acde-46f0-8e35-3a1949162e3d\\scratch\\stage-preview\\coast-tiles-snapper-ps11.png",
+  "colors_limit": 24,
+  "pixel_size_override": 11,
+  "palette": null,
+  "width": 146,
+  "height": 98,
+  "worker_sha256": "c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488",
+  "wasm_sha256": "f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d",
+  "alpha_postprocessing": "none; inspect output alpha separately"
+}

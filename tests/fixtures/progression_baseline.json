@@ -1,0 +1,716 @@
+{
+  "origin": "immutable 007 T003 baseline real-input capture; no expected state regenerated from current implementation",
+  "seeds": [
+    {
+      "seed": 101,
+      "trace": {
+        "decisions": [
+          {
+            "offer": 1,
+            "tick": 0,
+            "upgrade": "swift_boots"
+          },
+          {
+            "offer": 2,
+            "tick": 0,
+            "upgrade": "ember_touch"
+          },
+          {
+            "offer": 3,
+            "tick": 0,
+            "upgrade": "swift_boots"
+          },
+          {
+            "offer": 4,
+            "tick": 0,
+            "upgrade": "swift_boots"
+          },
+          {
+            "offer": 5,
+            "tick": 0,
+            "upgrade": "might"
+          },
+          {
+            "offer": 6,
+            "tick": 0,
+            "upgrade": "vitality"
+          },
+          {
+            "offer": 7,
+            "tick": 0,
+            "upgrade": "magnet"
+          },
+          {
+            "offer": 8,
+            "tick": 0,
+            "upgrade": "force"
+          },
+          {
+            "offer": 9,
+            "tick": 0,
+            "upgrade": "might"
+          },
+          {
+            "offer": 10,
+            "tick": 0,
+            "upgrade": "echo_strike"
+          },
+          {
+            "branch": "swordmaster",
+            "hero": "aren",
+            "kind": "promotion",
+            "offer": 1,
+            "tick": 0
+          },
+          {
+            "branch": "sharpshooter",
+            "hero": "lia",
+            "kind": "promotion",
+            "offer": 2,
+            "tick": 0
+          },
+          {
+            "branch": "elemental_sage",
+            "hero": "milo",
+            "kind": "promotion",
+            "offer": 3,
+            "tick": 0
+          }
+        ],
+        "events": [],
+        "inputs": [],
+        "offers": [
+          {
+            "id": 1,
+            "options": [
+              "swift_boots",
+              "echo_strike",
+              "ember_touch"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 2,
+            "options": [
+              "ember_touch",
+              "force",
+              "echo_strike"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 3,
+            "options": [
+              "swift_boots",
+              "echo_strike",
+              "ironhide"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 4,
+            "options": [
+              "swift_boots",
+              "quick_hands",
+              "echo_strike"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 5,
+            "options": [
+              "might",
+              "echo_strike",
+              "battle_mend"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 6,
+            "options": [
+              "vitality",
+              "quick_hands",
+              "battle_mend"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 7,
+            "options": [
+              "magnet",
+              "frost_mark",
+              "quick_hands"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 8,
+            "options": [
+              "force",
+              "magnet",
+              "echo_strike"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 9,
+            "options": [
+              "might",
+              "reach",
+              "quick_hands"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 10,
+            "options": [
+              "echo_strike",
+              "magnet",
+              "vitality"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "aren",
+            "id": 1,
+            "kind": "promotion",
+            "options": [
+              "swordmaster",
+              "abyss_swordsman"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "lia",
+            "id": 2,
+            "kind": "promotion",
+            "options": [
+              "sharpshooter",
+              "star_hunter"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "milo",
+            "id": 3,
+            "kind": "promotion",
+            "options": [
+              "elemental_sage",
+              "void_caster"
+            ],
+            "tick": 0
+          }
+        ],
+        "spawns": [],
+        "start": {
+          "catalog": "9c0a6264a2af9f24610c31fd91ed2a6810821ec45fb9692a1e2c356f7644273f",
+          "derivation": "abyss-rng-v1",
+          "engine": "4.5-stable (official)",
+          "game": "m4.1",
+          "hero": "aren",
+          "input_encoding": "movement-changes-v1",
+          "party": [
+            {
+              "id": "aren",
+              "level": 1,
+              "passive": "resolute",
+              "profession": "swordsman"
+            },
+            {
+              "id": "lia",
+              "level": 1,
+              "passive": "fleet_step",
+              "profession": "archer"
+            },
+            {
+              "id": "milo",
+              "level": 1,
+              "passive": "arcane_pulse",
+              "profession": "mage"
+            }
+          ],
+          "seed": 101,
+          "sera_owned": false,
+          "simulation": "run-level-promotion-1",
+          "spawn_encoding": "reservation-events-v2"
+        },
+        "waves": []
+      },
+      "final_digest": "dda36a44c3b1b97839a4c91b791c337e9a7dc3599c959eca6f25e71bf7c3cfc9"
+    },
+    {
+      "seed": 202,
+      "trace": {
+        "decisions": [
+          {
+            "offer": 1,
+            "tick": 0,
+            "upgrade": "swift_boots"
+          },
+          {
+            "offer": 2,
+            "tick": 0,
+            "upgrade": "battle_mend"
+          },
+          {
+            "offer": 3,
+            "tick": 0,
+            "upgrade": "ember_touch"
+          },
+          {
+            "offer": 4,
+            "tick": 0,
+            "upgrade": "magnet"
+          },
+          {
+            "offer": 5,
+            "tick": 0,
+            "upgrade": "reach"
+          },
+          {
+            "offer": 6,
+            "tick": 0,
+            "upgrade": "magnet"
+          },
+          {
+            "offer": 7,
+            "tick": 0,
+            "upgrade": "quick_hands"
+          },
+          {
+            "offer": 8,
+            "tick": 0,
+            "upgrade": "might"
+          },
+          {
+            "offer": 9,
+            "tick": 0,
+            "upgrade": "swift_boots"
+          },
+          {
+            "offer": 10,
+            "tick": 0,
+            "upgrade": "might"
+          },
+          {
+            "branch": "swordmaster",
+            "hero": "aren",
+            "kind": "promotion",
+            "offer": 1,
+            "tick": 0
+          },
+          {
+            "branch": "sharpshooter",
+            "hero": "lia",
+            "kind": "promotion",
+            "offer": 2,
+            "tick": 0
+          },
+          {
+            "branch": "elemental_sage",
+            "hero": "milo",
+            "kind": "promotion",
+            "offer": 3,
+            "tick": 0
+          }
+        ],
+        "events": [],
+        "inputs": [],
+        "offers": [
+          {
+            "id": 1,
+            "options": [
+              "swift_boots",
+              "battle_mend",
+              "might"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 2,
+            "options": [
+              "battle_mend",
+              "reach",
+              "might"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 3,
+            "options": [
+              "ember_touch",
+              "ironhide",
+              "quick_hands"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 4,
+            "options": [
+              "magnet",
+              "force",
+              "swift_boots"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 5,
+            "options": [
+              "reach",
+              "echo_strike",
+              "force"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 6,
+            "options": [
+              "magnet",
+              "quick_hands",
+              "force"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 7,
+            "options": [
+              "quick_hands",
+              "magnet",
+              "frost_mark"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 8,
+            "options": [
+              "might",
+              "magnet",
+              "ironhide"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 9,
+            "options": [
+              "swift_boots",
+              "echo_strike",
+              "ironhide"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 10,
+            "options": [
+              "might",
+              "quick_hands",
+              "frost_mark"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "aren",
+            "id": 1,
+            "kind": "promotion",
+            "options": [
+              "swordmaster",
+              "abyss_swordsman"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "lia",
+            "id": 2,
+            "kind": "promotion",
+            "options": [
+              "sharpshooter",
+              "star_hunter"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "milo",
+            "id": 3,
+            "kind": "promotion",
+            "options": [
+              "elemental_sage",
+              "void_caster"
+            ],
+            "tick": 0
+          }
+        ],
+        "spawns": [],
+        "start": {
+          "catalog": "9c0a6264a2af9f24610c31fd91ed2a6810821ec45fb9692a1e2c356f7644273f",
+          "derivation": "abyss-rng-v1",
+          "engine": "4.5-stable (official)",
+          "game": "m4.1",
+          "hero": "aren",
+          "input_encoding": "movement-changes-v1",
+          "party": [
+            {
+              "id": "aren",
+              "level": 1,
+              "passive": "resolute",
+              "profession": "swordsman"
+            },
+            {
+              "id": "lia",
+              "level": 1,
+              "passive": "fleet_step",
+              "profession": "archer"
+            },
+            {
+              "id": "milo",
+              "level": 1,
+              "passive": "arcane_pulse",
+              "profession": "mage"
+            }
+          ],
+          "seed": 202,
+          "sera_owned": false,
+          "simulation": "run-level-promotion-1",
+          "spawn_encoding": "reservation-events-v2"
+        },
+        "waves": []
+      },
+      "final_digest": "949b522c9e7480bd051254e8062e286c759774b5a89523a59e75894817fa48ba"
+    },
+    {
+      "seed": 303,
+      "trace": {
+        "decisions": [
+          {
+            "offer": 1,
+            "tick": 0,
+            "upgrade": "quick_hands"
+          },
+          {
+            "offer": 2,
+            "tick": 0,
+            "upgrade": "magnet"
+          },
+          {
+            "offer": 3,
+            "tick": 0,
+            "upgrade": "force"
+          },
+          {
+            "offer": 4,
+            "tick": 0,
+            "upgrade": "battle_mend"
+          },
+          {
+            "offer": 5,
+            "tick": 0,
+            "upgrade": "echo_strike"
+          },
+          {
+            "offer": 6,
+            "tick": 0,
+            "upgrade": "echo_strike"
+          },
+          {
+            "offer": 7,
+            "tick": 0,
+            "upgrade": "force"
+          },
+          {
+            "offer": 8,
+            "tick": 0,
+            "upgrade": "force"
+          },
+          {
+            "offer": 9,
+            "tick": 0,
+            "upgrade": "reach"
+          },
+          {
+            "offer": 10,
+            "tick": 0,
+            "upgrade": "frost_mark"
+          },
+          {
+            "branch": "swordmaster",
+            "hero": "aren",
+            "kind": "promotion",
+            "offer": 1,
+            "tick": 0
+          },
+          {
+            "branch": "sharpshooter",
+            "hero": "lia",
+            "kind": "promotion",
+            "offer": 2,
+            "tick": 0
+          },
+          {
+            "branch": "elemental_sage",
+            "hero": "milo",
+            "kind": "promotion",
+            "offer": 3,
+            "tick": 0
+          }
+        ],
+        "events": [],
+        "inputs": [],
+        "offers": [
+          {
+            "id": 1,
+            "options": [
+              "quick_hands",
+              "echo_strike",
+              "reach"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 2,
+            "options": [
+              "magnet",
+              "swift_boots",
+              "quick_hands"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 3,
+            "options": [
+              "force",
+              "battle_mend",
+              "frost_mark"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 4,
+            "options": [
+              "battle_mend",
+              "might",
+              "reach"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 5,
+            "options": [
+              "echo_strike",
+              "frost_mark",
+              "might"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 6,
+            "options": [
+              "echo_strike",
+              "force",
+              "vitality"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 7,
+            "options": [
+              "force",
+              "frost_mark",
+              "ironhide"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 8,
+            "options": [
+              "force",
+              "quick_hands",
+              "ironhide"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 9,
+            "options": [
+              "reach",
+              "frost_mark",
+              "ember_touch"
+            ],
+            "tick": 0
+          },
+          {
+            "id": 10,
+            "options": [
+              "frost_mark",
+              "quick_hands",
+              "ember_touch"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "aren",
+            "id": 1,
+            "kind": "promotion",
+            "options": [
+              "swordmaster",
+              "abyss_swordsman"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "lia",
+            "id": 2,
+            "kind": "promotion",
+            "options": [
+              "sharpshooter",
+              "star_hunter"
+            ],
+            "tick": 0
+          },
+          {
+            "hero": "milo",
+            "id": 3,
+            "kind": "promotion",
+            "options": [
+              "elemental_sage",
+              "void_caster"
+            ],
+            "tick": 0
+          }
+        ],
+        "spawns": [],
+        "start": {
+          "catalog": "9c0a6264a2af9f24610c31fd91ed2a6810821ec45fb9692a1e2c356f7644273f",
+          "derivation": "abyss-rng-v1",
+          "engine": "4.5-stable (official)",
+          "game": "m4.1",
+          "hero": "aren",
+          "input_encoding": "movement-changes-v1",
+          "party": [
+            {
+              "id": "aren",
+              "level": 1,
+              "passive": "resolute",
+              "profession": "swordsman"
+            },
+            {
+              "id": "lia",
+              "level": 1,
+              "passive": "fleet_step",
+              "profession": "archer"
+            },
+            {
+              "id": "milo",
+              "level": 1,
+              "passive": "arcane_pulse",
+              "profession": "mage"
+            }
+          ],
+          "seed": 303,
+          "sera_owned": false,
+          "simulation": "run-level-promotion-1",
+          "spawn_encoding": "reservation-events-v2"
+        },
+        "waves": []
+      },
+      "final_digest": "a6e602ceb6eae2011d36a0dde323cd5f41d32ca4b585298f97f6ce12d723a4b9"
+    }
+  ]
+}

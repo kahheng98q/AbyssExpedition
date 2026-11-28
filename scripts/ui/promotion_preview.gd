@@ -25,7 +25,7 @@ var last_attack_tick: int = -100
 var _last_usec: int = -1
 var _fraction: int = 0
 var _window: Window
-var _font: Font = ThemeDB.fallback_font
+var _font: Font = UITheme.body_font()
 
 func setup(profession: ProfessionDefinition, hero: String = "") -> void:
 	hero_id = hero

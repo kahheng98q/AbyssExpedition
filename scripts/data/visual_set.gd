@@ -10,9 +10,29 @@ extends Resource
 @export var hurt: String = "procedural_hurt"
 @export var death: String = "procedural_death"
 @export var directional_flip: bool = true
+@export var sprite_sheet: Texture2D
+@export var corrupted_sprite_sheet: Texture2D
+@export var profession_sprite_sheets: Dictionary = {}
+@export var sprite_cell_size: Vector2i = Vector2i(32, 32)
+@export var sprite_directions: int = 4
+@export var sprite_top_padding: int = 0
+@export var projectile_visual_offset: Vector2 = Vector2.ZERO
 @export var sword_identity: StringName = &""
 
 func validate() -> String:
+	if not is_finite(projectile_visual_offset.x) or not is_finite(projectile_visual_offset.y): return "nonfinite projectile visual offset"
+	if not profession_sprite_sheets.is_empty() and sprite_sheet == null: return "profession sheets require a base atlas"
+	if corrupted_sprite_sheet != null and sprite_sheet == null: return "corrupted sheet requires a base atlas"
+	if sprite_directions not in [2, 4]: return "sprite directions must be 2 or 4"
+	if sprite_sheet != null:
+		if sprite_top_padding < 0 or sprite_top_padding >= sprite_cell_size.y: return "invalid sprite top padding"
+		if sprite_cell_size.x <= 0 or sprite_cell_size.y <= 0: return "pixel actor cell size must be positive"
+		if sprite_sheet.get_size() != Vector2(sprite_cell_size * Vector2i(22, sprite_directions)): return "pixel actor atlas must contain 22 by configured direction cells"
+		if corrupted_sprite_sheet != null and corrupted_sprite_sheet.get_size() != sprite_sheet.get_size(): return "corrupted atlas must match base layout"
+	for profession_id in profession_sprite_sheets:
+		if not (profession_id is String or profession_id is StringName) or String(profession_id).is_empty(): return "invalid profession sheet key"
+		var sheet = profession_sprite_sheets[profession_id]
+		if not sheet is Texture2D or sheet.get_size() != Vector2(sprite_cell_size * Vector2i(22, sprite_directions)): return "profession atlas must match base layout"
 	if sword_identity not in [&"", &"single", &"dual", &"long"]: return "unregistered sword identity"
 	for component in [palette.r, palette.g, palette.b, palette.a]:
 		if not is_finite(component): return "nonfinite palette component"

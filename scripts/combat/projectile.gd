@@ -16,7 +16,19 @@ var profession: ProfessionDefinition
 var hit_limit: int = 1
 var hit_ids: Array[int] = []
 var bounces: int = 0
+var hit_tag: StringName = &"straight"
 var element: String = ""
+# Height is presentation only: collision path and damage remain ground based.
+var visual_launch_offset: Vector2 = Vector2.ZERO
+var visual_target_distance: float = 1.0
+var visual_travelled: float = 0.0
+
+func impact_tag() -> StringName:
+	if hostile: return &"normal"
+	if hit_tag == &"straight":
+		if frost: return &"frost"
+		if burn: return &"burn"
+	return hit_tag
 
 func simulate(tick: int) -> void:
 	if tick >= expires:
@@ -44,10 +56,11 @@ func simulate(tick: int) -> void:
 			if distance < best or (is_equal_approx(distance, best) and victim != null and actor.actor_id < victim.actor_id):
 				victim = actor
 				best = distance
+	if visual_launch_offset != Vector2.ZERO: visual_travelled += position.distance_to(end)
 	var origin = position
 	position = end
 	if victim != null:
-		run.queue_hit(victim, damage, direction, knockback, burn, frost)
+		run.queue_hit(victim, damage, direction, knockback, burn, frost, impact_tag())
 		hit_ids.append(victim.actor_id)
 		MageBranchAttacks.impact(self, victim, tick)
 		if bounces > 0:
@@ -73,12 +86,16 @@ func simulate(tick: int) -> void:
 			intersections.sort_custom(func(a, b): return a.distance < b.distance if not is_equal_approx(a.distance, b.distance) else a.actor.actor_id < b.actor.actor_id)
 			for hit in intersections:
 				if hit_ids.size() >= hit_limit: break
-				run.queue_hit(hit.actor, damage, direction, knockback, burn, frost)
+				run.queue_hit(hit.actor, damage, direction, knockback, burn, frost, impact_tag())
 				hit_ids.append(hit.actor.actor_id)
 			if hit_ids.size() >= hit_limit: queue_free()
 	queue_redraw()
 
+func visual_offset() -> Vector2:
+	return (visual_launch_offset * maxf(0.0, 1.0 - visual_travelled / maxf(1.0, visual_target_distance))).round()
+
 func _draw() -> void:
+	if visual_launch_offset != Vector2.ZERO: draw_set_transform(visual_offset())
 	var color = Color(1, 0.4, 0.3) if hostile else (Color(0.8, 0.6, 1) if homing else Color(0.83, 1, 0.6))
 	if profession != null and profession.is_promotion:
 		color = profession.visual_set.palette

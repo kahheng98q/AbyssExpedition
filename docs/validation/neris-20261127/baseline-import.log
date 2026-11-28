@@ -1,0 +1,256 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registering global classes... (193 steps)
+[   0% ] update_scripts_classes | CorruptionService
+[   0% ] update_scripts_classes | EventDirector
+[   1% ] update_scripts_classes | EventEffects
+[   1% ] update_scripts_classes | CombatAudio
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | VoiceAllocator
+[   3% ] update_scripts_classes | CharacterDefinition
+[   3% ] update_scripts_classes | CharacterFactory
+[   4% ] update_scripts_classes | CompanionController
+[   4% ] update_scripts_classes | PassiveExecutor
+[   5% ] update_scripts_classes | ProfessionDefinition
+[   5% ] update_scripts_classes | RosterService
+[   6% ] update_scripts_classes | SkillDefinition
+[   6% ] update_scripts_classes | DrawRng
+[   7% ] update_scripts_classes | RecruitmentHistory
+[   7% ] update_scripts_classes | RecruitmentService
+[   8% ] update_scripts_classes | RescueObjective
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | TokenExchangeService
+[   9% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | ActorHealth
+[  10% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | AttackExecutor
+[  11% ] update_scripts_classes | BossController
+[  12% ] update_scripts_classes | BowBranchAttacks
+[  12% ] update_scripts_classes | BrinejawBehavior
+[  13% ] update_scripts_classes | BroodmotherBehavior
+[  13% ] update_scripts_classes | CantorBehavior
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | DamageService
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | EnemyController
+[  16% ] update_scripts_classes | HuskBehavior
+[  17% ] update_scripts_classes | MageBranchAttacks
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | PlayerController
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | SpawnDirector
+[  19% ] update_scripts_classes | StatusEffects
+[  20% ] update_scripts_classes | SwordBranchAttacks
+[  20% ] update_scripts_classes | SwordPresentation
+[  21% ] update_scripts_classes | TargetingService
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | ChoiceCoordinator
+[  23% ] update_scripts_classes | PauseCoordinator
+[  23% ] update_scripts_classes | ReplayTrace
+[  24% ] update_scripts_classes | RunClock
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | RunStartSnapshot
+[  25% ] update_scripts_classes | RunSummary
+[  26% ] update_scripts_classes | SeedStreams
+[  26% ] update_scripts_classes | SimulationCoordinator
+[  27% ] update_scripts_classes | BossDefinition
+[  27% ] update_scripts_classes | BossPattern
+[  28% ] update_scripts_classes | CombatAudioDefinition
+[  28% ] update_scripts_classes | ContentCatalog
+[  29% ] update_scripts_classes | CorruptionDefinition
+[  29% ] update_scripts_classes | EffectDefinition
+[  30% ] update_scripts_classes | EnemyDefinition
+[  30% ] update_scripts_classes | EventChoice
+[  31% ] update_scripts_classes | EventDefinition
+[  31% ] update_scripts_classes | FieldDefinition
+[  32% ] update_scripts_classes | GachaEntry
+[  32% ] update_scripts_classes | GachaPoolDefinition
+[  33% ] update_scripts_classes | RescueDefinition
+[  34% ] update_scripts_classes | StatBlock
+[  34% ] update_scripts_classes | UpgradeDefinition
+[  35% ] update_scripts_classes | VisualSet
+[  35% ] update_scripts_classes | WaveSchedule
+[  36% ] update_scripts_classes | WeaponDefinition
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | ProfileData
+[  38% ] update_scripts_classes | ProfileLoader
+[  39% ] update_scripts_classes | ProfileLock
+[  39% ] update_scripts_classes | ProfileMigrations
+[  40% ] update_scripts_classes | ProfileStore
+[  40% ] update_scripts_classes | ProfileValidator
+[  41% ] update_scripts_classes | SaveCoordinator
+[  41% ] update_scripts_classes | OwnedHero
+[  42% ] update_scripts_classes | PermanentProgression
+[  42% ] update_scripts_classes | ProgressionProjection
+[  43% ] update_scripts_classes | PromotionService
+[  43% ] update_scripts_classes | RunProgression
+[  44% ] update_scripts_classes | UpgradeEffects
+[  44% ] update_scripts_classes | UpgradeOfferService
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | ProgressionStyle
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | PromotionPreview
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  70% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  74% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  75% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  79% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  80% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | 
+[  83% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  84% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  85% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  87% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  88% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  89% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  90% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  91% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  92% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  94% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  95% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  97% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[  98% ] update_scripts_classes | 
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (11 steps)
+[   0% ] _update_scan_actions | enemy-atlas.png
+[   8% ] _update_scan_actions | attack_arc.wav
+[  16% ] _update_scan_actions | attack_homing.wav
+[  25% ] _update_scan_actions | attack_straight.wav
+[  33% ] _update_scan_actions | hero_hurt.wav
+[  41% ] _update_scan_actions | hit.wav
+[  50% ] _update_scan_actions | kill.wav
+[  58% ] _update_scan_actions | level.wav
+[  66% ] _update_scan_actions | coast-0.png
+[  75% ] _update_scan_actions | coast-100.png
+[  83% ] _update_scan_actions | icon.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importing Assets (11 steps)
+[   0% ] reimport | Preparing files to reimport...
+[   8% ] reimport | Preparing files to reimport...
+[  16% ] reimport | Preparing files to reimport...
+[  25% ] reimport | Preparing files to reimport...
+[  33% ] reimport | Preparing files to reimport...
+[  41% ] reimport | Preparing files to reimport...
+[  50% ] reimport | Preparing files to reimport...
+[  58% ] reimport | Preparing files to reimport...
+[  66% ] reimport | Preparing files to reimport...
+[  75% ] reimport | Preparing files to reimport...
+[  83% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Executing pre-reimport operations...
+[   0% ] reimport | enemy-atlas.png
+[   8% ] reimport | coast-0.png
+[  16% ] reimport | coast-100.png
+[  25% ] reimport | icon.svg
+[  33% ] reimport | enemy-atlas.png
+[  41% ] reimport | coast-0.png
+[  50% ] reimport | coast-100.png
+[  58% ] reimport | icon.svg
+[  66% ] reimport | attack_arc.wav
+[  75% ] reimport | attack_homing.wav
+[  83% ] reimport | attack_straight.wav
+[  91% ] reimport | Finalizing Asset Import...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importing Assets (11 steps)
+[   0% ] reimport | Executing post-reimport operations...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[ DONE ] loading_editor_layout
+

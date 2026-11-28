@@ -72,7 +72,7 @@ func run_check() -> void:
 				Input.flush_buffered_events()
 			await process_frame
 			check(not app.debug_panel.overlay.visible and app.run.pause.is_blocked(), "F9 preserves promotion pause")
-		var cancel_button = page.column.get_child(page.column.get_child_count() - 1)
+		var cancel_button = page.cancel_button
 		var scroll = page.column.get_parent()
 		scroll.ensure_control_visible(cancel_button)
 		await process_frame

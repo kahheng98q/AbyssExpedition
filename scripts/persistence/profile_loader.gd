@@ -56,6 +56,9 @@ static func load_profile(writer: SaveCoordinator) -> bool:
 		if int(newest.envelope.schema_version) < ProfileData.SCHEMA:
 			var candidate = ProfileMigrations.upgrade(writer.payload, int(newest.envelope.schema_version))
 			return writer.mutate(candidate, writer.revision(), writer.operation_id(), {"kind": "migration", "from": newest.envelope.schema_version, "to": ProfileData.SCHEMA, "previous_receipt": writer.payload.receipt.duplicate(true)})
+		var candidate = ProfileData.with_starter_content(writer.payload)
+		if candidate.owned != writer.payload.owned:
+			return writer.mutate(candidate, writer.revision(), writer.operation_id(), {"kind": "starter-content", "previous_receipt": writer.payload.receipt.duplicate(true)})
 		return true
 	writer.error = newest.error if newest.error != "" else "Filename/revision mismatch."
 	if newest.get("incompatible", false):

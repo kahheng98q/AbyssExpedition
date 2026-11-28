@@ -1,0 +1,62 @@
+[
+	{
+		"reveal_usec": 188406,
+		"slot": 0,
+		"window": "(1280, 720)"
+	},
+	{
+		"reveal_usec": 220654,
+		"slot": 1,
+		"window": "(1280, 720)"
+	},
+	{
+		"reveal_usec": 253063,
+		"slot": 2,
+		"window": "(1280, 720)"
+	},
+	{
+		"reveal_usec": 181387,
+		"slot": 0,
+		"window": "(1920, 1080)"
+	},
+	{
+		"reveal_usec": 230404,
+		"slot": 1,
+		"window": "(1920, 1080)"
+	},
+	{
+		"reveal_usec": 262912,
+		"slot": 2,
+		"window": "(1920, 1080)"
+	},
+	{
+		"reveal_usec": 184410,
+		"slot": 0,
+		"window": "(1371, 777)"
+	},
+	{
+		"reveal_usec": 216704,
+		"slot": 1,
+		"window": "(1371, 777)"
+	},
+	{
+		"reveal_usec": 265145,
+		"slot": 2,
+		"window": "(1371, 777)"
+	},
+	{
+		"reveal_usec": 192879,
+		"slot": 0,
+		"window": "(1371, 813)"
+	},
+	{
+		"reveal_usec": 225310,
+		"slot": 1,
+		"window": "(1371, 813)"
+	},
+	{
+		"reveal_usec": 257841,
+		"slot": 2,
+		"window": "(1371, 813)"
+	}
+]

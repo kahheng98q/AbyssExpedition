@@ -5,6 +5,8 @@ signal choice_presented(offer_id: int, options: Array)
 @warning_ignore("unused_signal")
 signal promotion_presented(offer_id: int, hero_id: String)
 signal choice_closed
+@warning_ignore("unused_signal") # Accepted mutations only; presentation subscribers do not own rules.
+signal progression_applied(kind: StringName, id: StringName, actor_id: int)
 signal state_changed
 signal run_finished(summary: Dictionary)
 signal rescue_presented
@@ -15,8 +17,11 @@ signal branch_heal_applied(fact: Dictionary)
 signal rush_started(tick: int, actor_id: int)
 signal hostile_shot_fired(tick: int)
 signal hit_confirmed(point: Vector2, direction: Vector2, amount: float, fatal: bool, friendly: bool)
+@warning_ignore("unused_signal") # Pure presentation: emitted at the existing pickup moment.
+signal xp_collected(from_position: Vector2, amount: int)
 
 var combat_audio: CombatAudio
+var last_hit_meta: Dictionary = {} # presentation-only, set around hit_confirmed
 var catalog: ContentCatalog
 var snapshot: RunStartSnapshot
 var clock: RunClock = RunClock.new()
@@ -91,6 +96,14 @@ func start(content: ContentCatalog, start_state: RunStartSnapshot, run_generatio
 	feedback.name = "CombatFeedback"
 	$CombatWorld.add_child(feedback)
 	feedback.bind_run(self)
+	var chime = preload("res://scripts/audio/progression_chime.gd").new()
+	chime.name = "ProgressionChime"
+	add_child(chime)
+	chime.bind_run(self)
+	var xp_chime = preload("res://scripts/audio/xp_pickup_chime.gd").new()
+	xp_chime.name = "XpPickupChime"
+	add_child(xp_chime)
+	xp_chime.bind_run(self)
 	$HUD/CombatHUD.bind_run(self)
 	camera.position = hero.position
 	state_changed.emit()
@@ -103,13 +116,13 @@ func _physics_process(_delta: float) -> void:
 func actor_by_id(identity: int):
 	return registry.get(identity)
 
-func queue_hit(target, value: float, direction: Vector2, force: float, burn: bool, frost: bool) -> void:
+func queue_hit(target, value: float, direction: Vector2, force: float, burn: bool, frost: bool, tag: StringName = &"normal") -> void:
 	if phase != "active" or pause.is_blocked(): return
 	# Hero contacts/hostile impacts resolve in the current tick. They cannot affect
 	# an immune hero, so avoid allocating requests and permanent run dedup IDs.
 	if target.is_hero and clock.tick < target.health.invulnerable_until: return
 	request_id += 1
-	damage.enqueue_hit({"id": request_id, "generation": generation, "target": target.actor_id, "damage": value, "direction": direction, "knockback": force, "burn": burn, "frost": frost})
+	damage.enqueue_hit({"id": request_id, "generation": generation, "target": target.actor_id, "damage": value, "direction": direction, "knockback": force, "burn": burn, "frost": frost, "tag": tag})
 
 func mark_dead(actor) -> void:
 	registry.erase(actor.actor_id)
@@ -176,7 +189,7 @@ func create_arc(hit: Dictionary, tick: int) -> void:
 	effects.add_child(arc)
 	for actor in enemies:
 		if arc.contains(hit.origin, hit.direction, hit.reach, hit.angle, actor.position):
-			queue_hit(actor, hit.damage, hit.direction, hit.knockback, hit.burn, hit.frost)
+			queue_hit(actor, hit.damage, hit.direction, hit.knockback, hit.burn, hit.frost, hit.get("tag", &"arc"))
 			if hit.has("heal_source") and not damage.requests.is_empty():
 				var request = damage.requests[-1]
 				request["heal_source"] = hit.heal_source

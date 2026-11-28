@@ -1,0 +1,7 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/007-mount-1332574/
+FAIL: 007 same choice mounts once and retains guard
+FAIL: 007 old run callback cannot commit reused offer ID in new run
+FAIL: 007 mounted UI exposes guarded submission state
+SUITE progression_polish: 34 assertions; 3 failures; 0 skipped

@@ -1,0 +1,177 @@
+{
+  "branches": [
+    {
+      "family": "sword",
+      "path": "docs/validation/level-promotion-experience/baseline/validation-v1/gameplay-captures/after-promotion-swordmaster-1920.png",
+      "sha256": "12d10509d0a796a4bd00cc6e1f7cf1cdcd25ea900414a1378fdc01498c95a4e6",
+      "gray": "CSS grayscale(1), same source pixels/geometry/text"
+    },
+    {
+      "family": "bow",
+      "path": "docs/validation/level-promotion-experience/baseline/validation-v1/gameplay-captures/after-promotion-sharpshooter-1920.png",
+      "sha256": "0c2d18e548da51104af80bcceebc16efe0e7828a06d23b684f7c5f861bb3e446",
+      "gray": "CSS grayscale(1), same source pixels/geometry/text"
+    },
+    {
+      "family": "mage",
+      "path": "docs/validation/level-promotion-experience/baseline/validation-v1/gameplay-captures/after-promotion-elemental_sage-1920.png",
+      "sha256": "e7861f20c3a4196776d32708c81c5407f73a8803cf6db8072ac40dd13a05fe14",
+      "gray": "CSS grayscale(1), same source pixels/geometry/text"
+    }
+  ],
+  "danger": [
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-101-0.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 101,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        550.0,
+        245.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-101-1.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 101,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        562.0,
+        265.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-101-2.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 101,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        574.0,
+        285.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-101-3.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 101,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        586.0,
+        305.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-202-0.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 202,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        550.0,
+        245.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-202-1.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 202,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        562.0,
+        265.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-202-2.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 202,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        574.0,
+        285.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-303-0.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 303,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        550.0,
+        245.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-303-1.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 303,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        562.0,
+        265.0
+      ]
+    },
+    {
+      "controlled": true,
+      "enemies": 300,
+      "file": "danger-303-2.png",
+      "hero_screen": [
+        320.0,
+        180.0
+      ],
+      "seed": 303,
+      "warning_shapes": "all visible gold circle/cone outlines; earlier outlines intentionally retained",
+      "warning_world": [
+        574.0,
+        285.0
+      ]
+    }
+  ],
+  "responses": [],
+  "audio_source": "../baseline/paired-v1/source-pcm-*.wav; original PCM, no device loopback",
+  "html_sha256": "2ebd24597cae37b2d89c0794ab8a59ce32b733a2a7dc6482392e41fe5450ab7a"
+}

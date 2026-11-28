@@ -21,7 +21,7 @@ func advance(run, direction: Vector2) -> void:
 			if target != null and not target.health.dead:
 				for actor in run.enemies:
 					if actor == target or (impact.radius > 0 and actor.position.distance_to(target.position) <= impact.radius):
-						run.queue_hit(actor, impact.damage, Vector2.ZERO, 0, false, impact.get("frost", false))
+						run.queue_hit(actor, impact.damage, Vector2.ZERO, 0, false, impact.get("frost", false), &"frost" if impact.get("frost", false) else &"heavy")
 				run.create_warning(target.position, "circle", maxf(14, impact.radius), Vector2.RIGHT, 360, tick + 10)
 			run.delayed_impacts.erase(impact)
 		for hit in run.boss_hits.duplicate():
@@ -57,6 +57,7 @@ func advance(run, direction: Vector2) -> void:
 				gem.collected = true
 				run.coins += gem.coins
 				run.progression.collect_xp(gem.pickup_id, gem.value)
+				run.xp_collected.emit(Vector2(gem.position), gem.value)
 				gem.queue_free()
 		stage = 3
 	if stage == 3:

@@ -1,0 +1,4 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+PRESENTATION DIAGNOSTIC: [{"draw_calls":65.0,"effects":0,"enemy_count":300,"image_saved":true,"mode":"quiet","nodes":967.0,"process_p95_ms":5.776,"samples":120,"wall_frame_median_ms":2.664,"wall_frame_p95_ms":3.754},{"draw_calls":112.0,"effects":3,"enemy_count":300,"image_saved":true,"mode":"upgrade","nodes":967.0,"process_p95_ms":7.232,"samples":120,"wall_frame_median_ms":3.098,"wall_frame_p95_ms":5.001},{"draw_calls":117.0,"effects":3,"enemy_count":300,"image_saved":true,"mode":"promotion","nodes":967.0,"process_p95_ms":6.204,"samples":120,"wall_frame_median_ms":3.055,"wall_frame_p95_ms":4.658}]

@@ -25,4 +25,4 @@ static func upgrade(payload: Dictionary, schema: int) -> Dictionary:
 	if schema < 2: next = v1_to_v2(next, DrawRng.initial().seed)
 	if schema < 3: next = v2_to_v3(next)
 	if schema < 4: next = v3_to_v4(next)
-	return next
+	return ProfileData.with_starter_content(next)

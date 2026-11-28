@@ -20,7 +20,7 @@ func simulate(tick: int) -> void:
 				actor.position = actor.position.move_toward(position, pull_speed / 60.0).clamp(Vector2(12, 12), Vector2(948, 528))
 			else: actor.health.hurt_until = tick + 2
 		elif tick >= next_tick:
-			run.queue_hit(actor, damage, Vector2.ZERO, 0, false, false)
+			run.queue_hit(actor, damage, Vector2.ZERO, 0, false, false, &"void")
 	if tick >= next_tick: next_tick = tick + period
 
 func _draw() -> void:

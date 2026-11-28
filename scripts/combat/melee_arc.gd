@@ -34,4 +34,5 @@ func _draw() -> void:
 	if blade > tail:
 		draw_colored_polygon(points, Color(color, fade * 0.75))
 		draw_arc(Vector2.ZERO, reach - 2, tail, blade, 18, Color(0.95, 1, 0.91, fade), 2)
+		if phase < 0.35: draw_arc(Vector2.ZERO, reach, tail, blade, 18, Color("fff9e8", fade), 1)
 	draw_line(Vector2.from_angle(blade) * 12, Vector2.from_angle(blade) * reach, Color(1, 0.96, 0.79, fade), 2)

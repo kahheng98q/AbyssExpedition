@@ -1,0 +1,8 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 546.30 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/loading-graphics-3673270/
+LOADING window=(1280, 720) first_feedback_ms=16.492 total_with_capture_ms=118.095
+LOADING window=(1920, 1080) first_feedback_ms=16.499 total_with_capture_ms=101.484
+LOADING window=(1371, 777) first_feedback_ms=16.636 total_with_capture_ms=101.109
+LOADING GRAPHICAL: 36 assertions; 0 failures

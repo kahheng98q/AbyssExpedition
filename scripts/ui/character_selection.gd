@@ -1,4 +1,4 @@
-extends "res://scripts/ui/screen.gd"
+extends "res://scripts/ui/guild_screen.gd"
 
 signal start_requested(hero_id: StringName, seed_value: int)
 signal back_requested
@@ -13,51 +13,54 @@ var preview: Label
 var hero_buttons: Dictionary = {}
 
 func _ready() -> void:
-	build_scroll(540)
-	column.add_theme_constant_override("separation", 3)
-	label("CHOOSE YOUR CHARACTER", 23, Color(0.57, 0.93, 0.89))
-	label("Every party starts BASE / RUN Lv1. Promote in combat at RUN Lv15.")
-	var row = GridContainer.new()
-	row.columns = 3
-	row.add_theme_constant_override("separation", 8)
-	column.add_child(row)
-	for id_value in ContentCatalog.CHARACTERS:
-		if (profile.is_empty() and id_value not in ProfileData.STARTERS) or (not profile.is_empty() and not profile.owned.has(id_value)): continue
-		var hero = catalog.characters[StringName(id_value)]
-		var item = Button.new()
-		var profession = String(hero.base_profession.id)
-		item.text = hero.display_name + " / RUN Lv1\nBASE " + profession.capitalize()
-		item.add_theme_font_size_override("font_size", 12)
-		item.custom_minimum_size = Vector2(140, 42)
-		item.pressed.connect(func(): select_hero(hero.id))
-		row.add_child(item)
-		hero_buttons[hero.id] = item
-	preview = label("", 12)
-	preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	preview.custom_minimum_size.y = 20
-	label("SEED  /  blank generates one; decimal 0–2147483647", 11)
+	build_page("The Coast Calls", "Choose who will lead the expedition", "CHAPTER I")
+	var row = HBoxContainer.new()
+	body.add_child(row)
+	var grid = GridContainer.new()
+	grid.columns = 3
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(grid)
+	for id in ContentCatalog.CHARACTERS:
+		if (profile.is_empty() and id not in ProfileData.STARTERS + ProfileData.BONUS_STARTERS) or (not profile.is_empty() and not profile.owned.has(id)): continue
+		var hero = catalog.characters[StringName(id)]
+		hero_buttons[hero.id] = hero_card(grid, hero, true, Style.role(hero), hero.id == selected, func(): select_hero(hero.id))
+	var preparation = Style.surface(row)
+	preparation.get_parent().custom_minimum_size.x = 260
+	Style.text(preparation, "AETHERAN COAST", 13, Style.GOLD)
+	preview = Style.wrap(preparation, "", 12, Style.LIGHT)
+	preview.custom_minimum_size.y = 40
+	Style.text(preparation, "YOUR COMPANIONS", 10, Style.GOLD)
+	var followers = Style.wrap(preparation, "", 11)
+	followers.name = "CompanionSummary"
+	Style.wrap(preparation, "A fresh beginning. Find your new path in battle.", 11)
+	var advanced = action(preparation, "Expedition seed  +", func():
+		seed_edit.visible = not seed_edit.visible
+		if seed_edit.visible: seed_edit.grab_focus())
+	advanced.tooltip_text = "Use the same seed and decisions to repeat an expedition."
 	seed_edit = LineEdit.new()
 	seed_edit.placeholder_text = "Random seed"
 	seed_edit.text = str(saved_seed if saved_seed >= 0 else randi_range(0, 2147483647))
 	seed_edit.max_length = 10
-	seed_edit.add_theme_font_size_override("font_size", 12)
-	column.add_child(seed_edit)
-	error_label = label("", 11, Color(1, 0.62, 0.5))
-	label("WASD / arrows move. Enter confirms focused buttons.", 11)
-	label("Same seed repeats randomness with matching version and decisions.", 10)
-	button("Start Expedition", request_start)
-	button("Character roster / companions / branch previews", func(): roster_requested.emit())
-	button("Back", func(): back_requested.emit())
+	seed_edit.tooltip_text = "Whole decimal number, 0–2147483647"
+	seed_edit.visible = false
+	preparation.add_child(seed_edit)
+	error_label = Style.text(body, "", 11, Color(1, 0.62, 0.5))
+	action(footer, "Start Expedition", request_start, true)
+	action(footer, "Manage party", func(): roster_requested.emit())
+	action(footer, "Back", func(): back_requested.emit())
+	help_button(footer)
 	select_hero(selected)
 	hero_buttons[selected].grab_focus()
+	enter_page()
 
 func select_hero(id_value: StringName) -> void:
 	if not hero_buttons.has(id_value): return
 	selected = id_value
-	preview.text = catalog.characters[id_value].description
-
+	preview.text = catalog.characters[id_value].display_name + "\n" + catalog.characters[id_value].description
+	var ids = profile.get("companions", []).filter(func(id): return id != String(selected))
+	find_child("CompanionSummary", true, false).text = ", ".join(ids).capitalize() if not ids.is_empty() else "Travelling alone"
 	for hero_id in hero_buttons:
-		hero_buttons[hero_id].modulate = Color(0.6, 1, 0.85) if hero_id == id_value else Color.WHITE
+		hero_buttons[hero_id].add_theme_stylebox_override("normal", UITheme.panel_box("selected", 5, 5) if hero_id == selected else UITheme.panel_box("surface", 5, 5))
 
 func request_start() -> void:
 	var value = seed_edit.text.strip_edges()
@@ -67,6 +70,7 @@ func request_start() -> void:
 		error_label.text = "Seed %s ready. Press Start Expedition to begin." % value
 		return
 	if not SeedStreams.valid_seed(value):
+		seed_edit.show()
 		error_label.text = "Enter a whole decimal seed from 0 to 2147483647."
 		return
 	start_requested.emit(selected, value.to_int())

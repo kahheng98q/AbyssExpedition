@@ -16,7 +16,7 @@ static func impact(shot, victim, tick: int) -> void:
 	if p.attack_policy == &"elemental_sage" and shot.element == "fire":
 		for actor in shot.run.enemies:
 			if actor != victim and not actor.health.dead and actor.position.distance_to(victim.position) <= p.effect_radius:
-				shot.run.queue_hit(actor, shot.damage * p.secondary_damage, Vector2.ZERO, 0, false, false)
+				shot.run.queue_hit(actor, shot.damage * p.secondary_damage, Vector2.ZERO, 0, false, false, &"burn")
 		shot.run.create_warning(victim.position, "circle", p.effect_radius, Vector2.RIGHT, 360, tick + 10)
 	elif p.attack_policy == &"void_caster":
 		create_zone(shot.run, victim.position, shot.damage, tick, p, false)

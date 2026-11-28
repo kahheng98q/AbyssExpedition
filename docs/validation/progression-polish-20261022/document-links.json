@@ -1,0 +1,1322 @@
+[
+  {
+    "file": "README.md",
+    "target": "specs/006-progression-polish/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/visual-design/progression-polish.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/005-guild-hub/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/visual-design/guild-hub.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/004-run-level-promotion/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/006-progression-polish/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/006-progression-polish/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/visual-design/progression-polish.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/005-guild-hub/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/005-guild-hub/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/visual-design/guild-hub.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/004-run-level-promotion/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/004-run-level-promotion/plan.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/004-run-level-promotion/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/game-development-dashboard.html",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/001-abyss-expedition-mvp/spec.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/001-abyss-expedition-mvp/plan.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/001-abyss-expedition-mvp/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": ".specify/memory/constitution.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/002-combat-pacing-audio/plan.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/002-combat-pacing-audio/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/002-combat-pacing-audio/quickstart.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/combat-pacing-audio/phase7-20261020/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/convergence-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/verification-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/m4-gate.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/documentation-dashboard.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/developer-debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/sword-promotion-identity/convergence-20261021-v1/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/003-sword-promotion-identity/plan.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/003-sword-promotion-identity/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/003-sword-promotion-identity/quickstart.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/sword-promotion-identity/convergence-20261021-v1/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/sword-promotion-identity/acceptance.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/sword-promotion-identity/convergence-20261021-v1/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/convergence-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "specs/001-abyss-expedition-mvp/quality-pass-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/developer-debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "visual-design/progression-polish.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/before/graphical-choice-0.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/graphics-final/after-level-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/before/run-promotion-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/graphics-final/after-promotion-swordmaster-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "visual-design/guild-hub.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/guild-hub-20261022/baseline-guild.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/guild-hub-20261022/ui-final/after-guild-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/guild-hub-20261022/ui-final/party-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/guild-hub-20261022/ui-final/ten-reveal-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../specs/004-run-level-promotion/spec.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "IMPLEMENTATION_OVERVIEW.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/final/visibility-green/gameplay-captures/graphical-opening-2.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/final/visibility-green/gameplay-captures/graphical-opening-2.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/quality-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us2/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/convergence-20261021-v1/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/run-level-promotion/final-v9/gameplay-captures/run-promotion-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/run-level-promotion/final-v9/gameplay-captures/run-promotion-deferred-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us1-graphics-20261021-v2/sword-captures/aren-swordsman-idle-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us1-graphics-20261021-v2/sword-captures/aren-swordmaster-fifth-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us1-graphics-20261021-v2/sword-captures/aren-abyss_swordsman-fifth-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us2-graphics-20261021-v2/sword-captures/heal-companion-10.000-follow.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us3-layout-20261021-v1/sword-captures/promotion-normal-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/phase7-20261020/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/convergence-20261020/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/acceptance.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/performance/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../specs/002-combat-pacing-audio/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/quality-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/before-aren-combat.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/before-aren-combat.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-aren-combat.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-aren-combat.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/quality-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-v1-aren-moving.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-aren-moving.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/m4-gate.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/core/simulation_coordinator.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/m4-gate.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-aren-combat.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-aren-combat.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/data/content_catalog.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/persistence/profile_data.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m3-selection-six-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m3-selection-six-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/progression/promotion_service.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us3-layout-20261021-v1/sword-captures/promotion-normal-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us3-layout-20261021-v1/sword-captures/promotion-normal-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/characters/passive_executor.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/upgrades/might.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/graphical-choice-0.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/graphical-choice-0.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/encounters/coast_waves.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/encounters/tidebound_hierophant.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-release-boss-cone-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-release-boss-cone-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/characters/companion_controller.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m2-evidence/08-party-2.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m2-evidence/08-party-2.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/events/sera_rescue.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-prior-m3-rescue-zone-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-prior-m3-rescue-zone-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/gacha/guild_pool.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/collection/recruitment_service.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-prior-m3-odds-empty-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-prior-m3-odds-empty-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/abyss/corruption_service.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/abyss/event_director.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/abyss/event_effects.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-release-altar-enabled-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-release-altar-enabled-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/core/app_router.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scenes/debug/debug_panel.tscn",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/debug-protected-20261018-panel.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/debug-protected-20261018-panel.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/persistence/profile_loader.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-release-chapter-saved-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m4-release-chapter-saved-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/combat-pacing-audio/us3/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../assets/audio/level.wav",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../scripts/combat/actor_presentation.gd",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "art-direction.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-boss-warning.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/after-boss-warning.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/m3-selection-six-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/actual-roster.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/quality-20261018/actual-roster.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/characters/aren.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/characters/lia.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/characters/milo.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/characters/sera.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/characters/brann.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/characters/nyra.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/us3-layout-20261021-v1/sword-captures/promotion-normal-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/convergence-exe-m2-cap-results-1371.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/professions/swordsman.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/professions/archer.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/professions/mage.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../data/encounters/coast_corruption.tres",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/m4-events-chapter.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "developer-debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/debug-protected-20261018-panel.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../screenshots/debug-protected-20261018-panel.png",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "developer-debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/unit.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/scene_smoke.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/integration_m1.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/replay.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/full_run.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/progression.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/persistence.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/abilities.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/integration_m2.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/recruitment.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/integration_m3.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/integration_m4.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15/final-replay-disclosure/debug_panel.log",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/convergence-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/sword-promotion-identity/performance/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "benchmarks/m4.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "validation/verification-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../specs/001-abyss-expedition-mvp/quickstart.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "IMPLEMENTATION_OVERVIEW.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "development.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../README.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../specs/001-abyss-expedition-mvp/spec.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../specs/001-abyss-expedition-mvp/plan.md",
+    "exists": true
+  },
+  {
+    "file": "docs/game-development-dashboard.html",
+    "target": "../specs/001-abyss-expedition-mvp/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "game-development-dashboard.html",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "../specs/006-progression-polish/spec.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "visual-design/progression-polish.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "../specs/006-progression-polish/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "development.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "developer-debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/IMPLEMENTATION_OVERVIEW.md",
+    "target": "validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/visual-design/progression-polish.md",
+    "target": "../validation/progression-polish-20261022/before/graphical-choice-0.png",
+    "exists": true
+  },
+  {
+    "file": "docs/visual-design/progression-polish.md",
+    "target": "../validation/progression-polish-20261022/graphics-final/after-level-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/visual-design/progression-polish.md",
+    "target": "../validation/progression-polish-20261022/before/run-promotion-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/visual-design/progression-polish.md",
+    "target": "../validation/progression-polish-20261022/graphics-final/after-promotion-swordmaster-1280.png",
+    "exists": true
+  },
+  {
+    "file": "docs/visual-design/progression-polish.md",
+    "target": "../validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/validation/progression-polish-20261022/results.md",
+    "target": "../../visual-design/progression-polish.md",
+    "exists": true
+  },
+  {
+    "file": "docs/validation/progression-polish-20261022/results.md",
+    "target": "../../../specs/006-progression-polish/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/003-sword-promotion-identity/plan.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/003-sword-promotion-identity/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/task-generation-20261021.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/analysis-remediation-20261021.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/phase7-20261020/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/convergence-20261020/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/acceptance.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/final/visibility.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/us3/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/acceptance.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/final/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/us1/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/us2/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/foundation/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "developer-debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "game-development-dashboard.html",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "IMPLEMENTATION_OVERVIEW.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/m4-gate.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/verification-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/2026-10-15-implement.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/001-abyss-expedition-mvp/quickstart.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/documentation-dashboard.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/convergence-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/convergence-2026-10-15.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/quality-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/002-combat-pacing-audio/tasks.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/task-generation-20261019.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/combat-pacing-audio/analysis-remediation-20261019.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/003-sword-promotion-identity/plan.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/003-sword-promotion-identity/quickstart.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/baseline/environment.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/acceptance.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/baseline/natural-gate.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/preflight-20261021-v1/docs-check.json",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/authorization-20261021.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/baseline/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/foundation/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/foundation/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/us1/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/us2/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/us3/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/human/prepared-20261021-v2/README.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/sword-promotion-identity/convergence-20261021-v1/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/004-run-level-promotion/spec.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "../specs/005-guild-hub/spec.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "visual-design/guild-hub.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "visual-design/progression-polish.md",
+    "exists": true
+  },
+  {
+    "file": "docs/development.md",
+    "target": "validation/progression-polish-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/run-level-promotion/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/debug-protected-20261018.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/debug-panel.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/debug-xp-level-fix.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/debug-access-fix.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "../AGENTS.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/combat-pacing-audio/acceptance.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/guild-hub-20261022/results.md",
+    "exists": true
+  },
+  {
+    "file": "docs/developer-debug-panel.md",
+    "target": "validation/progression-polish-20261022/results.md",
+    "exists": true
+  }
+]

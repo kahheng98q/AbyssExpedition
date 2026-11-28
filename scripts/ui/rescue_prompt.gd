@@ -6,13 +6,13 @@ var consumed: bool = false
 
 func _ready() -> void:
 	build(500)
-	label("A LIGHT IN THE SURF", 23, Color(0.57, 0.93, 0.89))
-	label("Sera needs your help. Defend her position for 30 active seconds.", 12)
-	label("Stay inside the marked 96-pixel circle, centered where you accept.", 11)
-	label("Leaving once or dying fails. Combat and normal waves continue.", 11)
-	label("Reward: " + ("1 recruitment ticket (Sera already owned)." if owned else "Sera, a Mage with Guiding Light."), 12)
-	label("Earned on success; saved at victory or defeat. Abandon grants nothing.", 10)
-	button("Accept rescue", func(): resolve(true)).grab_focus()
+	title("A Light in the Surf", 24, UITheme.MINT)
+	label("Sera needs your help. Defend her position for 30 active seconds.", 11)
+	label("Stay inside the marked 96-pixel circle, centered where you accept.", 10, UITheme.MUTED)
+	label("Leaving once or dying fails. Combat and normal waves continue.", 10, UITheme.MUTED)
+	label("Reward: " + ("1 recruitment ticket (Sera already owned)." if owned else "Sera, a Mage with Guiding Light."), 11, UITheme.GOLD)
+	label("Earned on success; saved at victory or defeat. Abandon grants nothing.", 10, UITheme.MUTED)
+	button("Accept rescue", func(): resolve(true), true).grab_focus()
 	button("Decline / Escape", func(): resolve(false))
 
 func resolve(accepted: bool) -> void:

@@ -91,6 +91,8 @@ static func draw_arc(canvas: CanvasItem, visual: Dictionary, tick: int, tint: Co
 		for i in range(12, -1, -1): points.append((Vector2.from_angle(lerpf(tail, blade, i / 12.0)) * inner).round())
 		canvas.draw_colored_polygon(points, Color(stroke, fade * 0.6))
 	canvas.draw_line((Vector2.from_angle(blade) * minf(12, reach)).round(), (Vector2.from_angle(blade) * maxf(0, reach - 1)).round(), Color("e9f4e8", fade), 2)
+	if age < 3 and blade > tail: canvas.draw_arc(Vector2.ZERO, reach, tail, blade, 18, Color("fff9e8", fade), 1)
+	if visual.arc_kind == &"spin": canvas.draw_arc(Vector2.ZERO, maxf(0, reach - 9), start, end, 36, Color("f8dfa0", fade * 0.45), 1)
 
 static func heal_text(actual: float) -> String:
 	return "+%.1f" % actual

@@ -23,14 +23,23 @@ func run(t) -> void:
 		run.simulation.advance(run, Vector2.RIGHT)
 		await t.process_frame
 	t.check(run.clock.tick == 0 and feedback.bursts.size() == 2, "pause freezes the feedback clock and lifetime")
+	feedback.on_xp_collected(Vector2.ZERO, 1)
+	t.check(feedback.xp_trails.is_empty(), "paused XP pickup creates no trail")
 	run.pause.release(token, "test")
 	for i in range(200): feedback.on_hit(Vector2(i, 0), Vector2.RIGHT, 2, false, false)
 	t.check(feedback.bursts.size() == 48, "dense combat has a hard 48-record feedback bound")
 	t.check(run.rng.stream("upgrade_offers").state == rng_before, "presentation consumes no gameplay random state")
+	for i in range(100):
+		feedback.on_hit(Vector2(i, 0), Vector2.RIGHT, 2, true, false)
+		feedback.on_xp_collected(Vector2(i, 0), 5)
+	t.check(feedback.death_bursts.size() == 24 and feedback.xp_trails.size() == 24, "kill bursts and XP trails have hard 24-record bounds")
+	t.check(feedback.bursts.size() == 48, "damage records stay bounded with kill bursts")
 	run.clock.tick = 36
 	await t.process_frame
 	await t.process_frame
 	t.check(feedback.bursts.is_empty(), "feedback expires after 36 active ticks")
+	t.check(feedback.death_bursts.is_empty() and feedback.xp_trails.is_empty() and feedback.footsteps.is_empty(), "kill bursts, XP trails and footsteps expire")
+	t.check(run.rng.stream("upgrade_offers").state == rng_before, "new presentation effects consume no gameplay random state")
 	var ref = weakref(feedback)
 	Fixture.dispose(f)
 	t.check(ref.get_ref() == null, "feedback is destroyed with the expedition")

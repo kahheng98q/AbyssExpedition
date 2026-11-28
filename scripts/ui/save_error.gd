@@ -7,21 +7,21 @@ signal close_requested
 var writer: SaveCoordinator
 
 func _ready() -> void:
-	build(550)
-	label("PROGRESS NEEDS ATTENTION", 20, Color(1, 0.67, 0.5))
+	build(550, "alert")
+	title("Progress Needs Attention", 24, UITheme.CORAL, true, Color("e68c6b"))
 	label(writer.error if writer != null else "Storage unavailable.", 12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if writer != null:
-		label("Save location: " + ProjectSettings.globalize_path(writer.store.root), 10).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label("Save location: " + ProjectSettings.globalize_path(writer.store.root), 10, UITheme.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if writer.state == "save-blocked":
 			label("This action is pending. Retry saves the same result once.", 11)
-			button("Retry pending action", func(): retry_requested.emit()).grab_focus()
+			button("Retry pending action", func(): retry_requested.emit(), true).grab_focus()
 		elif writer.state == "locked":
 			label("Recovery is safe only after ALL other game instances are closed.", 11)
-			button("I closed other instances — recover stale lock", func(): stale_lock_requested.emit()).grab_focus()
+			button("I closed other instances — recover stale lock", func(): stale_lock_requested.emit(), true).grab_focus()
 		elif writer.state == "load-blocked":
-			button("Retry loading directory", func(): retry_requested.emit()).grab_focus()
+			button("Retry loading directory", func(): retry_requested.emit(), true).grab_focus()
 		elif writer.state == "recovery-required":
-			button("Retry loading", func(): retry_requested.emit()).grab_focus()
+			button("Retry loading", func(): retry_requested.emit(), true).grab_focus()
 			if not writer.recovery.is_empty():
 				label("Recovery saved at " + writer.recovery.envelope.saved_at_utc + " UTC", 11)
 				label("Restoring may lose progress after this recovery save.", 11)

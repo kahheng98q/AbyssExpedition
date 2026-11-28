@@ -1,0 +1,15 @@
+{
+  "dashboard_links": 171,
+  "missing_links": [],
+  "online_dependencies": [],
+  "markdown": {
+    "README.md": [],
+    "docs/IMPLEMENTATION_OVERVIEW.md": [],
+    "docs/visual-design/aren.md": [],
+    "docs/validation/aren-redesign-20261127/results.md": [],
+    "specs/009-aren-pixel-redesign/spec.md": [],
+    "specs/009-aren-pixel-redesign/plan.md": [],
+    "specs/009-aren-pixel-redesign/tasks.md": []
+  },
+  "readme_dashboard_and_overview_links": true
+}

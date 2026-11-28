@@ -1,0 +1,11 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'characters' on a base object of type 'Nil'.
+   at: rebuild (res://scripts/ui/recruitment.gd:51)
+   GDScript backtrace (most recent call first):
+       [0] rebuild (res://scripts/ui/recruitment.gd:51)
+       [1] _ready (res://scripts/ui/recruitment.gd:17)
+       [2] run (res://tests/scenes/test_scene_smoke.gd:19)
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/scene-app-1888253/
+FAIL: engine/script error: res://scripts/ui/recruitment.gd:51 Invalid access to property or key 'characters' on a base object of type 'Nil'. 
+SUITE scene_smoke: 160 assertions; 1 failures; 0 skipped

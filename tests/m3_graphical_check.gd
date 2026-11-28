@@ -38,7 +38,7 @@ func capture(app, name_value: String) -> void:
 func press(app, prefix: String) -> void:
 	var screen = app.screen_host.get_child(0)
 	screen.armed_at = 0
-	for child in screen.column.get_children():
+	for child in screen.find_children("*", "Button", true, false):
 		if child is Button and child.text.begins_with(prefix):
 			check(not child.disabled, "button enabled: " + prefix)
 			child.pressed.emit()
@@ -108,7 +108,7 @@ func run() -> void:
 		var receipt = RecruitmentHistory.awaiting(app.writer.payload)
 		check(receipt.results.size() == 10 and app.writer.payload.tickets == 10, "ten ordered UI outcomes and exact cost")
 		var screen = app.screen_host.get_child(0)
-		var scroll = screen.column.get_parent()
+		var scroll = screen.content_scroll
 		scroll.scroll_vertical = 10000
 		await capture(app, "ten-reveal-bottom-" + str(dimensions.x))
 		app.writer.close()

@@ -25,7 +25,10 @@ func resolve_tick_hits(run, tick: int) -> void:
 			var fact = {"generation":generation,"tick":tick,"request_id":hit.id,"target_id":target.actor_id,"target_role":role,"actual_damage":health_before-target.health.current,"fatal":target.health.dead}
 			fact.make_read_only()
 			run.damage_accepted.emit(fact)
+			if hit.direction.length_squared() > 0.01: target.last_hit_dir = hit.direction.normalized()
+			run.last_hit_meta = {"tag": hit.get("tag", &"normal"), "target_id": target.actor_id, "corrupted": target.corrupted, "is_boss": target.is_boss, "amount": health_before - target.health.current}
 			run.hit_confirmed.emit(target.position, hit.direction, health_before - target.health.current, target.health.dead, target.is_hero)
+			run.last_hit_meta = {}
 			PassiveExecutor.accepted_hit(target, tick)
 			if not target.resistant:
 				target.knockback += hit.direction * hit.get("knockback", 0.0)

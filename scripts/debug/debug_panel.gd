@@ -53,7 +53,8 @@ func build() -> void:
 	launcher.offset_right = -8
 	launcher.offset_top = 45
 	launcher.offset_bottom = 69
-	launcher.theme = app.screen_host.theme
+	var dev_theme := UITheme.make_dev_theme()
+	launcher.theme = dev_theme
 	launcher.tooltip_text = "Open developer panel. Press F9, or Fn + F9 on media-key keyboards."
 	launcher.pressed.connect(open_panel)
 	banner = Label.new()
@@ -82,7 +83,7 @@ func build() -> void:
 	for edge in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + edge, 8)
 	overlay.add_child(margin)
 	var panel = PanelContainer.new()
-	panel.theme = app.screen_host.theme
+	panel.theme = launcher.theme
 	margin.add_child(panel)
 	var column = VBoxContainer.new()
 	column.add_theme_constant_override("separation", 4)
@@ -248,6 +249,8 @@ func _input(event: InputEvent) -> void:
 
 func open_panel() -> bool:
 	if not OS.has_feature("debug") or overlay == null: return false
+	# Opening the sandbox must not let a pending normal launch resume later.
+	app.cancel_launch()
 	var first_open = not service.active
 	var outcome = service.ensure_session()
 	if not outcome.ok:

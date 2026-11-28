@@ -1,0 +1,224 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (4 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (61 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | after-ascended-abyss_swordsman-1280.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | after-ascended-abyss_swordsman-1371.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | after-ascended-abyss_swordsman-1920.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | after-ascended-elemental_sage-1280.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | after-ascended-elemental_sage-1371.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | after-ascended-elemental_sage-1920.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | after-ascended-sharpshooter-1280.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | after-ascended-sharpshooter-1371.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | after-ascended-sharpshooter-1920.png[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | after-ascended-star_hunter-1280.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | after-ascended-star_hunter-1371.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | after-ascended-star_hunter-1920.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | after-ascended-swordmaster-1280.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | after-ascended-swordmaster-1371.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | after-ascended-swordmaster-1920.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | after-ascended-void_caster-1280.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | after-ascended-void_caster-1371.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | after-ascended-void_caster-1920.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | after-level-1280-720.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | after-level-1371-777.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | after-level-1371-813.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | after-level-1920-1080.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | after-promotion-abyss_swordsman-1280.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | after-promotion-abyss_swordsman-1371.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | after-promotion-abyss_swordsman-1920.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | after-promotion-elemental_sage-1280.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | after-promotion-elemental_sage-1371.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | after-promotion-elemental_sage-1920.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | after-promotion-sharpshooter-1280.png[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | after-promotion-sharpshooter-1371.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | after-promotion-sharpshooter-1920.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | after-promotion-star_hunter-1280.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | after-promotion-star_hunter-1371.png[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | after-promotion-star_hunter-1920.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | after-promotion-swordmaster-1280.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | after-promotion-swordmaster-1371.png[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | after-promotion-swordmaster-1920.png[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | after-promotion-void_caster-1280.png[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | after-promotion-void_caster-1371.png[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | after-promotion-void_caster-1920.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | after-upgrade-feedback-1280.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | after-upgrade-feedback-1371.png[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | after-upgrade-feedback-1920.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | catalog-0-1280.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | catalog-0-1371.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | catalog-0-1920.png[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | catalog-1-1280.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | catalog-1-1371.png[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | catalog-1-1920.png[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | catalog-2-1280.png[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | catalog-2-1371.png[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | catalog-2-1920.png[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | catalog-3-1280.png[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | catalog-3-1371.png[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | catalog-3-1920.png[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | loading-1280.png[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | loading-1371.png[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | loading-1920.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | ready-1280.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | ready-1371.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | ready-1920.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (61 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  46% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  53% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  69% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | after-promotion-star_hunter-1280.png[39m[0m
+[   1% ] [90m[1mreimport[22m | after-promotion-star_hunter-1371.png[39m[0m
+[   3% ] [90m[1mreimport[22m | after-promotion-star_hunter-1920.png[39m[0m
+[   4% ] [90m[1mreimport[22m | after-promotion-swordmaster-1280.png[39m[0m
+[   6% ] [90m[1mreimport[22m | after-promotion-swordmaster-1371.png[39m[0m
+[   8% ] [90m[1mreimport[22m | after-promotion-swordmaster-1920.png[39m[0m
+[   9% ] [90m[1mreimport[22m | after-promotion-void_caster-1280.png[39m[0m
+[  11% ] [90m[1mreimport[22m | after-promotion-void_caster-1371.png[39m[0m
+[  12% ] [90m[1mreimport[22m | after-promotion-void_caster-1920.png[39m[0m
+[  14% ] [90m[1mreimport[22m | after-upgrade-feedback-1280.png[39m[0m
+[  16% ] [90m[1mreimport[22m | after-upgrade-feedback-1371.png[39m[0m
+[  17% ] [90m[1mreimport[22m | after-upgrade-feedback-1920.png[39m[0m
+[  19% ] [90m[1mreimport[22m | catalog-0-1280.png[39m[0m
+[  20% ] [90m[1mreimport[22m | catalog-0-1371.png[39m[0m
+[  22% ] [90m[1mreimport[22m | catalog-0-1920.png[39m[0m
+[  24% ] [90m[1mreimport[22m | catalog-1-1280.png[39m[0m
+[  25% ] [90m[1mreimport[22m | catalog-1-1371.png[39m[0m
+[  27% ] [90m[1mreimport[22m | catalog-1-1920.png[39m[0m
+[  29% ] [90m[1mreimport[22m | catalog-2-1280.png[39m[0m
+[  30% ] [90m[1mreimport[22m | catalog-2-1371.png[39m[0m
+[  32% ] [90m[1mreimport[22m | catalog-2-1920.png[39m[0m
+[  33% ] [90m[1mreimport[22m | catalog-3-1280.png[39m[0m
+[  35% ] [90m[1mreimport[22m | catalog-3-1371.png[39m[0m
+[  37% ] [90m[1mreimport[22m | catalog-3-1920.png[39m[0m
+[  38% ] [90m[1mreimport[22m | loading-1280.png[39m[0m
+[  40% ] [90m[1mreimport[22m | loading-1371.png[39m[0m
+[  41% ] [90m[1mreimport[22m | loading-1920.png[39m[0m
+[  43% ] [90m[1mreimport[22m | ready-1280.png[39m[0m
+[  45% ] [90m[1mreimport[22m | ready-1371.png[39m[0m
+[  46% ] [90m[1mreimport[22m | ready-1920.png[39m[0m
+[  48% ] [90m[1mreimport[22m | after-ascended-abyss_swordsman-1280.png[39m[0m
+[  50% ] [90m[1mreimport[22m | after-ascended-abyss_swordsman-1371.png[39m[0m
+[  51% ] [90m[1mreimport[22m | after-ascended-abyss_swordsman-1920.png[39m[0m
+[  53% ] [90m[1mreimport[22m | after-ascended-elemental_sage-1280.png[39m[0m
+[  54% ] [90m[1mreimport[22m | after-ascended-elemental_sage-1371.png[39m[0m
+[  56% ] [90m[1mreimport[22m | after-ascended-elemental_sage-1920.png[39m[0m
+[  58% ] [90m[1mreimport[22m | after-ascended-sharpshooter-1280.png[39m[0m
+[  59% ] [90m[1mreimport[22m | after-ascended-sharpshooter-1371.png[39m[0m
+[  61% ] [90m[1mreimport[22m | after-ascended-sharpshooter-1920.png[39m[0m
+[  62% ] [90m[1mreimport[22m | after-ascended-star_hunter-1280.png[39m[0m
+[  64% ] [90m[1mreimport[22m | after-ascended-star_hunter-1371.png[39m[0m
+[  66% ] [90m[1mreimport[22m | after-ascended-star_hunter-1920.png[39m[0m
+[  67% ] [90m[1mreimport[22m | after-ascended-swordmaster-1280.png[39m[0m
+[  69% ] [90m[1mreimport[22m | after-ascended-swordmaster-1371.png[39m[0m
+[  70% ] [90m[1mreimport[22m | after-ascended-swordmaster-1920.png[39m[0m
+[  72% ] [90m[1mreimport[22m | after-ascended-void_caster-1280.png[39m[0m
+[  74% ] [90m[1mreimport[22m | after-ascended-void_caster-1371.png[39m[0m
+[  75% ] [90m[1mreimport[22m | after-ascended-void_caster-1920.png[39m[0m
+[  77% ] [90m[1mreimport[22m | after-level-1280-720.png[39m[0m
+[  79% ] [90m[1mreimport[22m | after-level-1371-777.png[39m[0m
+[  80% ] [90m[1mreimport[22m | after-level-1371-813.png[39m[0m
+[  82% ] [90m[1mreimport[22m | after-level-1920-1080.png[39m[0m
+[  83% ] [90m[1mreimport[22m | after-promotion-abyss_swordsman-1280.png[39m[0m
+[  85% ] [90m[1mreimport[22m | after-promotion-abyss_swordsman-1371.png[39m[0m
+[  87% ] [90m[1mreimport[22m | after-promotion-abyss_swordsman-1920.png[39m[0m
+[  88% ] [90m[1mreimport[22m | after-promotion-elemental_sage-1280.png[39m[0m
+[  90% ] [90m[1mreimport[22m | after-promotion-elemental_sage-1371.png[39m[0m
+[  91% ] [90m[1mreimport[22m | after-promotion-elemental_sage-1920.png[39m[0m
+[  93% ] [90m[1mreimport[22m | after-promotion-sharpshooter-1280.png[39m[0m
+[  95% ] [90m[1mreimport[22m | after-promotion-sharpshooter-1371.png[39m[0m
+[  96% ] [90m[1mreimport[22m | after-promotion-sharpshooter-1920.png[39m[0m
+[  98% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (61 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+WARNING: Detected another project.godot at res://builds/windows/sword-promotion-identity/baseline-20261021-v1/source. The folder will be ignored.
+   at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3446)

@@ -1,0 +1,7 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/007-mount-1604379/
+Profile storage: C:/Users/kahhe/Desktop/Project/new-game-project/tools/runtime-appdata/Abyss Expedition/tests/007-details-1903915/
+SUITE progression_polish: 47 assertions; 2 failures; 0 skipped
+FAIL: 007 contextual upgrade projection exists
+FAIL: 007 upgrade details supports real mouse/keyboard input

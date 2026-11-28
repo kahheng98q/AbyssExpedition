@@ -1,33 +1,63 @@
-extends "res://scripts/ui/screen.gd"
+extends "res://scripts/ui/guild_screen.gd"
 
 signal expedition_requested
 signal roster_requested
+signal collection_requested
 signal recruitment_requested
 signal quit_requested
 var catalog: ContentCatalog
 var payload: Dictionary = ProfileData.fresh()
 
 func _ready() -> void:
-	build_scroll(590)
-	column.add_theme_constant_override("separation", 4)
-	label("THE TIDEWATCH GUILD", 23, Color(0.57, 0.93, 0.89))
-	label("CHAPTER 1 / AETHERAN COAST · " + ("Completed · replay anytime" if payload.chapters.coast else "Confront the Tidebound Hierophant"), 12)
-	label("The ocean cult calls from beneath the tide. Bargain for power; survive its price.", 10)
-	label("%d / 6 heroes / %d tickets / %d duplicate tokens" % [payload.owned.size(), payload.tickets, payload.tokens], 12)
-	label("Start BASE / RUN Lv1 / promote at RUN Lv15 / resets each expedition", 10)
-	var navigation = HBoxContainer.new()
-	column.add_child(navigation)
-	for entry in [["Expedition", func(): expedition_requested.emit()], ["Roster / party / previews", func(): roster_requested.emit()], ["Recruit / exchange / history", func(): recruitment_requested.emit()]]:
-		var action = button(entry[0], entry[1])
-		column.remove_child(action)
-		action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		navigation.add_child(action)
-	navigation.get_child(0).grab_focus()
-	label("CHARACTER COLLECTION  /  all three starting classes are always owned", 10)
+	build_page("Tidewatch", "The Guild  ·  A light against the deep", "%d tickets   ·   %d tokens" % [payload.tickets, payload.tokens])
+	var upper = HBoxContainer.new()
+	body.add_child(upper)
+	var company = Style.surface(upper, Color(0.07, 0.12, 0.16, 0.85))
+	company.get_parent().size_flags_stretch_ratio = 1.1
+	company.add_theme_constant_override("separation", 0)
+	var party = HBoxContainer.new()
+	company.add_child(party)
+	for id in [payload.active] + payload.companions:
+		var hero = catalog.characters[StringName(id)]
+		var slot = VBoxContainer.new()
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		party.add_child(slot)
+		slot.add_child(Card.illustration(hero, 64, 2.0))
+		var caption = Style.text(slot, hero.display_name + (" · Leader" if id == payload.active else ""), 10, Style.LIGHT)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	action(company, "Heroes  /  Manage party", func(): roster_requested.emit())
+	var voyage = Style.surface(upper, Color(0.09, 0.17, 0.20, 0.92))
+	var shore = TextureRect.new()
+	shore.texture = preload("res://assets/world/coast-0.png")
+	shore.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shore.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	shore.modulate = Color(0.4, 0.65, 0.65, 0.32)
+	shore.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	voyage.get_parent().add_child(shore)
+	voyage.get_parent().move_child(shore, 0)
+	voyage.get_parent().clip_contents = true
+	Style.text(voyage, "I  /  AETHERAN COAST", 10, Style.TEAL)
+	Style.text(voyage, "Beyond the tide", 21, Style.LIGHT)
+	Style.text(voyage, "Chapter cleared · Sail again" if payload.chapters.coast else "The Hierophant awaits.", 11)
+	var start = action(voyage, "Begin Expedition   >", func(): expedition_requested.emit(), true)
+	start.custom_minimum_size.y = 32
+	start.grab_focus()
+	var collection_header = HBoxContainer.new()
+	body.add_child(collection_header)
+	Style.text(collection_header, "GUILD CHRONICLE", 10, Style.GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Style.text(collection_header, "%d / %d heroes" % [payload.owned.size(), ContentCatalog.CHARACTERS.size()], 10, Style.MUTED)
+	var gallery = HBoxContainer.new()
+	body.add_child(gallery)
 	for id in ContentCatalog.CHARACTERS:
 		var hero = catalog.characters[StringName(id)]
-		var route = "Starter · always available" if id in ProfileData.STARTERS else ("Story · minute-4 rescue" if id == "sera" else "Draw 50% · or exchange 5 tokens")
-		label("%s · %s · %s · %s" % [hero.display_name, String(hero.base_profession.id).capitalize(), "Owned" if payload.owned.has(id) else "Locked", route], 11)
-	label("Sera: stay in the rescue circle for 30 active seconds. Repeats earn 1 ticket.", 10)
-	label("Earn tickets: +1 at 5:00; +2 for victory. Abandonment grants no rewards.", 10)
-	button("Quit", func(): quit_requested.emit())
+		var card = hero_card(gallery, hero, payload.owned.has(id), "", false, func(): show_hero(hero, payload.owned.has(id)))
+		# Keep the seventh entry inside the existing 640px collection shelf.
+		card.custom_minimum_size.x = 76
+	action(footer, "Collection", func(): collection_requested.emit())
+	action(footer, "Recruitment", func(): recruitment_requested.emit())
+	var spacer = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(spacer)
+	help_button(footer)
+	action(footer, "Quit", func(): quit_requested.emit())
+	enter_page()

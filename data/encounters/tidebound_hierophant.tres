@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="BossDefinition" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="BossDefinition" load_steps=12 format=3]
 [ext_resource type="Script" path="res://scripts/data/boss_definition.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/data/visual_set.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/data/boss_pattern.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tidebound_hierophant-sheet.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/tidebound_hierophant-corrupted-sheet.png" id="6"]
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
 max_health = 1200.0
@@ -13,6 +15,11 @@ script = ExtResource("3")
 id = &"hierophant_visual"
 silhouette = "crown"
 palette = Color(0.93, 0.36, 0.5, 1)
+sprite_sheet = ExtResource("5")
+corrupted_sprite_sheet = ExtResource("6")
+sprite_cell_size = Vector2i(128, 160)
+sprite_directions = 4
+sprite_top_padding = 10
 [sub_resource type="Resource" id="cone"]
 script = ExtResource("4")
 id = &"tide_cone"

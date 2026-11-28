@@ -1,0 +1,78 @@
+[
+  {
+    "path": ".specify/feature.json",
+    "sha256": "DCF597B941288622E76D11162D81279920A58B5A4E1BB0645F1BEB4E27FA5B99"
+  },
+  {
+    "path": "scripts/ui/progression_style.gd",
+    "sha256": "CDACF92E6393E5141727C282957551DF0F63ACD4FFE131B994C4578887F014D4"
+  },
+  {
+    "path": "scripts/ui/upgrade_card.gd",
+    "sha256": "F2884DBF801420147C8D4778B02D29D59F79F48BF6954BB9FB45FAC03DC53A14"
+  },
+  {
+    "path": "scripts/ui/level_up.gd",
+    "sha256": "5AB09B363B9A048EB5A8CD0573A11903C0FD0D9438BC76D5687EEA0ADCA9A9FC"
+  },
+  {
+    "path": "scripts/ui/promotion.gd",
+    "sha256": "6AD793FA49E3525F5BA658721D47A9F212FFC4344A0B9F4887C774676B644C84"
+  },
+  {
+    "path": "scripts/ui/build_rack.gd",
+    "sha256": "3E69448ADCA9BEFB9F3A9535AD7C417F67333B3ADDE51EA4AD91A8E874061B8B"
+  },
+  {
+    "path": "scripts/ui/combat_hud.gd",
+    "sha256": "762B6C98182078030CB8DF99179C1F24BC6F4B7F96BC9AEC44D3C069B3CCF868"
+  },
+  {
+    "path": "scripts/audio/progression_chime.gd",
+    "sha256": "FDBFFAEDF1387EABD2B56D3B6476C0A22D0E94E2F0DE222CAF7D3CE297F5E27C"
+  },
+  {
+    "path": "scripts/combat/combat_feedback.gd",
+    "sha256": "82B9D3E9DABBBBE7B5A9DC6B9142FB3929F4E3618C4129816427C63E2357B264"
+  },
+  {
+    "path": "scripts/combat/actor_presentation.gd",
+    "sha256": "4DE6B69E91415D4ED0385DA180921EAAD7E5915DA26515E96169E073FBF7A15C"
+  },
+  {
+    "path": "scripts/core/choice_coordinator.gd",
+    "sha256": "A0A9801E3FF5361C4BB0285F62C3696D35B834E5107221718917DC566251B3FC"
+  },
+  {
+    "path": "scripts/core/run_manager.gd",
+    "sha256": "CFE613A22C1069C5C297817726939ABAD17E4BF47B9AAEC1D26F3E11F7B54B18"
+  },
+  {
+    "path": "tests/integration/test_progression_polish.gd",
+    "sha256": "ED664DE1157B5F861E4FBA6876AFD65338F20AD1CC7BC8F07C35BC8E7EF895CF"
+  },
+  {
+    "path": "tests/progression_polish_graphical_check.gd",
+    "sha256": "A5FF2297CDFC5DEDCE881B25876AC1EBABBF07C20B455C4632F35E1DF37C6E31"
+  },
+  {
+    "path": "tests/performance/progression_presentation_check.gd",
+    "sha256": "417814E9ED13C61E62972A9A293AF4C19250834C4DD3D2521803655EAEFE91AA"
+  },
+  {
+    "path": "tests/run_promotion_graphical_check.gd",
+    "sha256": "F3061520ADDF4C1E837883B4A8E2C79A1B4CDC285713D247149FB791925F009C"
+  },
+  {
+    "path": "tests/scenes/test_m1_ui.gd",
+    "sha256": "75871DB26694D94ED2354D08DB9A3ACB75069F203F71D3410CE299C22B405049"
+  },
+  {
+    "path": "tests/run_tests.gd",
+    "sha256": "CDCDF23715A268C67602337005D73050A64DBEBF706574E19C14956EBD92BD54"
+  },
+  {
+    "path": "tools/run_validation.ps1",
+    "sha256": "DF2793A34EC08CFB0604EB4B1FC5AF621B489EFF8B9AA3D9B3D16D8C01561BB1"
+  }
+]

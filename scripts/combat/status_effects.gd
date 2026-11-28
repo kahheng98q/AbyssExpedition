@@ -27,5 +27,5 @@ func speed_multiplier(tick: int, resistant: bool) -> float:
 
 func simulate(actor, run, tick: int) -> void:
 	if next_burn > 0 and tick >= next_burn and tick <= burn_until:
-		run.queue_hit(actor, burn_damage, Vector2.ZERO, 0.0, false, false)
+		run.queue_hit(actor, burn_damage, Vector2.ZERO, 0.0, false, false, &"burn")
 		next_burn += burn_period

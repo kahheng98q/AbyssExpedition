@@ -92,6 +92,7 @@ func present(run) -> void:
 func confirm(run, identity: int, id_value: StringName) -> bool:
 	if run.phase != "active" or identity != offer_id or not offer.has(id_value): return false
 	UpgradeEffects.apply(run.catalog.upgrades[id_value], run.hero, run.progression)
+	run.progression_applied.emit(&"upgrade", id_value, run.hero.actor_id)
 	run.trace.decisions.append({"tick": run.clock.tick, "offer": identity, "upgrade": id_value})
 	run.progression.pending -= 1
 	offer.clear()
@@ -126,6 +127,10 @@ func request_promotion(run) -> void:
 func confirm_promotion(run, identity: int, hero_id: String, branch: String) -> bool:
 	if run.phase != "active" or promotion_token < 0 or identity != promotion_id or hero_id != promotion_hero: return false
 	if not PromotionService.apply(run, hero_id, branch): return false
+	for member in run.party:
+		if String(member.definition.id) == hero_id:
+			run.progression_applied.emit(&"promotion", StringName(branch), member.actor_id)
+			break
 	run.trace.decisions.append({"kind": "promotion", "tick": run.clock.tick, "offer": identity, "hero": hero_id, "branch": branch})
 	close_promotion(run)
 	run.choice_closed.emit()

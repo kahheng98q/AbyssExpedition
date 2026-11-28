@@ -35,7 +35,7 @@ func migration(t) -> void:
 				for key in ["tickets", "tokens", "history", "draw_rng"]:
 					t.check(writer.payload[key] == old.payload[key], "collection survives migration " + key)
 			if version == 3: t.check(writer.payload.chapters == old.payload.chapters, "chapter flags preserved")
-			t.check(not writer.payload.has("promotion_items") and writer.payload.owned.keys() == old.payload.owned.keys(), "materials removed, roster retained")
+			t.check(not writer.payload.has("promotion_items") and writer.payload.owned == ProfileData.with_starter_content(ProfileMigrations.v3_to_v4(old.payload)).owned, "materials removed, roster retained")
 			for id in writer.payload.owned:
 				t.check(writer.payload.owned[id] == {"character_id": id}, "owned identity only " + id)
 			t.check(writer.payload.receipt.result.previous_receipt == old.payload.receipt, "legacy receipt preserved as evidence")
@@ -194,6 +194,7 @@ func replay(t, recorded: Dictionary = {}) -> Dictionary:
 
 func populated_legacy() -> String:
 	var p = ProfileData.fresh()
+	for id in ProfileData.BONUS_STARTERS: p.owned.erase(id)
 	p.tickets = 20
 	p.draw_rng = DrawRng.initial("12345")
 	p = RecruitmentService.candidate(p, 10, "legacy-ten")

@@ -1,0 +1,10 @@
+{
+  "kind": "debug",
+  "host": "dev",
+  "speed": 1,
+  "executable": "C:\\Users\\kahhe\\Desktop\\Project\\new-game-project\\builds\\baselines\\007-level-promotion-experience\\exports-v1\\AbyssExpedition-debug.console.exe",
+  "executable_sha256": "0C7E025893C854AE9498F1807B0C1A3CD82405B9B5C0AFB0006C72437F3F0BCF",
+  "fixture_sha256": "36B0FE2DFCE88BAE87BBCF131231530F58476778FBD79CF8889058CD38BCECB4",
+  "clock": "production monotonic",
+  "wall_deadline_seconds": 180
+}

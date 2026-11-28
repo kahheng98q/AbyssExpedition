@@ -1,8 +1,22 @@
 extends Node2D
 
+const PixelPresentation = preload("res://scripts/combat/pixel_actor_presentation.gd")
+var sprite_direction: int = 0
+var hp_trail: float = -1.0 # presentation only
+var hp_trail_tick: int = -1
+
 var use_baked_enemies: bool = true
 const ENEMY_ATLAS = preload("res://assets/actors/enemy-atlas.png")
 const ENEMY_SHAPES = ["diamond", "crab", "lantern", "shell", "tentacles", "triangle", "crown"]
+
+func flinch_offset(actor, tick: int) -> Vector2:
+	# Integer-pixel recoil on the visual only; armored enemies and bosses still react.
+	if actor.is_hero or actor.health.dead or tick >= actor.health.hurt_until: return Vector2.ZERO
+	var h_age: int = tick - (actor.health.hurt_until - 8)
+	if h_age < 0 or h_age >= 4: return Vector2.ZERO
+	var mag: int = [2, -1, 1, 0][h_age]
+	var dir: Vector2 = actor.last_hit_dir if actor.last_hit_dir.length_squared() > 0.01 else Vector2.RIGHT
+	return (dir * mag).round()
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -11,6 +25,17 @@ func _draw() -> void:
 	var actor = get_parent()
 	if actor.health == null: return
 	var tick = actor.run.clock.tick
+	if actor.is_hero and actor.visual().sprite_sheet != null:
+		position = actor.position.round() - actor.position
+		sprite_direction = PixelPresentation.draw_actor(self, actor, tick, sprite_direction)
+		draw_build_signature(actor, tick)
+		return
+	if not actor.is_hero and actor.visual().sprite_sheet != null:
+		position = actor.position.round() - actor.position + flinch_offset(actor, tick)
+		sprite_direction = PixelPresentation.draw_enemy(self, actor, tick, sprite_direction)
+		draw_enemy_health(actor)
+		return
+	draw_build_signature(actor, tick)
 	if actor.is_hero and actor.visual().sword_identity != &"" and not (actor.run is Node and actor.run.get_meta("sword_presentation_disabled", false)):
 		var moving_sword: bool = actor.velocity.length_squared() > 1
 		var bob_sword: float = 1 if moving_sword and tick % 12 < 6 else 0
@@ -29,7 +54,7 @@ func _draw() -> void:
 	var color = actor.visual().palette
 	if use_baked_enemies and not actor.is_hero and not actor.health.dead and shape in ENEMY_SHAPES:
 		var bob: float = 1 if actor.velocity.length_squared() > 1 and tick % 12 < 6 else 0
-		position = actor.position.round() - actor.position + Vector2(0, bob)
+		position = actor.position.round() - actor.position + Vector2(0, bob) + flinch_offset(actor, tick)
 		var frame: int = (4 if actor.corrupted else 0) + (2 if tick < actor.health.hurt_until else 0) + (1 if tick % 36 >= 18 else 0)
 		var row: int = ENEMY_SHAPES.find(shape)
 		draw_texture_rect_region(ENEMY_ATLAS, Rect2(-32, -40, 64, 80), Rect2(frame * 64, row * 80, 64, 80))
@@ -42,7 +67,7 @@ func _draw() -> void:
 		for side in [-1, 1]: draw_line(Vector2(side * 7, -7), Vector2(side * 13, -14), Color(0.8, 0.54, 1), 2)
 	var moving = actor.velocity.length_squared() > 1
 	var bob: float = 1 if moving and tick % 12 < 6 else 0
-	position = actor.position.round() - actor.position + Vector2(0, bob)
+	position = actor.position.round() - actor.position + Vector2(0, bob) + flinch_offset(actor, tick)
 	if actor.health.dead:
 		draw_line(Vector2(-8, 4), Vector2(8, 4), color.darkened(0.2), 4)
 		draw_line(Vector2(-5, -2), Vector2(5, 8), Color.WHITE, 1)
@@ -159,9 +184,24 @@ func _draw() -> void:
 	draw_enemy_health(actor)
 
 func draw_enemy_health(actor) -> void:
-	if not actor.is_hero and actor.health.current < actor.health.maximum:
-		draw_rect(Rect2(-12, -18 if not actor.is_boss else -36, 24, 3), Color(0.14, 0.07, 0.1))
-		draw_rect(Rect2(-12, -18 if not actor.is_boss else -36, 24 * actor.health.current / actor.health.maximum, 3), Color(1, 0.45, 0.5))
+	if actor.is_hero: return
+	# Delayed trail is driven only by the active simulation clock, never wall time.
+	var tick: int = actor.run.clock.tick
+	if hp_trail < 0.0 or actor.health.current > hp_trail: hp_trail = actor.health.current
+	elif hp_trail_tick >= 0: hp_trail = move_toward(hp_trail, actor.health.current, maxf(0, tick - hp_trail_tick) * actor.health.maximum / 45.0)
+	hp_trail_tick = tick
+	if actor.health.current < actor.health.maximum:
+		var visual: VisualSet = actor.visual()
+		var y: float = -18.0 if not actor.is_boss else -36.0
+		var bar_w: float = 24.0
+		if visual.sprite_sheet != null:
+			var body_rect: Rect2 = PixelPresentation.sprite_rect(visual.sprite_cell_size)
+			y = body_rect.position.y + visual.sprite_top_padding - 6.0
+			bar_w = 42.0 if actor.is_boss else (32.0 if visual.sprite_cell_size.x >= 96 else 24.0)
+		var half_w: float = bar_w * 0.5
+		draw_rect(Rect2(-half_w, y, bar_w, 3), Color(0.14, 0.07, 0.1))
+		draw_rect(Rect2(-half_w, y, bar_w * hp_trail / actor.health.maximum, 3), Color("f6ece0"))
+		draw_rect(Rect2(-half_w, y, bar_w * actor.health.current / actor.health.maximum, 3), Color(1, 0.45, 0.5))
 
 func draw_hero(actor, shape: String, color: Color, tick: int, moving: bool) -> void:
 	var ink = Color("09131e")
@@ -212,3 +252,22 @@ func draw_hero(actor, shape: String, color: Color, tick: int, moving: bool) -> v
 		draw_colored_polygon(PackedVector2Array([hand + Vector2(0, -14), hand + Vector2(4, -9), hand + Vector2(0, -4), hand + Vector2(-4, -9)]), color.lightened(0.4))
 		draw_rect(Rect2(hand + Vector2(-1, -11), Vector2(2, 4)), Color("f5e5ff"))
 	draw_set_transform(Vector2.ZERO)
+
+func draw_build_signature(actor, tick: int) -> void:
+	# Fixed hero-only strokes at real attack time; no particles per enemy/hit.
+	if not actor.is_hero or actor.health.dead or tick >= actor.attack_until or not actor.run is Node: return
+	var growth = actor.run.progression
+	var point: Vector2 = (actor.aim * 19).round()
+	var side: Vector2 = actor.aim.orthogonal()
+	if growth.has(&"ember_touch"):
+		var at = (point + side * 6).round()
+		draw_line(at-Vector2(0,3),at+Vector2(0,3),Color("efb990"),2)
+		draw_line(at-Vector2(2,0),at+Vector2(2,0),Color("efb990"),1)
+	if growth.has(&"frost_mark"):
+		var at = (point - side * 6).round()
+		draw_line(at-Vector2(3,3),at+Vector2(3,3),Color("8fcce9"),1)
+		draw_line(at-Vector2(3,-3),at+Vector2(3,-3),Color("8fcce9"),1)
+	if growth.has(&"echo_strike"):
+		for offset in [-4,4]:
+			var at = (-actor.aim*16+side*offset).round()
+			draw_line(at,(at-actor.aim*5).round(),Color("baa4e3"),1)

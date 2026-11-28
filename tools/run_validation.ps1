@@ -72,7 +72,7 @@ Write-Output "ABYSS_GODOT_EXE=$godotBinary; engine=$version"
 Invoke-Check 'import' @('--headless','--editor','--import','--path',$validationRoot)
 Invoke-Check 'parse-runner' @('--headless','--path',$validationRoot,'--log-file',(Join-Path $validationDirectory 'parse-engine.log'),'--check-only','--script','res://tests/run_tests.gd')
 Invoke-Check 'content' @('--headless','--path',$validationRoot,'--log-file',(Join-Path $validationDirectory 'content-engine.log'),'--script','res://tests/validate_content.gd')
-$suites = @('unit','scene_smoke','integration_m1','replay','full_run','pacing','combat_feedback','combat_audio')
+$suites = @('unit','scene_smoke','integration_m1','replay','full_run','pacing','combat_feedback','combat_audio','progression_polish','expedition_loading')
 if ($M2) { $suites += @('run_promotion','progression','persistence','abilities','integration_m2') }
 if ($M3 -or $M4) { $suites += @('recruitment','integration_m3') }
 if ($M4) { $suites += @('integration_m4') }
@@ -89,6 +89,8 @@ if ($Graphical) {
     New-Item -ItemType Directory -Force $gameplayCaptures | Out-Null
     $debugCaptures = Join-Path $validationDirectory 'debug-captures'
     New-Item -ItemType Directory -Force $debugCaptures | Out-Null
+    Invoke-Check 'expedition-loading-graphical' @('--path',$validationRoot,'--log-file',(Join-Path $validationDirectory 'expedition-loading-graphical-engine.log'),'--script','res://tests/expedition_loading_graphical_check.gd','--','--captures',$gameplayCaptures)
+    Invoke-Check 'progression-polish-graphical' @('--path',$validationRoot,'--log-file',(Join-Path $validationDirectory 'progression-polish-graphical-engine.log'),'--script','res://tests/progression_polish_graphical_check.gd','--','--captures',$gameplayCaptures)
     Invoke-Check 'run-promotion-graphical' @('--path',$validationRoot,'--log-file',(Join-Path $validationDirectory 'run-promotion-graphical-engine.log'),'--script','res://tests/run_promotion_graphical_check.gd','--','--captures',$gameplayCaptures)
     Invoke-Check 'pacing-audio-graphical' @('--path',$validationRoot,'--log-file',(Join-Path $validationDirectory 'pacing-audio-graphical-engine.log'),'--script','res://tests/pacing_audio_graphical_check.gd','--','--captures',$gameplayCaptures)
     $swordCaptures = Join-Path $validationDirectory 'sword-captures'
@@ -118,6 +120,13 @@ if ($Export) {
         Invoke-Check 'debug-exported-graphical' @('--path',$validationRoot,'--script',(Join-Path $validationRoot 'tests/debug_graphical_check.gd'),'--','--captures',$debugCaptures) 0 60 (Join-Path $exportDirectory 'AbyssExpedition-debug.console.exe')
     }
     if ($Graphical) {
+        $loadingHarness = New-SwordHarness 'expedition_loading_graphical_check'
+        foreach ($kind in @('debug','release')) {
+            $loadingExe = if ($kind -eq 'debug') { 'AbyssExpedition-debug.console.exe' } else { 'AbyssExpedition.console.exe' }
+            $loadingCaptures = Join-Path $validationDirectory "loading-$kind-captures"
+            New-Item -ItemType Directory -Force $loadingCaptures | Out-Null
+            Invoke-Check "loading-$kind-graphical" @('--path',$validationRoot,'--script',$loadingHarness,'--','--captures',$loadingCaptures) 0 60 (Join-Path $exportDirectory $loadingExe)
+        }
         $promotionHarness = New-SwordHarness 'run_promotion_graphical_check'
         foreach ($kind in @('debug','release')) {
             $exeName = if ($kind -eq 'debug') { 'AbyssExpedition-debug.console.exe' } else { 'AbyssExpedition.console.exe' }

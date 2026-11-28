@@ -1,0 +1,797 @@
+{
+	"cases": [
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "aren",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "aren",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "aren",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "aren",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "lia",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 126.72000000000001
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "lia",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 126.72000000000001
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "lia",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 126.72000000000001
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "lia",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 126.72000000000001
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "milo",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "milo",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "milo",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "milo",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "brann",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "brann",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "brann",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "brann",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 332.5,
+				"pickup_radius": 36.0,
+				"reach": 62.399999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "nyra",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 249.59999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "nyra",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 249.59999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "nyra",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 249.59999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "nyra",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 249.59999999999999,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "sera",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": false,
+			"hero": "sera",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "sera",
+			"reverse": false,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		},
+		{
+			"bonuses": {
+				"damage": 0.17000000000000001,
+				"max_health": 0.13
+			},
+			"companion": true,
+			"hero": "sera",
+			"reverse": true,
+			"stacks": {
+				"battle_mend": 2,
+				"echo_strike": 2,
+				"ember_touch": 1,
+				"force": 2,
+				"frost_mark": 1,
+				"ironhide": 2,
+				"magnet": 2,
+				"might": 2,
+				"quick_hands": 2,
+				"reach": 2,
+				"swift_boots": 2,
+				"vitality": 2
+			},
+			"stats": {
+				"damage": 52.920000000000002,
+				"defense": 2.0,
+				"frequency": 1.4399999999999999,
+				"knockback": 112.0,
+				"max_health": 199.5,
+				"pickup_radius": 36.0,
+				"reach": 208.0,
+				"speed": 115.2
+			}
+		}
+	],
+	"origin": "authoritative UpgradeEffects.derive before extraction; isolated fixture; no new calculation"
+}

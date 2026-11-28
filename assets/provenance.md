@@ -67,3 +67,82 @@ Original procedural drawing authored in scripts/combat/sword_presentation.gd for
 #### 003 受控人测试材 — 2026-10-21
 
 实际Godot逻辑视口：三窗口／同Aren15／无同伴／seed101，基础／双刃／长刃普通与第五次18段60tick序列，12段分支灰度。完整原图保留；无名版统一隐藏CombatFeedback全部数字和粒子、固定裁切(192,104,224,176)移除HUD／DEV，保留角色及真实武器弧；灰度Godot L8，不重绘／生成假图。10张双同伴／腐化100／首领预警密集原图单独保留。材料不等于人类辨识通过；私有hash／题序／答案与公开首答页分离，无AI代答。
+
+## 006 progression symbols and reward tones · 2026-10-22
+`progression_style.gd` supplies twelve original procedural symbols; existing character renderers supply all branch appearances. `progression_chime.gd` synthesizes two original mono PCM note sequences (0.22s / 0.54s, 22050Hz) in memory. No third-party media, fonts, samples or generated replacement screenshots. Actual screenshots are in docs/validation/progression-polish-20261022. These remain programmer-authored art/audio pending human aesthetic/listening acceptance.
+
+
+## Neris · 2026-11-27
+
+Original project-owned pixel character: assets/actors/neris-atlas.png (704×128, 88 frames) and neris-portrait.png (32×32). Editable source tools/bake_neris_art.gd writes exact integer pixels using 13 opaque colors plus transparency. An initial original character concept used built-in ImageGen; production atlas is rebuilt from original pixel code, not resampled concept art. No third-party/franchise assets copied. Integrated and controlled visual checks passed; human art/balance acceptance pending. See docs/visual-design/neris.md and docs/validation/neris-20261127/results.md.
+
+
+## Neris reference alignment · 2026-11-27
+
+User-supplied appearance reference retained at assets/references/neris-approved-reference.png for comparison; not used as a runtime texture. Current atlas/portrait rebuilt from original integer pixel source tools/bake_neris_art.gd: 32x48 cells, 704x192 atlas, 18 opaque colors plus transparent, 88 frames. Built-in ImageGen also produced a cleaned transparent visual reference; production is authored from the local pixel source. Preview checkerboard is only a review background, not atlas pixels. Character identity, gameplay and save systems retained. Current evidence: docs/validation/neris-reference-20261127/results.md. Earlier 32px/13-color entry is historical.
+
+
+## Neris approved Pixel Snapper source integrated · 2026-11-27
+
+User explicitly authorized integration after standalone cleanup. The exact delivered Neris-PixelSnapper-24.png is retained as assets/actors/neris-pixelsnapper-source.png (SHA256 d9c6e533bb83a4204617dbad6c0eee4de5e9422b4bf83c3341a54921901e2e05). Official Sprite Fusion Pixel Snapper produced the 24-color-limit image from the prior high-resolution reference; alpha was then normalized to 0/255 without repainting. The PNG/engine actually contains22 opaque colors (earlier GDI count21 was inaccurate). tools/bake_neris_art.gd repacks exact crops into96px cells and creates integer cutout motions; idle0 source pixels remain exact. Atlas/portrait are runtime textures, while the source PNG is retained for reproducibility. This replaces the previous hand-coded look, not the character mechanics. Evidence: docs/validation/neris-pixelsnapper-20261127/results.md.
+
+## Aren approved redesign · 2026-11-27
+
+User authorized game integration after the standalone Arren preview. Existing identity remains aren/Aren. The source assets/actors/aren-pixelsnapper-source.png is the exact approved307x102 PNG, SHA256 fd56361235fb48d509ab1576752c905a0b5096e88605055d9abecfc65ded83a1,22 measured opaque colors, binary alpha. Built-in ImageGen used the user's old Aren screenshot as identity reference and the skill-bundled project Neris native artwork as style reference. Official Sprite Fusion Pixel Snapper WASM, auto grid,24-color limit; alpha threshold128 preserved RGB/positions. Tool hashes/settings remain in docs/validation/aren-redesign-20261127/pixel-snapper-provenance.json.
+
+tools/bake_aren_art.gd copies the native pixels into96px cells without repainting/resizing the base idle0. It generates three88-frame cutout atlases and a32px portrait; promotion variants reuse the source sword/hand pixels for dual blades or an8px blade extension. The native source and reproducible baker are retained; no third-party character artwork or franchise assets were used. Basic integer cutout animation is not hand-authored frame animation. See docs/visual-design/aren.md and docs/validation/aren-redesign-20261127/results.md for actual verification and remaining human acceptance.
+
+## UI & Font Overhaul (Gilded Dark-Slate & Weathered Brass) · 2026-11-28
+
+User approved dual SIL OFL 1.1 pixel fonts (vendored from official Google Fonts repository) paired with an original deterministic 9-slice pixel-art UI kit baked by `tools/bake_ui_kit.gd`:
+
+- `assets/fonts/Almendra-Bold.ttf` (SIL OFL 1.1, license `assets/fonts/OFL-Almendra.txt`) — SHA256 `5895ef04d0d56c60083ec302e72db99b952b044ab2b440ee12283649b5edc971` (medieval dark-fantasy display headings, active).
+- `assets/fonts/Jersey15-Regular.ttf` (SIL OFL 1.1, license `assets/fonts/OFL-Jersey15.txt`) — SHA256 `dbe00479d62bb3b9fcf0d28f88a021ffc4bd7b01d6ad5c6f74b5fa371bb210ed` (native 15px pixel-grid body/buttons/HUD/combat numbers, antialiasing/subpixel disabled, active).
+- `assets/fonts/Jersey25-Regular.ttf` (SIL OFL 1.1, license `assets/fonts/OFL-Jersey25.txt`) — SHA256 `4d4acdd89a748e9548041a3046d95536c500e1a7be9197c6aeef7d980f79d370` (retained optional pixel display font).
+- `assets/fonts/Jacquard12-Regular.ttf` & `assets/fonts/PixelifySans.ttf` (SIL OFL 1.1) — superseded after readability review; retained only with their `OFL-*.txt` licenses if needed later.
+- `assets/ui/*.png` (18 lossless binary-alpha 9-slice pixel-art textures: ornate/alert/abyss/surface/selected panels, normal/primary/focus buttons, input field, bar frame/fill, divider line/diamond) — 100% original project-owned art deterministically generated by `tools/bake_ui_kit.gd` and wired via `scripts/ui/ui_theme.gd`. Real Godot captures retained under `docs/validation/ui-overhaul-20261128/`. Human aesthetic acceptance pending.
+
+## Full 7-Hero Roster Pixel Snapper Upgrade (Lia, Milo, Sera, Brann, Nyra) · 2026-11-28
+
+User approved standalone Pixel Snapper previews before integration. All five remaining procedural heroes were generated with `neris-style-native.png` and `aren-pixelsnapper-source.png` as visual references, cleaned with the official **Sprite Fusion Pixel Snapper WASM** (`--colors 24`, worker SHA256 `c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488`, WASM SHA256 `f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d`), binary-alpha normalized (`threshold 128` + enclosed pure-white `>=0.965` pocket cleanup), and deterministically baked into 88-frame 4-direction atlases + `32×32` portraits by `tools/bake_roster_art.gd` (`idle0` 1:1 pixel-identical):
+
+- `assets/actors/lia-pixelsnapper-source.png` (`226×90`, 23 opaque colors, `96×96` cells) — SHA256 `a5ad4e6e814a9cf45333d5feddcca88120a290b54b78b6c4d81518fbb6e542d7`
+- `assets/actors/milo-pixelsnapper-source.png` (`233×104`, 23 opaque colors, `112×112` cells) — SHA256 `b7199fe3086ad511b98319be4ce2f4b623c598c46fbd58d3bf5d90aa84cfca73`
+- `assets/actors/sera-pixelsnapper-source.png` (`232×114`, 23 opaque colors, `112×120` cells) — SHA256 `7fe174fc1bc7afe0a42dd999e8d90e24dcbaca704ed0a83995a11f9bfe102edd`
+- `assets/actors/brann-pixelsnapper-source.png` (`235×105`, 24 opaque colors, `112×112` cells) — SHA256 `fb0f4253a398d1bb9f5ca7d7e2c400e10837d4b171f52c9e0c6da594d0020f8d` (plus deterministic Swordmaster `brann-dual-atlas.png` and Abyss Swordsman `brann-long-atlas.png` baked by `tools/bake_roster_art.gd`)
+- `assets/actors/nyra-pixelsnapper-source.png` (`230×108`, 23 opaque colors, `112×112` cells) — SHA256 `15ca441ac644191bfcee756c5e95458065444f8ce477adf1809ab3ccd268409a`
+
+Real Godot captures retained in `docs/validation/roster-pixel-art-20261128/`. Gameplay stats, passives, hitboxes, and save schemas unchanged. Human aesthetic/playtest acceptance pending.
+
+## Aetheran Coast Stage Art Overhaul (Neris Pixel-Snapper Alignment) · 2026-11-28
+
+User approved the Phase 1 standalone `1×`/`2×` stage previews (alongside Lia & Neris) before integration. The modular coastal tileset was generated referencing `neris-style-native.png` and `lia-pixelsnapper-source.png`, cleaned with the official **Sprite Fusion Pixel Snapper WASM** (`--colors 24 --pixel-size 11`, worker SHA256 `c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488`, WASM SHA256 `f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d`, report archived at `docs/validation/stage-art-20261128/pixel-snapper-provenance.json`), and deterministically composed into `960×540` lossless nearest-neighbor stage textures by `tools/bake_coast_art.gd`:
+
+- `assets/world/coast-tiles-pixelsnapper-source.png` (`146×98`, 21 non-white opaque colors, untouched official Pixel Snapper output) — SHA256 `616818e6bfdea19528a8354fe1dca50ab039a34e5a83228b84c2c7ef41570581`
+- `assets/world/coast-0.png` (`960×540`, 0% corruption Weathered Coastal Causeway & Tidal Ruins) — SHA256 `12419dbf64e11ad49bb849d331a4581b4fe91e082690517d81392069efbdc3db`
+- `assets/world/coast-100.png` (`960×540`, 100% Abyssal Corruption plum-violet shoreline, creeping veins & glowing sigils) — SHA256 `007572ab146fb42733a95b163a381b6e9ce0066a25e22a2a6b5f604e310b2c46`
+
+Runtime rendering in `scripts/world/coast_field.gd` remains 1–2 baked `draw_texture` calls; `FieldDefinition` bounds (`960×540`), `hero_footprint` (`16px`), perimeter `StaticBody2D` walls, and walkable interior contract are unchanged. Real Godot captures retained in `docs/validation/stage-art-20261128/`. Human aesthetic/playtest acceptance pending.
+
+## All 7 Enemies & Boss Pixel Snapper Redesign · 2026-11-28
+
+User approved Phase 1 standalone `1×`/`2×` Neris scale-lineup and full-turnaround previews before integration. All 7 enemies (6 regular/elite 2-direction enemies + 4-direction Tidebound Hierophant Boss) were generated in Gemini web with `neris-style-native.png` in context, cleaned with the official **Sprite Fusion Pixel Snapper WASM** (worker SHA256 `c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488`, WASM SHA256 `f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d`), binary-alpha normalized (`threshold 128`, `0` partial-alpha pixels; plus enclosed white staff-crook pocket cleanup on `lantern_cantor`), and deterministically baked into 14 lossless nearest-neighbor 22-column sprite sheets (7 normal + 7 luminance-preserving abyssal-violet corrupted sheets) by `tools/bake_enemy_art.gd` (`idle0` 1:1 pixel-identical):
+
+- `assets/enemies/broodling-pixelsnapper-source.png` (`141×42`, 17 opaque colors, `--colors 24 --pixel-size 5`, `64×48` 2-dir cells) — SHA256 `6d43c1fa912a2ce50b9e344b193e370a75d9cee063fc4321783ae25ade5bf498`
+- `assets/enemies/skittering_brinejaw-pixelsnapper-source.png` (`148×49`, 22 opaque colors, `--colors 24 --pixel-size 6`, `80×64` 2-dir cells) — SHA256 `96ea03dd8c6cb3e596f344ffb6061d9d50e28aef211f8a368625e44db13d7c0b`
+- `assets/enemies/saltbound_thrall-pixelsnapper-source.png` (`123×65`, 24 opaque colors, `--colors 24 --pixel-size 6`, `80×80` 2-dir cells) — SHA256 `155afbb2758814ee7bf575f3b771aa3f68748af972066315dc0a9ced5e913c9e`
+- `assets/enemies/lantern_cantor-pixelsnapper-source.png` (`111×64`, 24 opaque colors, `--colors 24 --pixel-size 6`, `80×80` 2-dir cells) — SHA256 `26880fa2fbd48f2bc1dae86452d4958cc745dd4dae1f4d91880a373222599518`
+- `assets/enemies/shellbound_husk-pixelsnapper-source.png` (`147×81`, 24 opaque colors, `--colors 24 --pixel-size 6`, `96×96` 2-dir cells) — SHA256 `38367ae5931fc32bcf971cee2490f86fec4910afd8574f033b65de5b1877e327`
+- `assets/enemies/reef_broodmother-pixelsnapper-source.png` (`209×115`, 24 opaque colors, `--colors 24 --pixel-size 4.5`, `128×128` 2-dir cells) — SHA256 `b666f010092605093094ce796bf462e436c95a85ac3aecbc8aa0ed680c05c1ed`
+- `assets/enemies/tidebound_hierophant-pixelsnapper-source.png` (`348×153`, 32 opaque colors, `--colors 32 --pixel-size 2.5`, `128×160` 4-dir cells) — SHA256 `774393c31cde51e845a2069f5ed2cfb7aa8b79d29d643acd5f7edda6300bf77d`
+
+Presentation-only integration via `VisualSet` (`sprite_directions`, `corrupted_sprite_sheet`), `PixelActorPresentation.draw_enemy`, and `ActorPresentation`; gameplay stats, collision radii, contact distances, AI timers, and deterministic RNG unchanged. All 14 sheets passed `validate_pixel_sheet.gd`. Real `640×360` Godot captures retained under `docs/validation/enemies-redesign-20261128/`. Human aesthetic and combat playtest acceptance pending.
+
+## Power Awakens Upgrade Icons, Medallions & Build Rack Mini-Icons (Neris Pixel Snapper) · 2026-11-28
+
+User approved the Phase 1 standalone `1×`/`2×` Neris comparison and real-font WYSIWYG card preview before integration. All 12 upgrade icons (`might`, `quick_hands`, `reach`, `echo_strike`, `ironhide`, `vitality`, `swift_boots`, `magnet`, `force`, `ember_touch`, `frost_mark`, `battle_mend`) were user-generated in two `3×2` sheets referencing `neris-style-native.png`, background-removed cleanly, and snapped with the official **Sprite Fusion Pixel Snapper WASM** (`--colors 32`, auto grid, worker SHA256 `c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488`, WASM SHA256 `f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d`, archived at `docs/validation/upgrade-icons-20261128/pixel-snapper-provenance.json`):
+
+- `assets/ui/upgrades/upgrade-icons-a-pixelsnapper-source.png` (`120×80`, 30 opaque colors across 6 Combat/Offense icons, `0` partial-alpha pixels) — SHA256 `69f137cab5640825798a94f31b2e09283ad3d0dfdadab706b96ac6adc0175926`
+- `assets/ui/upgrades/upgrade-icons-b-pixelsnapper-source.png` (`90×60`, 29 opaque colors across 6 Defense/Utility/Element icons, `0` partial-alpha pixels) — SHA256 `f7b39bf693a4a8b641e5d40383b6ca6631eaa516ebe38f0be10d080e5d3e9cd6`
+
+Deterministic baker `tools/bake_upgrade_icons.gd` verifies both source SHA256 hashes and generates 6 lossless binary-alpha textures (`0` partial-alpha pixels, `compress/mode=0`, `mipmaps/generate=false`): `upgrade_icons_40.png` (`480×40`, 12 × `40×40` 1:1 pixel-identical card icons), `upgrade_icons_16.png` (`192×16`, 12 × `16×16` silhouette-preserving HUD mini-icons), `medallion_normal.png` (`54×54`), `medallion_focus.png` (`54×54`), `medallion_ring.png` (`54×54`), and `keycap_badge.png` (`20×16`). Wired purely into presentation via `scripts/ui/progression_style.gd`, `scripts/ui/upgrade_card.gd`, and `scripts/ui/build_rack.gd`; upgrade effects, pool weights, projection logic, and saves are unchanged. Real `640×360` captures and logs are retained under `docs/validation/upgrade-icons-20261128/`. Human aesthetic acceptance pending.
