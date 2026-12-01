@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ActiveSkillDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/active_skill_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"runeblade_orbit"
+label = "Runeblade Orbit"
+short_tag = "ORBIT"
+description = "Spectral blades orbit you, slicing and pushing back nearby foes."
+accent_hex = "d8e5ee"
+max_rank = 5
+behavior_kind = &"orbit"
+damage_scales = PackedFloat32Array(0.38, 0.44, 0.50, 0.56, 0.64)
+cooldown_ticks = PackedInt32Array(210, 210, 210, 210, 210)
+counts = PackedInt32Array(2, 3, 4, 5, 6)
+radii = PackedFloat32Array(44.0, 48.0, 52.0, 56.0, 60.0)
+duration_ticks = 45
+count_label = "Blades"
+mastery_title = "Aegis Surge"
+mastery_description = "6 blades periodically pulse outward to 1.45x radius every 3.5s."

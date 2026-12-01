@@ -1,7 +1,7 @@
 class_name SeedStreams
 extends RefCounted
 
-const LABELS = ["wave_types", "spawn_positions", "upgrade_offers", "event_offers"]
+const LABELS = ["wave_types", "spawn_positions", "upgrade_offers", "event_offers", "astral_wheel", "active_skills"]
 var streams: Dictionary = {}
 
 static func valid_seed(value: String) -> bool:

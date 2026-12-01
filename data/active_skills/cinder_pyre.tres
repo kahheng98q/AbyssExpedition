@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ActiveSkillDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/active_skill_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"cinder_pyre"
+label = "Cinder Pyre"
+short_tag = "PYRE"
+description = "Ignites burning amber rune zones that scorch chasing swarms."
+accent_hex = "f0b36b"
+max_rank = 5
+behavior_kind = &"pyre"
+damage_scales = PackedFloat32Array(0.28, 0.34, 0.40, 0.45, 0.52)
+cooldown_ticks = PackedInt32Array(210, 192, 174, 156, 144)
+counts = PackedInt32Array(1, 2, 2, 3, 4)
+radii = PackedFloat32Array(32.0, 35.0, 38.0, 42.0, 46.0)
+duration_ticks = 240
+count_label = "Pyres"
+mastery_title = "Wildfire"
+mastery_description = "Enemies slain inside a pyre detonate in a 36px ember blast."

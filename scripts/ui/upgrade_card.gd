@@ -1,6 +1,6 @@
 extends Button
 
-var definition: UpgradeDefinition
+var definition: Resource
 var rank: int = 0
 var slot: int = 0
 var melee: bool = false
@@ -163,11 +163,12 @@ func _draw() -> void:
 			stat_line(primary_lines[i], first_y + float(i) * line_step, 10, accent)
 	var recipients = " + ".join(view.get("recipient_names", PackedStringArray()))
 	line(recipients if not recipients.is_empty() else "No recipients", 154, 9, ProgressionStyle.MUTED)
-	var capped = definition.max_stacks > 0
-	line("RANK %d  >  %d%s" % [rank, view.get("next_rank", rank + 1), " / %d" % definition.max_stacks if capped else ""], 173, 10, accent)
-	line(view.get("limit", "REPEATABLE" if not capped else "CAP %d" % definition.max_stacks), 184, 8, ProgressionStyle.MUTED)
+	var max_cap: int = definition.max_rank if definition is ActiveSkillDefinition else definition.max_stacks
+	var capped = max_cap > 0
+	line("RANK %d  >  %d%s" % [rank, view.get("next_rank", rank + 1), " / %d" % max_cap if capped else ""], 173, 10, accent)
+	line(view.get("limit", "REPEATABLE" if not capped else "CAP %d" % max_cap), 184, 8, ProgressionStyle.MUTED)
 	if capped:
-		var start = (size.x - definition.max_stacks * 12) / 2
-		for i in definition.max_stacks:
+		var start = (size.x - max_cap * 12) / 2
+		for i in max_cap:
 			draw_rect(Rect2(start + i * 12, 190, 8, 4), UITheme.OUTLINE)
 			draw_rect(Rect2(start + i * 12 + 1, 191, 6, 2), accent if i < rank else (accent.darkened(0.3) if i == rank else Color("31404c")))

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterDefinition" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="CharacterDefinition" load_steps=12 format=3]
 [ext_resource type="Script" path="res://scripts/characters/character_definition.gd" id="1"]
 [ext_resource type="Resource" path="res://data/professions/swordsman.tres" id="2"]
 [ext_resource type="Resource" path="res://data/skills/resolute.tres" id="3"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/actors/aren-portrait.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/actors/aren-dual-atlas.png" id="7"]
 [ext_resource type="Texture2D" path="res://assets/actors/aren-long-atlas.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/actors/aren-swordmaster-portrait.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/actors/aren-abyss-portrait.png" id="10"]
 [sub_resource type="Resource" id="visual"]
 script = ExtResource("4")
 id = &"aren_visual"
@@ -15,8 +17,11 @@ sword_identity = &"single"
 palette = Color(0.35, 0.86, 0.85, 1)
 sprite_sheet = ExtResource("5")
 profession_sprite_sheets = {&"swordmaster": ExtResource("7"), &"abyss_swordsman": ExtResource("8")}
+profession_portraits = {&"swordmaster": ExtResource("9"), &"abyss_swordsman": ExtResource("10")}
 sprite_cell_size = Vector2i(96, 96)
+sprite_directions = 8
 sprite_top_padding = 12
+melee_visual_offset = Vector2(0, -26)
 idle = "pixel_idle"
 move = "pixel_move"
 attack = "pixel_attack"

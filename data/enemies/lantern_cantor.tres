@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" path="res://assets/enemies/lantern_cantor-corrupted-sheet.png" id="5"]
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
-max_health = 30.0
-damage = 3.0
-speed = 28.0
+max_health = 36.0
+damage = 3.2
+speed = 29.0
 [sub_resource type="Resource" id="visual"]
 script = ExtResource("3")
 id = &"lantern_cantor_visual"

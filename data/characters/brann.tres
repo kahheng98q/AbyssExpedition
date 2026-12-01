@@ -17,6 +17,7 @@ sprite_sheet = ExtResource("5")
 profession_sprite_sheets = {&"swordmaster": ExtResource("7"), &"abyss_swordsman": ExtResource("8")}
 sprite_cell_size = Vector2i(112, 112)
 sprite_top_padding = 8
+melee_visual_offset = Vector2(0, -30)
 idle = "pixel_idle"
 move = "pixel_move"
 attack = "pixel_attack"

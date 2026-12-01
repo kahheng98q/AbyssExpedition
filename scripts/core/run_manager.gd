@@ -54,6 +54,9 @@ var generation: int = 0
 var rescue: RescueObjective = RescueObjective.new()
 var rescue_zone
 var corruption: CorruptionService = CorruptionService.new()
+var astral_wheel: AstralWheelService
+var active_skills: ActiveSkillExecutor
+var dash: DashExecutor = DashExecutor.new()
 var coins: int = 0
 var events: EventDirector = EventDirector.new()
 var rescue_results: Array[Dictionary] = []
@@ -72,6 +75,9 @@ func start(content: ContentCatalog, start_state: RunStartSnapshot, run_generatio
 	generation = run_generation
 	damage.generation = generation
 	rng = SeedStreams.new(snapshot.seed_value)
+	astral_wheel = AstralWheelService.new(catalog.astral_wheel, snapshot.owned_heroes, rng.stream("astral_wheel"), snapshot.astral_wheel_enabled)
+	active_skills = ActiveSkillExecutor.new(rng.stream("active_skills"))
+	dash = DashExecutor.new()
 	trace = ReplayTrace.new(snapshot, catalog.digest)
 	corruption.changed.connect(func():
 		$CombatWorld/CoastField.set_corruption(corruption.value)
@@ -104,13 +110,26 @@ func start(content: ContentCatalog, start_state: RunStartSnapshot, run_generatio
 	xp_chime.name = "XpPickupChime"
 	add_child(xp_chime)
 	xp_chime.bind_run(self)
+	var wheel_audio = preload("res://scripts/audio/astral_wheel_audio.gd").new()
+	wheel_audio.name = "AstralWheelAudio"
+	add_child(wheel_audio)
+	wheel_audio.bind_run(self)
+	var skill_vfx = preload("res://scripts/combat/combat_skill_vfx.gd").new()
+	skill_vfx.name = "CombatSkillVFX"
+	$CombatWorld.add_child(skill_vfx)
+	skill_vfx.bind_run(self)
+	var skill_audio = preload("res://scripts/audio/skill_audio.gd").new()
+	skill_audio.name = "SkillAudio"
+	add_child(skill_audio)
+	skill_audio.bind_run(self)
 	$HUD/CombatHUD.bind_run(self)
 	camera.position = hero.position
 	state_changed.emit()
 
 func _physics_process(_delta: float) -> void:
 	if phase == "active":
-		simulation.advance(self, PlayerController.read_movement_actions())
+		var dash_pressed: bool = (not pause.is_blocked()) and PlayerController.read_dash_action()
+		simulation.advance(self, PlayerController.read_movement_actions(), dash_pressed)
 		camera.position = hero.position.round()
 
 func actor_by_id(identity: int):
@@ -121,6 +140,7 @@ func queue_hit(target, value: float, direction: Vector2, force: float, burn: boo
 	# Hero contacts/hostile impacts resolve in the current tick. They cannot affect
 	# an immune hero, so avoid allocating requests and permanent run dedup IDs.
 	if target.is_hero and clock.tick < target.health.invulnerable_until: return
+	if target.is_hero and astral_wheel != null and astral_wheel.stat_modifiers(clock.tick).invincible: return
 	request_id += 1
 	damage.enqueue_hit({"id": request_id, "generation": generation, "target": target.actor_id, "damage": value, "direction": direction, "knockback": force, "burn": burn, "frost": frost, "tag": tag})
 
@@ -137,6 +157,8 @@ func drop_rewards() -> void:
 	for actor in deaths:
 		if actor.is_boss: continue
 		kills += 1
+		if astral_wheel != null: astral_wheel.on_kill(clock.tick)
+		if active_skills != null: active_skills.on_enemy_killed(self, actor, clock.tick)
 		var gem = catalog.scene("xp_gem").instantiate()
 		gem.position = actor.position
 		gem.value = roundi(actor.definition.xp_drop * corruption.modifiers().xp)
@@ -180,6 +202,8 @@ func create_arc(hit: Dictionary, tick: int) -> void:
 	arc.reach = hit.reach
 	arc.angle = hit.angle
 	arc.expires = tick + 10
+	arc.visual_offset = hit.get("visual_offset", Vector2.ZERO)
+	arc.is_companion = bool(hit.get("is_companion", false))
 	if hit.has("sword_visual"):
 		var visual = hit.sword_visual.duplicate(true)
 		visual.born_tick = tick

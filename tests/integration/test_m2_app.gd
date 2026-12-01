@@ -14,10 +14,14 @@ func run(t) -> void:
 	var selection = app.screen_host.get_child(0)
 	t.check(selection.selected == &"aren" and selection.saved_seed == 101, "selection restores saved active hero and seed")
 	app.show_roster()
-	t.check(app.screen_host.get_child(0).companions == ["lia", "milo"], "roster restores saved companions")
+	var roster = app.screen_host.get_child(0)
+	var has_companion_button = false
+	for item in roster.find_children("*", "Button", true, false):
+		if item.text.contains("companion"): has_companion_button = true
+	t.check(roster.companions.is_empty() and not has_companion_button, "roster enforces solo hero with no add-companion control")
 	app.mount_run(RunStartSnapshot.new(303, &"aren"))
 	app.run.set_physics_process(false)
-	t.check(app.run.party.size() == 3 and app.writer.payload.seed == 303, "launch waits for saved party/seed")
+	t.check(app.run.party.size() == 1 and app.writer.payload.companions.is_empty() and app.writer.payload.seed == 303, "launch clears legacy companions and starts solo hero with saved seed")
 	# Focus owns only its own pause token; menu/start/restart are covered here.
 	if app.has_method("set_window_focused"):
 		app.set_window_focused(false)

@@ -12,6 +12,9 @@ class TestWatchdog extends Node:
 			get_tree().quit(3)
 const SUITES = {
 	"aren_pixel_art": ["res://tests/integration/test_aren_pixel_art.gd"],
+	"active_skills": ["res://tests/unit/test_active_skills.gd", "res://tests/integration/test_active_skills_combat.gd"],
+	"astral_wheel": ["res://tests/unit/test_astral_wheel.gd", "res://tests/integration/test_astral_wheel_combat.gd"],
+	"ascension_reveal": ["res://tests/integration/test_ascension_reveal.gd"],
 	"pixel_character": ["res://tests/integration/test_pixel_character.gd"],
 	"expedition_loading": ["res://tests/integration/test_expedition_loading.gd"],
 	"progression_polish": ["res://tests/unit/test_progression_projection.gd", "res://tests/integration/test_progression_polish.gd"],

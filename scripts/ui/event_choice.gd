@@ -13,7 +13,7 @@ func _ready() -> void:
 	title(definition.presentation.to_lower().capitalize(), 24, UITheme.VIOLET, true, Color("a57ae0"))
 	label("Aetheran Coast / ocean-cult relics stir beneath the surf.", 10, UITheme.MUTED)
 	label("HP %.1f / %.1f · Coins %d · Corruption %d / 100" % [run.hero.health.current, run.hero.health.maximum, run.coins, run.corruption.value], 12)
-	label("Power lasts this expedition and affects the living party.", 11)
+	label("Power lasts this expedition and affects your hero.", 11)
 	label("More corruption grants gem XP and makes future waves harder.", 11)
 	for choice in definition.choices:
 		var reason = EventEffects.unavailable(run, choice.id)

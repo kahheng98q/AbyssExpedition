@@ -1,6 +1,15 @@
 class_name UpgradeEffects
 extends RefCounted
 
+static func apply_level_choice(id_value: StringName, actor, progression: RunProgression, catalog: ContentCatalog) -> void:
+	if catalog.active_skills.has(id_value):
+		var def: ActiveSkillDefinition = catalog.active_skills[id_value]
+		progression.grant_skill(id_value, def.max_rank)
+		if actor != null and actor.run != null and actor.run.active_skills != null:
+			actor.run.active_skills.on_skill_changed(actor.run, id_value)
+		return
+	apply(catalog.upgrades[id_value], actor, progression)
+
 static func apply(definition: UpgradeDefinition, actor, progression: RunProgression) -> void:
 	progression.stacks[definition.id] = progression.stacks.get(definition.id, 0) + 1
 	for member in actor.run.party:
@@ -23,6 +32,7 @@ static func calculate(baseline: StatBlock, stacks: Dictionary, catalog: Dictiona
 	# Derive from immutable class baselines; percentages add within each category.
 	# Preserve stack/effect insertion order, including interleaved flat effects.
 	for id_value in stacks:
+		if not catalog.has(id_value): continue
 		var upgrade = catalog[id_value]
 		var count = stacks[id_value]
 		for effect in upgrade.effects:

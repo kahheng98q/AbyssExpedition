@@ -146,3 +146,32 @@ User approved the Phase 1 standalone `1×`/`2×` Neris comparison and real-font 
 - `assets/ui/upgrades/upgrade-icons-b-pixelsnapper-source.png` (`90×60`, 29 opaque colors across 6 Defense/Utility/Element icons, `0` partial-alpha pixels) — SHA256 `f7b39bf693a4a8b641e5d40383b6ca6631eaa516ebe38f0be10d080e5d3e9cd6`
 
 Deterministic baker `tools/bake_upgrade_icons.gd` verifies both source SHA256 hashes and generates 6 lossless binary-alpha textures (`0` partial-alpha pixels, `compress/mode=0`, `mipmaps/generate=false`): `upgrade_icons_40.png` (`480×40`, 12 × `40×40` 1:1 pixel-identical card icons), `upgrade_icons_16.png` (`192×16`, 12 × `16×16` silhouette-preserving HUD mini-icons), `medallion_normal.png` (`54×54`), `medallion_focus.png` (`54×54`), `medallion_ring.png` (`54×54`), and `keycap_badge.png` (`20×16`). Wired purely into presentation via `scripts/ui/progression_style.gd`, `scripts/ui/upgrade_card.gd`, and `scripts/ui/build_rack.gd`; upgrade effects, pool weights, projection logic, and saves are unchanged. Real `640×360` captures and logs are retained under `docs/validation/upgrade-icons-20261128/`. Human aesthetic acceptance pending.
+
+## Aren Promoted Avatars (Swordmaster & Abyss Swordsman) & Ascension Reveal · 2026-11-29
+
+User approved Stage 1 standalone `1×`/`2×` Neris + Base Aren scale-lineup and 4-view previews before integration. Both promoted forms of Aren were user-generated referencing `aren-pixelsnapper-source.png` (identity/proportions) and `neris-style-native.png` (style/pixel density), background-cleaned, snapped with the official **Sprite Fusion Pixel Snapper WASM** (`--colors 24 --pixel-size 4`, worker SHA256 `c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488`, WASM SHA256 `f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d`), and binary-alpha normalized (`threshold 128`, `0` partial-alpha pixels):
+
+- `assets/actors/aren-swordmaster-pixelsnapper-source.png` (`251×88`, 24 opaque colors, binary alpha) — SHA256 `eb74d7b03211c7ed85c7e7115b75cb1df0515c8aa7920b9000378226368215cd`
+- `assets/actors/aren-abyss-pixelsnapper-source.png` (`266×84`, 24 opaque colors, binary alpha) — SHA256 `9c58628d5759aae9ecbb1f7ca992093b65d68a5710d70d6388629a3ab0902721`
+- `assets/actors/aren-pixelsnapper-source.png` (`307×102`, 22 opaque colors) — unchanged SHA256 `fd56361235fb48d509ab1576752c905a0b5096e88605055d9abecfc65ded83a1`
+
+Deterministic baker `tools/bake_aren_art.gd` verifies all three source SHA256 hashes, isolates 4 turnaround views via 8-connected components, bakes 88-frame `2112×384` (`96×96` cells, `idle0` 1:1 pixel-identical) atlases (`aren-atlas.png`, `aren-dual-atlas.png`, `aren-long-atlas.png`), and extracts centered `32×32` promoted portraits (`aren-swordmaster-portrait.png`, `aren-abyss-portrait.png`) wired via `VisualSet.profession_portraits` in `data/characters/aren.tres`. `scripts/ui/ascension_reveal.gd` synthesizes two original mono 22050Hz 16-bit PCM ascension fanfares (`heroic` and `abyssal`, ~0.92s) in memory without external audio assets. Real `640×360` captures and validation logs are retained under `docs/validation/aren-promotion-ascension-20261129/`. Human aesthetic, pacing, and listening acceptance pending.
+
+## Flexible Character Movement & Aren 8-Direction Diagonal Views · 2026-11-29
+
+Shared color-block articulated pixel rig baker (`tools/pixel_rig_animator.gd`) upgraded all 7 playable heroes' 11 atlases while keeping every existing approved `*-pixelsnapper-source.png` SHA256, exact source palette, binary alpha, and `idle0` pixels unchanged. Following standalone Preview-First approval of `aren_8dir_preview.md`, base Aren's new diagonal views (`SE` front-right 3/4 + `NE` back-right 3/4, user-generated referencing `aren-pixelsnapper-source.png` and `neris-style-native.png`, exterior white flood-fill cleaned, snapped with official **Sprite Fusion Pixel Snapper WASM** `--pixel-size 6 --palette <Aren 22-color hex>`, worker SHA256 `c9d904afbd7f5c710f8c4104b702a4dcacad4c1f15f19d4cc3bb7166465fc488`, WASM SHA256 `f8533cecd6eaa8dd45d489d77a9502ba90403bd14f6154c41900666cb656798d`, binary-alpha normalized `threshold 128`, `0` partial-alpha pixels) were integrated:
+
+- `assets/actors/aren-diag-pixelsnapper-source.png` (`177×92`, 17 opaque RGB colors — 100% subset of Aren's approved 22-color palette, `0` outside-palette colors, binary alpha) — SHA256 `2a607c5def4cf7c3ef9423f186246eaa4267bcc228efc282af26b2f6eab7e042`
+- `assets/actors/aren-atlas.png` (`2112×768`, 8 rows × 22 columns = 176 `96×96` cells: rows `0..3` unchanged `S/E/N/W`, rows `4..7` `SE/NE` + exact horizontal flips `NW/SW`; `22` colors, `0` partial alpha, `validate_pixel_sheet.gd` `valid: true`), wired via `sprite_directions = 8` in `data/characters/aren.tres`.
+
+Real `640×360` diagonal runtime captures (`SE`, `NE`, `NW`), 2× 8-direction turnaround & color-block walk strips, and validation evidence are retained under `docs/validation/movement-flexibility-20261129/`. Human playtest feel and aesthetic acceptance remain open.
+
+
+## Active Skills & Combat Dash pixel icons & synthesized SFX — 2026-12-01
+
+Original 1:1 native pixel-art icons deterministically baked by `tools/bake_skill_icons.gd` (no external/third-party art, binary alpha 0/255, dark `#0b1420` outlines, semantic-color-locked palettes):
+- `assets/ui/skills/skill_icons_40.png` (240×40, 6× `40×40` card icons): SHA256 `f2e05de2bfcf73ac35c57d8bf559e3a8fd39056b281e82454d611269fd6ef3ad`
+- `assets/ui/skills/skill_icons_16.png` (96×16, 6× `16×16` HUD icons): SHA256 `cd61a2ebc938343a3c543022a29789b049e89ecddba3b7b607ba71305f84bfcb`
+- `assets/ui/skills/dash_icons_16.png` (48×16, 3× `16×16` class dash icons): SHA256 `71596c69501c7f4f1060caea4e53566948517ca040ef8f2858aec30d3e94ce2b`
+
+Combat VFX (`scripts/combat/combat_skill_vfx.gd`) and synthesized active-only WAV cues (`scripts/audio/skill_audio.gd`) are original project-authored code using zero external samples or third-party assets.

@@ -205,6 +205,8 @@ func check_sword_presentation(t) -> void:
 					if has_visual:
 						var visual = arcs[0].get("sword_visual")
 						t.check(visual.is_read_only() and visual.source_id == actor.actor_id and visual.activation_id == activation and visual.born_tick == run.clock.tick and visual.expires_tick == run.clock.tick + 10, "metadata is immutable and tied to real source/activation/tick")
+						t.check(visual.visual_offset == actor.visual().melee_visual_offset and visual.visual_offset.y < 0.0 and visual.is_companion == companion, "melee slash visual carries weapon-height offset and companion flag")
+						t.check(visual.fifth == (activation == 5 and branch != "swordsman"), "promoted fifth strike flags heavy presentation")
 						if branch == "swordmaster":
 							t.check(is_equal_approx(rad_to_deg(arcs[0].direction.angle_to(arcs[1].direction)), 20), "both real arcs retain simultaneous 0/+20 degree geometry")
 							if activation == 5: t.check(arcs[2].angle == 360 and arcs[2].get("sword_visual").arc_kind == &"spin", "fifth is complete 360 spin")
@@ -233,6 +235,24 @@ func check_sword_presentation(t) -> void:
 	t.check(fast.run.hero.activations == 20 and fast.run.hero.next_ready == 20, "high frequency uses real one-tick cooldown without animation gating")
 	t.check(fast.run.effects.get_children().filter(func(effect): return not effect.is_queued_for_deletion()).size() <= 12, "high frequency arcs retain the original ten-tick cleanup bound")
 	Fixture.dispose(fast)
+	# Friendly Star Hunter starfall & Elemental Sage ember splash use distinct non-hostile styles.
+	var sh = fixture(t, "star_hunter")
+	sh.run.hero.activations = 4
+	var sh_target = sh.run.spawn_enemy(&"shellbound_husk", sh.run.hero.position + Vector2(60, 0))
+	sh_target.health = ActorHealth.new(1000)
+	t.check(AttackExecutor.try_activate(sh.run.hero, sh.run, 0) and sh.run.telegraphs.get_child_count() == 1, "star hunter fifth creates delayed starfall marker")
+	t.check(sh.run.telegraphs.get_child(0).style == &"starfall", "star hunter starfall uses friendly celestial style instead of hostile orange/red")
+	var hostile_warn = sh.run.create_warning(sh.run.hero.position + Vector2(30, 0), "circle", 16, Vector2.RIGHT, 360, 30)
+	t.check(hostile_warn.style == &"hostile", "enemy warning defaults to hostile orange/red")
+	Fixture.dispose(sh)
+	var es = fixture(t, "elemental_sage")
+	var es_target = es.run.spawn_enemy(&"shellbound_husk", es.run.hero.position + Vector2(40, 0))
+	es_target.health = ActorHealth.new(1000)
+	t.check(AttackExecutor.try_activate(es.run.hero, es.run, 0) and es.run.projectiles.get_child_count() == 1, "elemental sage fires alternating elemental orb")
+	var orb = es.run.projectiles.get_child(0)
+	MageBranchAttacks.impact(orb, es_target, 0)
+	t.check(es.run.telegraphs.get_child_count() == 1 and es.run.telegraphs.get_child(0).style == &"ember_burst", "elemental sage fire splash uses friendly warm amber style")
+	Fixture.dispose(es)
 
 func check_branch_heal_facts(t) -> void:
 	var probe = Fixture.create(t)

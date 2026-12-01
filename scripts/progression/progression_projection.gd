@@ -25,7 +25,7 @@ static func current(identity: Dictionary, run) -> bool:
 	if identity.run != run or identity.generation != run.generation: return false
 	var latest = choice_identity(run, identity.kind)
 	if latest != identity or identity.token < 0 or not run.pause.tokens.has(identity.token): return false
-	return valid_options(identity.options, run.catalog.professions if identity.kind == &"promotion" else run.catalog.upgrades, 2 if identity.kind == &"promotion" else 3)
+	return valid_options(identity.options, run.catalog.professions if identity.kind == &"promotion" else run.catalog.all_level_offers(), 2 if identity.kind == &"promotion" else 3)
 
 static func member_snapshot(run, actor) -> Dictionary:
 	return {"actor_id": actor.actor_id, "hero_id": String(actor.definition.id), "name": actor.definition.display_name, "definition": actor.definition, "profession": actor.profession, "base_profession": actor.definition.base_profession, "weapon_mode": actor.profession.weapon.mode, "passive": actor.passive, "companion": actor.is_companion, "living": run.party.has(actor) and not actor.health.dead, "level": run.progression.level, "hp": actor.health.current, "maximum": actor.health.maximum, "stats": actor.stats.duplicate(true), "baseline": actor.starting_stats.duplicate(true), "stacks": run.progression.stacks.duplicate(true), "bonuses": actor.contract_bonuses.duplicate(true)}
@@ -42,6 +42,8 @@ static func number(value: float) -> String:
 	return str(snappedf(value, 0.01)).trim_suffix(".0")
 
 static func upgrade_view(run, id: StringName) -> Dictionary:
+	if run.catalog.active_skills.has(id):
+		return active_skill_view(run, id)
 	var definition: UpgradeDefinition = run.catalog.upgrades[id]
 	var rank: int = run.progression.stacks.get(id, 0)
 	var capped = definition.max_stacks > 0 and rank >= definition.max_stacks
@@ -103,3 +105,57 @@ static func upgrade_view(run, id: StringName) -> Dictionary:
 	elif definition.effects[0].kind == &"echo": role = "FOLLOW-UP"
 	elif definition.effects[0].kind in [&"burn", &"frost"]: role = "CONTROL"
 	return {"upgrade_id": id, "icon": id, "role": role, "rank": rank, "next_rank": next_rank, "limit": "AT CAP" if capped else ("CAP %d" % definition.max_stacks if definition.max_stacks > 0 else "REPEATABLE"), "recipients": recipients, "recipient_names": names, "primary_lines": primary, "members": members}
+
+static func active_skill_view(run, id: StringName) -> Dictionary:
+	var def: ActiveSkillDefinition = run.catalog.active_skills[id]
+	var rank: int = int(run.progression.stacks.get(id, 0))
+	var capped: bool = rank >= def.max_rank
+	var next_rank: int = rank if capped else rank + 1
+	var members: Array = []
+	var recipients: Array = []
+	var names: PackedStringArray = []
+	for snapshot in party_snapshots(run):
+		var applicable: bool = snapshot.living and not snapshot.companion
+		var reason: String = "Downed / not a recipient" if not snapshot.living else ("Leader active skill" if snapshot.companion else "")
+		var primary: PackedStringArray = []
+		var conditions: PackedStringArray = [def.description]
+		if capped:
+			primary.append("AT CAP / MASTERY")
+		elif rank == 0:
+			if def.behavior_kind == &"nova":
+				primary.append("RADIUS %spx" % number(def.radius_for(1)))
+			else:
+				primary.append("%s %d" % [def.count_label, def.count_for(1)])
+			primary.append("DMG %s%%" % number(def.damage_scale_for(1) * 100.0))
+			if def.behavior_kind != &"orbit":
+				primary.append("CD %ss" % number(def.cooldown_for(1) / 60.0))
+			else:
+				primary.append("RADIUS %spx" % number(def.radius_for(1)))
+		elif next_rank == def.max_rank:
+			primary.append("R5: %s" % def.mastery_title)
+			primary.append("DMG %s > %s%%" % [number(def.damage_scale_for(rank) * 100.0), number(def.damage_scale_for(next_rank) * 100.0)])
+			if def.count_for(next_rank) != def.count_for(rank):
+				primary.append("%s %d > %d" % [def.count_label, def.count_for(rank), def.count_for(next_rank)])
+			else:
+				primary.append("RADIUS %s > %s" % [number(def.radius_for(rank)), number(def.radius_for(next_rank))])
+		else:
+			if def.count_for(next_rank) != def.count_for(rank):
+				primary.append("%s %d > %d" % [def.count_label, def.count_for(rank), def.count_for(next_rank)])
+			primary.append("DMG %s > %s%%" % [number(def.damage_scale_for(rank) * 100.0), number(def.damage_scale_for(next_rank) * 100.0)])
+			if def.behavior_kind != &"orbit" and def.cooldown_for(next_rank) != def.cooldown_for(rank):
+				primary.append("CD %s > %ss" % [number(def.cooldown_for(rank) / 60.0), number(def.cooldown_for(next_rank) / 60.0)])
+			elif primary.size() < 3:
+				primary.append("RADIUS %s > %s" % [number(def.radius_for(rank)), number(def.radius_for(next_rank))])
+		conditions.append("Rank 5 Mastery (%s): %s" % [def.mastery_title, def.mastery_description])
+		conditions.append("Synergy: scales with Might, Quick Hands, Reach, Ember Touch, Frost Mark & Astral Wheel.")
+		if not applicable:
+			primary = PackedStringArray([reason, "See leader"])
+		else:
+			recipients.append(snapshot.actor_id)
+			names.append(snapshot.name)
+		members.append({"actor_id": snapshot.actor_id, "name": snapshot.name, "applicable": applicable, "reason": reason, "before": snapshot.stats, "after": snapshot.stats.duplicate(true), "hp_before": snapshot.hp, "hp_after": snapshot.hp, "lines": primary, "conditions": conditions})
+	var top_primary: PackedStringArray = members[0].lines.slice(0, 3) if not members.is_empty() else PackedStringArray(["No deployed recipients"])
+	var role: String = "MASTERY R5" if next_rank == def.max_rank and not capped else ("NEW SKILL" if rank == 0 else "SKILL RANK")
+	var slots_used: int = run.progression.equipped_skills.size()
+	var limit_text: String = "AT CAP" if capped else ("SLOT %d/%d · CAP 5" % [mini(slots_used + (1 if rank == 0 else 0), RunProgression.MAX_ACTIVE_SKILLS), RunProgression.MAX_ACTIVE_SKILLS])
+	return {"upgrade_id": id, "icon": id, "role": role, "rank": rank, "next_rank": next_rank, "limit": limit_text, "recipients": recipients, "recipient_names": names, "primary_lines": top_primary, "members": members, "is_active_skill": true}

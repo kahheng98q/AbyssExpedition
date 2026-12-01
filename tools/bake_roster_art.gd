@@ -2,35 +2,48 @@ extends SceneTree
 ## Deterministic 88-frame 4-direction atlas + 32x32 portrait baker for Lia, Milo, Sera, Brann, and Nyra.
 ## Repacks the approved Pixel Snapper native pixels at 1:1 with zero resampling or repainting of idle0.
 
+const Rig = preload("res://tools/pixel_rig_animator.gd")
 const COUNTS := {"idle": 4, "move": 6, "attack": 4, "hurt": 2, "death": 6}
 
 const HEROES := [
 	{
 		"id": "lia",
+		"role": "bow",
+		"head_ratio": 0.44,
 		"sha256": "a5ad4e6e814a9cf45333d5feddcca88120a290b54b78b6c4d81518fbb6e542d7",
 		"cell": Vector2i(96, 96),
 		"portrait_y_offset": 14,
 	},
 	{
 		"id": "milo",
+		"role": "mage",
+		"head_ratio": 0.46,
 		"sha256": "b7199fe3086ad511b98319be4ce2f4b623c598c46fbd58d3bf5d90aa84cfca73",
 		"cell": Vector2i(112, 112),
 		"portrait_y_offset": 18,
 	},
 	{
 		"id": "sera",
+		"role": "mage",
+		"head_ratio": 0.52,
+		"orb_max_y": 33,
+		"weapon_rects": [Rect2i(26, 0, 15, 120), Rect2i(66, 0, 14, 120), Rect2i(69, 0, 16, 120), Rect2i(31, 0, 14, 120)],
 		"sha256": "7fe174fc1bc7afe0a42dd999e8d90e24dcbaca704ed0a83995a11f9bfe102edd",
 		"cell": Vector2i(112, 120),
 		"portrait_y_offset": 30,
 	},
 	{
 		"id": "brann",
+		"role": "sword",
+		"head_ratio": 0.42,
 		"sha256": "fb0f4253a398d1bb9f5ca7d7e2c400e10837d4b171f52c9e0c6da594d0020f8d",
 		"cell": Vector2i(112, 112),
 		"portrait_y_offset": 14,
 	},
 	{
 		"id": "nyra",
+		"role": "bow",
+		"head_ratio": 0.41,
 		"sha256": "15ca441ac644191bfcee756c5e95458065444f8ce477adf1809ab3ccd268409a",
 		"cell": Vector2i(112, 112),
 		"portrait_y_offset": 10,
@@ -90,48 +103,16 @@ func base_pose(source: Image, crop: Rect2i, cell: Vector2i) -> Dictionary:
 	image.blit_rect(source, crop, Vector2i(ox, oy))
 	return {"image": image, "origin": Vector2i(ox, oy)}
 
-func animate(base: Image, origin: Vector2i, cell: Vector2i, direction: int, state: String, frame: int) -> Image:
-	if state == "idle" and frame == 0:
-		return base.duplicate()
-	var image := Image.create(cell.x, cell.y, false, Image.FORMAT_RGBA8)
-	image.fill(Color.TRANSPARENT)
-	var aim: Vector2i = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT][direction]
-	var foot_line: int = cell.y - 13
-	var ground_y: int = cell.y - 2
-	var mid_x: int = cell.x / 2
-	for y in range(cell.y):
-		for x in range(cell.x):
-			var color := base.get_pixel(x, y)
-			if color.a == 0: continue
-			var at := Vector2i(x, y)
-			match state:
-				"idle":
-					if y < foot_line: at.y += [0, 1, 1, 0][frame]
-					if y >= foot_line - 18 and y < foot_line and x >= mid_x - 18 and x < mid_x + 18:
-						at.x += [0, 1, 0, -1][frame]
-				"move":
-					if y >= foot_line + 1:
-						at.y -= ([0, 1, 2, 0, 0, 0] if x < mid_x else [0, 0, 0, 0, 1, 2])[frame]
-					elif y < foot_line - 6:
-						at.y += [0, 1, 0, 0, 1, 0][frame]
-					if y >= foot_line - 18 and y < foot_line + 1 and x >= mid_x - 18 and x < mid_x + 18:
-						at.x += [0, 1, 2, 0, -1, -2][frame]
-				"attack":
-					if y < foot_line:
-						at += aim * [-1, -2, 3, 1][frame]
-				"hurt":
-					if y < foot_line + 1:
-						at -= aim * (3 if frame == 0 else 1)
-				"death":
-					if frame in [1, 2]:
-						at.x += int((ground_y - y) * (0.07 if frame == 1 else 0.13))
-						at.y = ground_y - int((ground_y - y) * (0.88 if frame == 1 else 0.68))
-					elif frame >= 3:
-						at.x = 5 + ground_y - y
-						at.y = ground_y - int((x - origin.x) * [0.75, 0.6, 0.45][frame - 3])
-			if Rect2i(Vector2i.ZERO, cell).has_point(at):
-				image.blit_rect(base, Rect2i(x, y, 1, 1), at)
-	return image
+func animate(base: Image, origin: Vector2i, _cell: Vector2i, direction: int, state: String, frame: int, role: String = "sword", head_ratio: float = 0.42, weapon_rect: Rect2i = Rect2i(), orb_max_y: int = 0) -> Image:
+	var cfg := {
+		"role": role,
+		"head_ratio": head_ratio,
+		"origin_x": origin.x,
+		"orb_max_y": orb_max_y,
+	}
+	if weapon_rect.has_area():
+		cfg["weapon_rect"] = weapon_rect
+	return Rig.animate(base, direction, state, frame, cfg)
 
 func _initialize() -> void:
 	for cfg in HEROES:
@@ -156,10 +137,13 @@ func _initialize() -> void:
 			if direction == 0:
 				front_base = base
 				front_origin = origin
+			var w_rects: Array = cfg.get("weapon_rects", [])
+			var w_rect: Rect2i = w_rects[direction] if direction < w_rects.size() else Rect2i()
+			var orb_y: int = int(cfg.get("orb_max_y", 0))
 			var column := 0
 			for state in COUNTS:
 				for frame in range(COUNTS[state]):
-					var rendered := animate(base, origin, cell, direction, state, frame)
+					var rendered := animate(base, origin, cell, direction, state, frame, str(cfg.role), float(cfg.head_ratio), w_rect, orb_y)
 					atlas.blit_rect(rendered, Rect2i(Vector2i.ZERO, cell), Vector2i(column * cell.x, direction * cell.y))
 					column += 1
 		var atlas_path := "res://assets/actors/%s-atlas.png" % id
@@ -227,7 +211,7 @@ func _bake_brann_variant(source: Image, crops: Array[Rect2i], cell: Vector2i, va
 		var column := 0
 		for state in COUNTS:
 			for frame in range(COUNTS[state]):
-				var rendered := animate(base, origin, cell, direction, state, frame)
+				var rendered := animate(base, origin, cell, direction, state, frame, "sword")
 				atlas.blit_rect(rendered, Rect2i(Vector2i.ZERO, cell), Vector2i(column * cell.x, direction * cell.y))
 				column += 1
 	var out_path := "res://assets/actors/brann-%s-atlas.png" % variant

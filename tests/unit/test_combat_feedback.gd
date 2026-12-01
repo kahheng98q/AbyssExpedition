@@ -8,10 +8,11 @@ func run(t) -> void:
 	var feedback = run.get_node("CombatWorld/CombatFeedback")
 	var enemy = run.spawn_enemy(&"saltbound_thrall", run.hero.position + Vector2(30, 0))
 	var rng_before: int = run.rng.stream("upgrade_offers").state
+	var expected_hp: float = enemy.health.maximum
 	run.queue_hit(enemy, 1000, Vector2.RIGHT, 0, false, false)
 	run.damage.resolve_tick_hits(run, 0)
 	t.check(feedback.bursts.size() == 1 and feedback.bursts[0].fatal, "accepted lethal damage emits one kill feedback")
-	t.check(feedback.bursts[0].amount == 35, "feedback shows actual health removed, not overkill")
+	t.check(is_equal_approx(feedback.bursts[0].amount, expected_hp), "feedback shows actual health removed, not overkill")
 	run.queue_hit(run.hero, 5, Vector2.LEFT, 0, false, false)
 	run.damage.resolve_tick_hits(run, 0)
 	t.check(feedback.bursts.size() == 2 and feedback.bursts[1].friendly, "hero damage is separately marked")

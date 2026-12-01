@@ -1,0 +1,123 @@
+Godot Engine v4.5.stable.official.876b29033 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (18 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   5% ] [90m[1mupdate_scripts_classes[22m | AttackExecutor[39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | BowBranchAttacks[39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | MageBranchAttacks[39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | SwordBranchAttacks[39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | SwordPresentation[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | VisualSet[39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | AscensionReveal[39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | PromotionPreview[39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (28 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | aren-abyss-portrait.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | aren-atlas.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | aren-dual-atlas.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | aren-long-atlas.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | aren-portrait.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | aren-swordmaster-portrait.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | brann-atlas.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | brann-dual-atlas.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | brann-long-atlas.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | brann-portrait.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | lia-atlas.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | lia-portrait.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | milo-atlas.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | milo-portrait.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | neris-atlas.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | neris-portrait.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | nyra-atlas.png[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | nyra-portrait.png[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | sera-atlas.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | sera-portrait.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | ascension-reveal-abyss-hold.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | ascension-reveal-swordmaster-hold.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | ascension-reveal-swordmaster-morph.png[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | combat-abyss-aren.png[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | combat-swordmaster-aren.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | promotion-choice-aren.png[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | turnaround.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | turnaround.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (17 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | promotion-choice-aren.png[39m[0m
+[   5% ] [90m[1mreimport[22m | combat-swordmaster-aren.png[39m[0m
+[  11% ] [90m[1mreimport[22m | combat-abyss-aren.png[39m[0m
+[  16% ] [90m[1mreimport[22m | ascension-reveal-swordmaster-morph.png[39m[0m
+[  22% ] [90m[1mreimport[22m | ascension-reveal-swordmaster-hold.png[39m[0m
+[  27% ] [90m[1mreimport[22m | ascension-reveal-abyss-hold.png[39m[0m
+[  33% ] [90m[1mreimport[22m | sera-atlas.png[39m[0m
+[  38% ] [90m[1mreimport[22m | nyra-atlas.png[39m[0m
+[  44% ] [90m[1mreimport[22m | neris-atlas.png[39m[0m
+[  50% ] [90m[1mreimport[22m | milo-atlas.png[39m[0m
+[  55% ] [90m[1mreimport[22m | lia-atlas.png[39m[0m
+[  61% ] [90m[1mreimport[22m | brann-long-atlas.png[39m[0m
+[  66% ] [90m[1mreimport[22m | brann-dual-atlas.png[39m[0m
+[  72% ] [90m[1mreimport[22m | brann-atlas.png[39m[0m
+[  77% ] [90m[1mreimport[22m | aren-long-atlas.png[39m[0m
+[  83% ] [90m[1mreimport[22m | aren-dual-atlas.png[39m[0m
+[  88% ] [90m[1mreimport[22m | aren-atlas.png[39m[0m
+[  94% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (17 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+ERROR: Condition "res != ((HRESULT)0x00000000)" is true. Returning: String()
+   at: get_system_dir (platform/windows/os_windows.cpp:2401)
+ERROR: Condition "res != ((HRESULT)0x00000000)" is true. Returning: String()
+   at: get_system_dir (platform/windows/os_windows.cpp:2401)
+WARNING: Detected another project.godot at res://builds/windows/sword-promotion-identity/baseline-20261021-v1/source. The folder will be ignored.
+   at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3446)
+ERROR: Condition "res != ((HRESULT)0x00000000)" is true. Returning: String()
+   at: get_system_dir (platform/windows/os_windows.cpp:2401)

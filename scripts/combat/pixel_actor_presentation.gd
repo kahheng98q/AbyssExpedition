@@ -1,7 +1,11 @@
 extends RefCounted
-## Configurable native cell size, four-direction atlas. Presentation reads only the active simulation clock.
+## Configurable native cell size, 4- or 8-direction atlas. Presentation reads only the active simulation clock.
+## Direction rows: 0=S, 1=E, 2=N, 3=W (4-dir), plus 4=SE, 5=NE, 6=NW, 7=SW (8-dir).
 const OFFSETS = {"idle": 0, "move": 4, "attack": 10, "hurt": 14, "death": 16}
 const COUNTS = {"idle": 4, "move": 6, "attack": 4, "hurt": 2, "death": 6}
+const DIR4_ANGLES := [PI * 0.5, 0.0, -PI * 0.5, PI]
+const DIR8_ANGLES := [PI * 0.5, 0.0, -PI * 0.5, PI, PI * 0.25, -PI * 0.25, -PI * 0.75, PI * 0.75]
+const HYSTERESIS_RAD := 0.105 # ~6 degrees prevents sector boundary flickering
 
 static func state_for(dead: bool, hurt: bool, attacking: bool, moving: bool) -> String:
 	if dead: return "death"
@@ -9,14 +13,43 @@ static func state_for(dead: bool, hurt: bool, attacking: bool, moving: bool) -> 
 	if attacking: return "attack"
 	return "move" if moving else "idle"
 
-static func direction_for(vector: Vector2, previous: int = 0) -> int:
-	if vector.length_squared() < 0.01: return previous
+static func sheet_directions(sheet: Texture2D, cell: Vector2i) -> int:
+	if sheet == null or cell.y <= 0: return 4
+	var rows: int = int(sheet.get_size().y) / cell.y
+	if rows >= 8: return 8
+	return 2 if rows <= 2 else 4
+
+static func direction_for(vector: Vector2, previous: int = 0, hysteresis_rad: float = 0.0) -> int:
+	if vector.length_squared() < 0.01: return clampi(previous, 0, 3)
+	if hysteresis_rad > 0.0 and previous >= 0 and previous < 4:
+		if absf(angle_difference(vector.angle(), DIR4_ANGLES[previous])) <= PI * 0.25 + hysteresis_rad:
+			return previous
 	if absf(vector.x) > absf(vector.y): return 1 if vector.x > 0 else 3
 	return 0 if vector.y > 0 else 2
 
+static func direction_for_8(vector: Vector2, previous: int = 0, hysteresis_rad: float = HYSTERESIS_RAD) -> int:
+	if vector.length_squared() < 0.01: return clampi(previous, 0, 7)
+	var ang: float = vector.angle()
+	if hysteresis_rad > 0.0 and previous >= 0 and previous < 8:
+		if absf(angle_difference(ang, DIR8_ANGLES[previous])) <= PI * 0.125 + hysteresis_rad:
+			return previous
+	var best_dir: int = 0
+	var best_diff: float = 999.0
+	for i in range(8):
+		var diff: float = absf(angle_difference(ang, DIR8_ANGLES[i]))
+		if diff < best_diff:
+			best_diff = diff
+			best_dir = i
+	return best_dir
+
+static func direction_for_sheet(vector: Vector2, directions: int, previous: int = 0, hysteresis_rad: float = HYSTERESIS_RAD) -> int:
+	if directions >= 8:
+		return direction_for_8(vector, previous, hysteresis_rad)
+	return direction_for(vector, clampi(previous, 0, 3), hysteresis_rad)
+
 static func frame_for(state: String, tick: int, age: int = 0) -> int:
 	match state:
-		"move": return 4 + (tick / 6) % 6
+		"move": return 4 + (tick / 5) % 6
 		"attack": return 10 + clampi(age / 3, 0, 3)
 		"hurt": return 14 + clampi(age / 4, 0, 1)
 		"death": return 16 + clampi(int(age * 8.0 / 60.0), 0, 5)
@@ -29,15 +62,89 @@ static func sprite_rect(cell: Vector2i) -> Rect2:
 static func sheet_for(visual: VisualSet, profession_id: StringName) -> Texture2D:
 	return visual.profession_sprite_sheets.get(profession_id, visual.sprite_sheet)
 
-static func draw_actor(canvas: Node2D, actor, tick: int, direction: int) -> int:
+static func portrait_for(hero_def: CharacterDefinition, profession_id: StringName) -> Texture2D:
+	if hero_def == null: return null
+	if hero_def.visual_set != null and hero_def.visual_set.profession_portraits.has(profession_id):
+		var tex = hero_def.visual_set.profession_portraits[profession_id]
+		if tex is Texture2D: return tex
+	return hero_def.portrait
+
+static func _update_and_draw_foot_dust(canvas: Node2D, actor, tick: int, moving: bool, frame_col: int, motion: Dictionary) -> void:
+	if motion.is_empty(): return
+	var dust: Array = motion.get("dust", [])
+	var last_col: int = int(motion.get("last_move_col", -1))
+	if moving and not actor.health.dead and (frame_col == 4 or frame_col == 7) and frame_col != last_col:
+		var move_dir: Vector2 = actor.velocity.normalized() if actor.velocity.length_squared() > 0.01 else Vector2.RIGHT
+		dust.append({
+			"world": actor.position + Vector2(0, 11) - move_dir * 4.0,
+			"born": tick,
+			"drift": -move_dir * 0.35 + Vector2(0, -0.15),
+		})
+		while dust.size() > 6:
+			dust.pop_front()
+	if frame_col >= 4 and frame_col <= 9:
+		motion["last_move_col"] = frame_col
+	elif not moving:
+		motion["last_move_col"] = -1
+	var kept: Array = []
+	var ink := Color("09131e", 0.55)
+	for puff in dust:
+		var age: int = tick - int(puff.born)
+		if age < 0 or age >= 10: continue
+		kept.append(puff)
+		var local_pos: Vector2 = (Vector2(puff.world) + Vector2(puff.drift) * float(age) - actor.position).round()
+		if age <= 3:
+			canvas.draw_rect(Rect2(local_pos.x - 1, local_pos.y - 1, 4, 3), ink)
+			canvas.draw_rect(Rect2(local_pos.x, local_pos.y, 2, 1), Color("9da9a8", 0.85))
+		elif age <= 6:
+			canvas.draw_rect(Rect2(local_pos.x, local_pos.y, 2, 2), Color("7b8b91", 0.72))
+		else:
+			canvas.draw_rect(Rect2(local_pos.x, local_pos.y, 1, 1), Color("65757d", 0.5))
+	motion["dust"] = kept
+
+static func draw_actor(canvas: Node2D, actor, tick: int, direction: int, motion: Dictionary = {}) -> int:
 	var moving: bool = actor.velocity.length_squared() > 1
 	var state = state_for(actor.health.dead, tick < actor.health.hurt_until, tick < actor.attack_until, moving)
-	if state == "attack": direction = direction_for(actor.aim, direction)
-	elif state == "move": direction = direction_for(actor.velocity, direction)
+	var cell: Vector2i = actor.visual().sprite_cell_size
+	var sheet: Texture2D = sheet_for(actor.visual(), actor.profession.id)
+	var dirs: int = sheet_directions(sheet, cell)
 	var age: int = 0
 	if state == "attack": age = tick - (actor.attack_until - 12)
 	elif state == "hurt": age = tick - (actor.health.hurt_until - 8)
 	elif state == "death": age = maxi(0, tick - actor.dead_at)
+
+	# Clock-driven continuous walk phase (strictly presentation, freezes on pause).
+	var walk_ticks: int = tick
+	if not motion.is_empty():
+		var last_tick: int = int(motion.get("last_tick", -1))
+		var dt_ticks: int = clampi(tick - last_tick, 0, 6) if (last_tick >= 0 and tick >= last_tick) else (1 if moving else 0)
+		walk_ticks = int(motion.get("walk_ticks", 0))
+		if moving and not actor.health.dead:
+			walk_ticks += dt_ticks
+		elif not moving:
+			walk_ticks = 0
+		motion["last_tick"] = tick
+		motion["walk_ticks"] = walk_ticks
+
+	# Smooth kiting: while moving + auto-attacking, snap facing to target during the crisp 7-tick strike peak
+	# (2 ticks windup, 3 ticks cleaved impact hold, 2 ticks follow-through), then flow straight back into active stride.
+	var kiting_attack: bool = (state == "attack" and moving)
+	var strike_window: bool = (age >= 0 and age < 7)
+	if state == "attack" and (not moving or strike_window):
+		direction = direction_for_sheet(actor.aim, dirs, direction, HYSTERESIS_RAD)
+	elif moving:
+		direction = direction_for_sheet(actor.velocity, dirs, direction, HYSTERESIS_RAD)
+	else:
+		direction = clampi(direction, 0, dirs - 1)
+
+	var frame_col: int
+	if state == "move" or (kiting_attack and not strike_window):
+		frame_col = 4 + (walk_ticks / 5) % 6
+	elif kiting_attack and strike_window:
+		frame_col = [10, 10, 11, 11, 11, 12, 12][age]
+	else:
+		frame_col = frame_for(state, tick, age)
+
 	# The base sheet never rotates, scales or interpolates individual pixels.
 	var hurt_age: int = tick - (actor.health.hurt_until - 8)
 	var hurt_flash: bool = not actor.health.dead and tick < actor.health.hurt_until and hurt_age >= 0 and hurt_age < 4
@@ -47,14 +154,17 @@ static func draw_actor(canvas: Node2D, actor, tick: int, direction: int) -> int:
 	var ring_color: Color = Color("ff9387") if hurt_ring else (Color("8aa9b1") if actor.is_companion else Color("a9e8d2"))
 	canvas.draw_arc(Vector2.ZERO, 15, 0, TAU, 24, ring_color, 2 if hurt_ring else 1)
 	canvas.draw_set_transform(Vector2.ZERO)
+	_update_and_draw_foot_dust(canvas, actor, tick, moving, frame_col, motion)
 	var tint = Color.WHITE
 	if hurt_flash: tint = Color(1.85, 1.45, 1.35, 1.0)
 	elif not actor.health.dead and tick < actor.health.invulnerable_until and tick % 6 < 3: tint.a = 0.4
-	var cell: Vector2i = actor.visual().sprite_cell_size
 	var body_rect = sprite_rect(cell)
-	# Integer step bob keeps legs alive while a fast attack animation interrupts the walk cycle.
-	if state == "attack" and moving and (tick / 4) % 2 == 0: body_rect.position.y -= 1
-	canvas.draw_texture_rect_region(sheet_for(actor.visual(), actor.profession.id), body_rect, Rect2(Vector2(frame_for(state, tick, age) * cell.x, direction * cell.y), Vector2(cell)), tint)
+	# Subtle integer stride lift keeps kiting strike frames alive on top of the active run.
+	if kiting_attack and strike_window and (walk_ticks / 4) % 2 == 0:
+		body_rect.position.y -= 1
+	canvas.draw_texture_rect_region(sheet, body_rect, Rect2(Vector2(frame_col * cell.x, direction * cell.y), Vector2(cell)), tint)
+	if state == "attack" and not actor.health.dead:
+		draw_attack_flourish(canvas, actor, age, body_rect)
 	if actor.profession.is_promotion and not actor.health.dead:
 		draw_branch_signature(canvas, actor.profession.id, tick, body_rect, actor.visual().sprite_top_padding)
 	if not actor.is_companion:
@@ -129,6 +239,107 @@ static func draw_enemy(canvas: Node2D, actor, tick: int, direction: int) -> int:
 			canvas.draw_arc(Vector2.ZERO, res_r, 0.3, 2.8, 12, Color(0.65, 0.8, 1.0), 2.0)
 			canvas.draw_set_transform(Vector2.ZERO)
 	return direction
+
+static func draw_attack_flourish(canvas: CanvasItem, actor, age: int, _body_rect: Rect2) -> void:
+	# Crisp 1:1 pixel-art weapon-hand release glint/smear bridging character motion and attack VFX.
+	if age < 0 or age > 7: return
+	var visual: VisualSet = actor.visual()
+	var aim: Vector2 = actor.aim.normalized() if actor.aim.length_squared() > 0.01 else Vector2.RIGHT
+	var side: Vector2 = aim.orthogonal()
+	var v_off: Vector2 = visual.melee_visual_offset if visual.melee_visual_offset != Vector2.ZERO else (visual.projectile_visual_offset if visual.projectile_visual_offset != Vector2.ZERO else Vector2(0, -26))
+	var hand: Vector2 = (v_off + aim * 16.0).round()
+	var alpha_mult: float = 0.72 if actor.is_companion else 1.0
+	var policy: StringName = actor.profession.attack_policy
+	var is_fifth: bool = actor.activations > 0 and actor.profession.fifth_interval > 0 and actor.activations % actor.profession.fifth_interval == 0
+	var ink := Color("09131e", clampf((1.0 - age / 7.0) * 0.9 * alpha_mult, 0.0, 0.95))
+	var mode: String = actor.profession.weapon.mode if actor.profession.weapon != null else "arc"
+	if mode == "arc":
+		if age > 6: return
+		var fade: float = clampf((7.0 - age) / 7.0 * alpha_mult, 0.0, 1.0)
+		var core := Color("c8eae6", fade)
+		var hi := Color("fff8e2", fade)
+		if policy == &"swordmaster":
+			core = Color("f2cf72", fade)
+			hi = Color("fffbe6", fade)
+		elif policy == &"abyss_swordsman":
+			core = Color("b688f2", fade)
+			hi = Color("f4ebff", fade)
+		# Curved multi-segment blade-tip kinetic slash whoosh tracing the pivoted sword swing.
+		var swing_sign: float = -1.0 if (actor.activations % 2 == 0) else 1.0
+		var sweep_u: float = clampf(age / 4.0, 0.0, 1.0)
+		var base_r: float = 17.0 if (is_fifth or policy == &"abyss_swordsman") else 13.0
+		var a_lead: float = swing_sign * lerpf(-0.95, 1.05, sweep_u)
+		var a_tail: float = swing_sign * lerpf(-1.05, 0.35, sweep_u)
+		var pts_arc := PackedVector2Array()
+		for step_i in range(4):
+			var st_u: float = step_i / 3.0
+			var ang: float = lerpf(a_tail, a_lead, st_u)
+			pts_arc.append((hand + aim.rotated(ang) * base_r).round())
+		canvas.draw_polyline(pts_arc, ink, 4.0)
+		canvas.draw_polyline(pts_arc, core, 2.0)
+		if policy == &"swordmaster":
+			# Twin opposing cross-slash glint for Swordmaster dual blades.
+			var twin_pts := PackedVector2Array()
+			for step_i in range(4):
+				var st_u: float = step_i / 3.0
+				var ang: float = -lerpf(a_tail, a_lead, st_u)
+				twin_pts.append((hand + aim.rotated(ang) * (base_r - 2.0)).round())
+			canvas.draw_polyline(twin_pts, ink, 3.0)
+			canvas.draw_polyline(twin_pts, hi, 1.0)
+		var tip_pos: Vector2 = pts_arc[pts_arc.size() - 1]
+		if age <= 4:
+			_draw_pixel_diamond(canvas, tip_pos, 3 if is_fifth else 2, hi, ink)
+		if age >= 1 and age <= 5:
+			var spark_p: Vector2 = (pts_arc[1] + aim.rotated(a_lead * 0.7) * (2.0 + age)).round()
+			canvas.draw_rect(Rect2(spark_p.x - 1, spark_p.y - 1, 3, 3), ink)
+			canvas.draw_rect(Rect2(spark_p.x, spark_p.y, 1, 1), hi)
+	elif visual.silhouette == "bow":
+		if age > 6: return
+		var fade: float = clampf((7.0 - age) / 7.0 * alpha_mult, 0.0, 1.0)
+		var core := Color("d6f0d8", fade)
+		var hi := Color("fff8df", fade)
+		if policy == &"sharpshooter":
+			core = Color("9ae89e", fade)
+			hi = Color("f5e9b5", fade)
+		elif policy == &"star_hunter":
+			core = Color("8ad8ff", fade)
+			hi = Color("fff5cc", fade)
+		# Crisp bowstring draw-snap vibration + twin recoil air-burst chevrons.
+		if age <= 3:
+			var snap: float = 6.0 + age * 1.2
+			var recoil_pull: float = -3.0 if age == 0 else (1.5 if age == 1 else 0.0)
+			var bow_pt: Vector2 = (hand + aim * recoil_pull).round()
+			canvas.draw_line((bow_pt - side * snap).round(), (bow_pt + side * snap).round(), ink, 3.0)
+			canvas.draw_line((bow_pt - side * snap).round(), (bow_pt + side * snap).round(), core, 1.0)
+			_draw_pixel_star(canvas, (hand + aim * 2.0).round(), hi, ink)
+		for chev in range(2):
+			var puff: Vector2 = (hand + aim * (5.0 + age * 2.2 - chev * 4.0)).round()
+			var wing: float = 4.0 - chev * 1.0
+			canvas.draw_line((puff - aim * 3.0 - side * wing).round(), puff, core, 1.0)
+			canvas.draw_line((puff - aim * 3.0 + side * wing).round(), puff, core, 1.0)
+	else:
+		# Mage staff thrust pulse: advances dynamically with staff tip + rune ring & 4-point cast star.
+		var fade: float = clampf((8.0 - age) / 8.0 * alpha_mult, 0.0, 1.0)
+		var core := Color("c5b4f5", fade)
+		var hi := Color("f7f2ff", fade)
+		if policy == &"elemental_sage":
+			var is_fire: bool = (actor.activations % 2) == 1
+			core = Color("f2b97e", fade) if is_fire else Color("8fd8f5", fade)
+			hi = Color("fff1cc", fade) if is_fire else Color("e8fbff", fade)
+		elif policy == &"void_caster":
+			core = Color("b682f5", fade)
+			hi = Color("ede0ff", fade)
+		var cast_tip: Vector2 = (v_off + aim * (14.0 + clampf(float(age), 0.0, 4.0) * 1.8)).round()
+		var r: float = 4.0 + age * 1.5 + (2.0 if is_fifth else 0.0)
+		canvas.draw_arc(cast_tip, r + 1.0, 0.0, TAU, 14, ink, 2.0)
+		canvas.draw_arc(cast_tip, r, 0.0, TAU, 14, core, 1.0)
+		if age <= 3:
+			_draw_pixel_star(canvas, cast_tip, hi, ink)
+		if age <= 5:
+			for i in 4:
+				var a: float = i * PI * 0.5 + age * 0.28
+				var p: Vector2 = (cast_tip + Vector2.from_angle(a) * r).round()
+				canvas.draw_rect(Rect2(p.x - 1, p.y - 1, 2, 2), hi)
 
 static func draw_branch_signature(canvas: CanvasItem, profession_id: StringName, tick: int, body_rect: Rect2, top_pad: int, anchor: Vector2 = Vector2.ZERO) -> void:
 	# Crisp 1:1 pixel-art branch visual signatures driven strictly by the active simulation/preview clock.

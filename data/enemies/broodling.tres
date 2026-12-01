@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" path="res://assets/enemies/broodling-corrupted-sheet.png" id="5"]
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
-max_health = 15.0
-damage = 2.0
-speed = 45.0
+max_health = 22.0
+damage = 3.0
+speed = 52.0
 [sub_resource type="Resource" id="visual"]
 script = ExtResource("3")
 id = &"broodling_visual"

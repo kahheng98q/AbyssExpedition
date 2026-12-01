@@ -77,6 +77,6 @@ static func passive_text(hero: CharacterDefinition) -> String:
 		"starting_speed": return "%s · Move %.0f%% faster" % [String(skill.id).capitalize(), skill.magnitude * 100]
 		"starting_reach": return "%s · %.0f%% more reach" % [String(skill.id).capitalize(), skill.magnitude * 100]
 		"fifth_damage": return "%s · Every fifth attack deals %.0f%% more damage" % [String(skill.id).capitalize(), skill.magnitude * 100]
-		"party_heal": return "%s · Every %ds, heal the most wounded ally for %.0f%% health" % [String(skill.id).capitalize(), skill.period_ticks / 60, skill.magnitude * 100]
+		"party_heal": return "%s · Every %ds, restore %.0f%% health" % [String(skill.id).capitalize(), skill.period_ticks / 60, skill.magnitude * 100]
 		"interval_guard": return "%s · Every %ds, guard against %.0f%% of the next hit" % [String(skill.id).capitalize(), skill.period_ticks / 60, skill.magnitude * 100]
 	return String(skill.id).capitalize() + " · " + String(skill.effect_kind).replace("_", " ") + " · " + str(skill.magnitude)

@@ -60,7 +60,7 @@ func _ready() -> void:
 		row.add_child(role)
 		if base.id == &"swordsman":
 			var visual = SwordPreview.new()
-			visual.setup(p, hero_id)
+			visual.setup(p, hero_id, hero_def)
 			visual.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(visual)
 			branch_previews[branch] = visual

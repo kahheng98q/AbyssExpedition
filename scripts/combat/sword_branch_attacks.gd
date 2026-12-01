@@ -25,5 +25,9 @@ static func fire(actor, run, tick: int, facing: Vector2, value: float) -> void:
 			run.create_arc(spin, tick)
 
 static func attach_visual(actor, run, hit: Dictionary, tick: int, kind: StringName) -> void:
-	var visual = SwordPresentation.arc_visual(run.generation, actor.actor_id, actor.activations, actor.profession.id, actor.profession.visual_set.sword_identity, kind, hit, tick)
+	var offset: Vector2 = actor.visual().melee_visual_offset
+	hit["visual_offset"] = offset
+	hit["is_companion"] = actor.is_companion
+	var is_fifth: bool = hit.get("tag", &"") == &"heavy" or kind == &"spin"
+	var visual = SwordPresentation.arc_visual(run.generation, actor.actor_id, actor.activations, actor.profession.id, actor.profession.visual_set.sword_identity, kind, hit, tick, offset, actor.is_companion, is_fifth, bool(hit.get("burn", false)), bool(hit.get("frost", false)))
 	if not visual.is_empty(): hit["sword_visual"] = visual

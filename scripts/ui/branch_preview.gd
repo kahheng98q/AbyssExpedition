@@ -107,7 +107,7 @@ func _draw() -> void:
 		if draw_rect_local.position.y < 4:
 			draw_rect_local.position.y = 4
 		draw_rect(Rect2(hero_anchor + Vector2(-9, 10), Vector2(18, 3)), Color("09131e"))
-		draw_texture_rect_region(visual.sprite_sheet, draw_rect_local, Rect2(Vector2(col * cell.x, 1 * cell.y), Vector2(cell)), Color.WHITE)
+		draw_texture_rect_region(PixelPresentation.sheet_for(visual, branch_id), draw_rect_local, Rect2(Vector2(col * cell.x, 1 * cell.y), Vector2(cell)), Color.WHITE)
 		var adjusted_body := Rect2(draw_rect_local.position - hero_anchor, draw_rect_local.size)
 		PixelPresentation.draw_branch_signature(self, branch_id, tick, adjusted_body, visual.sprite_top_padding, hero_anchor)
 	# Draw target dummy markers & live branch attack animation on the right half.

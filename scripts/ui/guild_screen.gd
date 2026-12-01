@@ -85,7 +85,7 @@ func show_help() -> void:
 	var content = open_modal()
 	Style.text(content, "The Expedition Oath", 22, Style.GOLD)
 	UITheme.ornate_divider(content)
-	Style.wrap(content, "One hero. Up to two companions. Each expedition begins at level 1 in your starting class.")
+	Style.wrap(content, "One hero per expedition. Each expedition begins at level 1 in your starting class.")
 	Style.wrap(content, "At expedition level 15, choose a new path in combat. Levels, upgrades and promotions reset when the run ends.")
 	Style.wrap(content, "Earn 1 ticket at 5:00 and 2 for victory. Abandoning grants no rewards. Rescue Sera at 4:00; stay in the circle for 30 active seconds. Repeat rescues earn 1 ticket.")
 	Style.wrap(content, "Arrows / Tab: focus · Enter / Space: confirm · WASD: move in combat. Use Back or Cancel to leave a page.")

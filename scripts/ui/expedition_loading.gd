@@ -48,7 +48,7 @@ func text(parent: Node, value: String, font_size: int, tint: Color) -> Label:
 
 func set_stage(value: int) -> void:
 	stage = value
-	status.text = ["Saving your party…", "Preparing the coast…", "Entering the expedition…"][stage]
+	status.text = ["Saving your hero…", "Preparing the coast…", "Entering the expedition…"][stage]
 	for index in marks.size(): marks[index].color = Style.GOLD if index <= stage else Color("253d45")
 
 func _input(event: InputEvent) -> void:

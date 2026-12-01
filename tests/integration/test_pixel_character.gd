@@ -56,6 +56,22 @@ func art(t) -> void:
 	for direction in range(4):
 		t.check(Pixel.direction_for([Vector2.DOWN, Vector2.RIGHT, Vector2.UP, Vector2.LEFT][direction]) == direction, "four cardinal facings")
 	t.check(Pixel.direction_for(Vector2.ZERO, 2) == 2, "idle preserves facing")
+	var dir8_vectors := [Vector2.DOWN, Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2(1, 1), Vector2(1, -1), Vector2(-1, -1), Vector2(-1, 1)]
+	for d8 in range(8):
+		t.check(Pixel.direction_for_8(dir8_vectors[d8], 0, 0.0) == d8, "eight-direction facing " + str(d8))
+	t.check(Pixel.direction_for_8(Vector2.ZERO, 5) == 5, "8-dir idle preserves diagonal facing")
+	# Angular hysteresis keeps previous facing inside the +-6 deg boundary deadzone (22.5 + 4 = 26.5 deg from East).
+	t.check(Pixel.direction_for_8(Vector2.from_angle(deg_to_rad(26.0)), 1, Pixel.HYSTERESIS_RAD) == 1, "8-dir hysteresis avoids boundary flicker")
+	t.check(Pixel.direction_for_8(Vector2.from_angle(deg_to_rad(32.0)), 1, Pixel.HYSTERESIS_RAD) == 4, "8-dir switches cleanly past hysteresis band")
+	t.check(Pixel.sheet_directions(character.visual_set.sprite_sheet, Vector2i(96, 96)) == 4, "detects 4-row hero atlas")
+	var dummy8 := ImageTexture.create_from_image(Image.create(96 * 22, 96 * 8, false, Image.FORMAT_RGBA8))
+	t.check(Pixel.sheet_directions(dummy8, Vector2i(96, 96)) == 8, "detects 8-row hero atlas")
+	var valid8 := character.visual_set.duplicate()
+	valid8.sprite_directions = 8
+	valid8.sprite_sheet = dummy8
+	t.check(valid8.validate() == "", "VisualSet validates 8-direction atlas")
+	valid8.profession_sprite_sheets = {&"star_hunter": character.visual_set.sprite_sheet}
+	t.check(valid8.validate() == "", "VisualSet allows 4-dir profession sheet alongside 8-dir base")
 	t.check(Pixel.frame_for("attack", 0, 0) == 10 and Pixel.frame_for("attack", 11, 11) == 13, "shot animation spans real 12 ticks")
 	t.check(Pixel.frame_for("hurt", 0, 7) == 15, "two hurt poses span real 8 ticks")
 	t.check(Pixel.frame_for("death", 999, 999) == 21, "death holds last frame")

@@ -47,6 +47,9 @@ Do not force a cleaned turnaround into 32×32 or 32×48, stretch it to match old
 
 ## Transparency and delivery
 
+- **Exterior white-background pre-pass (for pure-white `#FFFFFF` AI outputs):** Remove the white backdrop via BFS flood-fill starting strictly from image borders (with a small bright/low-saturation halo trim limited to pixels touching exterior transparency). Never apply global white-color keying, which eats ivory highlights inside weapons, eyes, or bone armor.
+- **Palette-locked expansion (`--palette HEX,HEX`):** When snapping new diagonal (`SE + NE`) or variant views for an existing approved character, extract the exact opaque RGB hex list from that character's approved cardinal source PNG and pass it via `--palette` to `run_pixel_snapper.mjs`. This keeps the snapped output 100% inside the approved palette (`0` outside-palette colors) and prevents hue shifts between cardinal and diagonal rows.
+
 Inspect exported alpha, not only RGB. Pixel Snapper may retain the input's partial alpha; it is not guaranteed to make binary edges. For solid sprites intended to have binary transparency, a documented post-pass can map alpha below a chosen threshold to 0 and the rest to 255 **without changing RGB or pixel positions**. Keep the raw tool output. Do not threshold intentional shadows/translucency automatically.
 
 A screenshot's checkerboard can be baked RGB content, not transparency. Preserve it in the exact-reference processing result and disclose it; a separate truly transparent source is a different input. Do not silently erase dark clothing using a background-color rule.

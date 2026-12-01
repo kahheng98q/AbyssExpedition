@@ -7,9 +7,13 @@ const TEXT = Color("dfebe7")
 const MUTED = Color("8fa8b5")
 
 const UPGRADE_ART_DIR := "res://assets/ui/upgrades/"
+const SKILL_ART_DIR := "res://assets/ui/skills/"
 const UPGRADE_ICON_ORDER: Array[StringName] = [
 	&"might", &"quick_hands", &"reach", &"echo_strike", &"ironhide", &"vitality",
 	&"swift_boots", &"magnet", &"force", &"ember_touch", &"frost_mark", &"battle_mend",
+]
+const SKILL_ICON_ORDER: Array[StringName] = [
+	&"runeblade_orbit", &"storm_chain", &"glacial_ring", &"astral_meteors", &"tide_glaive", &"cinder_pyre",
 ]
 static var _upgrade_textures: Dictionary = {}
 
@@ -19,8 +23,18 @@ static func _upgrade_tex(filename: String) -> Texture2D:
 		_upgrade_textures[filename] = load(path) if ResourceLoader.exists(path) else null
 	return _upgrade_textures[filename]
 
+static func _skill_tex(filename: String) -> Texture2D:
+	var key := "skill:" + filename
+	if not _upgrade_textures.has(key):
+		var path := SKILL_ART_DIR + filename
+		_upgrade_textures[key] = load(path) if ResourceLoader.exists(path) else null
+	return _upgrade_textures[key]
+
 static func icon_index(id: StringName) -> int:
 	return UPGRADE_ICON_ORDER.find(id)
+
+static func skill_icon_index(id: StringName) -> int:
+	return SKILL_ICON_ORDER.find(id)
 
 static func medallion_texture(focused: bool) -> Texture2D:
 	return _upgrade_tex("medallion_focus.png" if focused else "medallion_normal.png")
@@ -32,22 +46,46 @@ static func keycap_texture() -> Texture2D:
 	return _upgrade_tex("keycap_badge.png")
 
 static func draw_icon_40(canvas: CanvasItem, id: StringName, top_left: Vector2, fallback_color: Color) -> void:
-	var atlas := _upgrade_tex("upgrade_icons_40.png")
 	var idx := icon_index(id)
-	if atlas != null and idx >= 0:
-		var pos := top_left.round()
-		canvas.draw_texture_rect_region(atlas, Rect2(pos, Vector2(40, 40)), Rect2(idx * 40, 0, 40, 40))
-		return
+	if idx >= 0:
+		var atlas := _upgrade_tex("upgrade_icons_40.png")
+		if atlas != null:
+			var pos := top_left.round()
+			canvas.draw_texture_rect_region(atlas, Rect2(pos, Vector2(40, 40)), Rect2(idx * 40, 0, 40, 40))
+			return
+	var s_idx := skill_icon_index(id)
+	if s_idx >= 0:
+		var s_atlas := _skill_tex("skill_icons_40.png")
+		if s_atlas != null:
+			var pos := top_left.round()
+			canvas.draw_texture_rect_region(s_atlas, Rect2(pos, Vector2(40, 40)), Rect2(s_idx * 40, 0, 40, 40))
+			return
 	icon(canvas, id, top_left + Vector2(20, 20), fallback_color, 2.0)
 
 static func draw_icon_16(canvas: CanvasItem, id: StringName, top_left: Vector2, fallback_color: Color) -> void:
-	var atlas := _upgrade_tex("upgrade_icons_16.png")
 	var idx := icon_index(id)
-	if atlas != null and idx >= 0:
-		var pos := top_left.round()
-		canvas.draw_texture_rect_region(atlas, Rect2(pos, Vector2(16, 16)), Rect2(idx * 16, 0, 16, 16))
-		return
+	if idx >= 0:
+		var atlas := _upgrade_tex("upgrade_icons_16.png")
+		if atlas != null:
+			var pos := top_left.round()
+			canvas.draw_texture_rect_region(atlas, Rect2(pos, Vector2(16, 16)), Rect2(idx * 16, 0, 16, 16))
+			return
+	var s_idx := skill_icon_index(id)
+	if s_idx >= 0:
+		var s_atlas := _skill_tex("skill_icons_16.png")
+		if s_atlas != null:
+			var pos := top_left.round()
+			canvas.draw_texture_rect_region(s_atlas, Rect2(pos, Vector2(16, 16)), Rect2(s_idx * 16, 0, 16, 16))
+			return
 	icon(canvas, id, top_left + Vector2(8, 8), fallback_color, 0.75)
+
+static func draw_dash_icon_16(canvas: CanvasItem, dash_idx: int, top_left: Vector2, fallback_color: Color) -> void:
+	var atlas := _skill_tex("dash_icons_16.png")
+	if atlas != null and dash_idx >= 0 and dash_idx < 3:
+		var pos := top_left.round()
+		canvas.draw_texture_rect_region(atlas, Rect2(pos, Vector2(16, 16)), Rect2(dash_idx * 16, 0, 16, 16))
+		return
+	canvas.draw_rect(Rect2(top_left.round() + Vector2(3, 3), Vector2(10, 10)), fallback_color)
 
 class RevealClock extends Node:
 	var target: Control
@@ -70,7 +108,9 @@ class RevealClock extends Node:
 			queue_free()
 
 # Presentation categories, never random rarity or gameplay multipliers.
-static func category(definition: UpgradeDefinition) -> String:
+static func category(definition: Resource) -> String:
+	if definition is ActiveSkillDefinition:
+		return "SKILL"
 	match definition.effects[0].kind:
 		&"burn", &"frost": return "ESSENCE"
 		&"echo": return "TECHNIQUE"
@@ -78,14 +118,20 @@ static func category(definition: UpgradeDefinition) -> String:
 
 static func tint(id: StringName) -> Color:
 	match id:
-		&"ember_touch": return Color("efb990")
-		&"frost_mark", &"reach", &"magnet": return Color("8fcce9")
+		&"ember_touch", &"cinder_pyre": return Color("efb990")
+		&"frost_mark", &"reach", &"magnet", &"glacial_ring", &"storm_chain": return Color("8fcce9")
 		&"echo_strike", &"force": return Color("baa4e3")
-		&"vitality", &"battle_mend", &"ironhide": return Color("9edac1")
+		&"vitality", &"battle_mend", &"ironhide", &"tide_glaive": return Color("9edac1")
+		&"runeblade_orbit": return Color("d8e5ee")
+		&"astral_meteors": return Color("f0d48a")
 	return GOLD
 
-static func effect_lines(definition: UpgradeDefinition, melee: bool) -> PackedStringArray:
+static func effect_lines(definition: Resource, melee: bool) -> PackedStringArray:
 	var lines: PackedStringArray = []
+	if definition is ActiveSkillDefinition:
+		lines.append("%s %d" % [definition.count_label, definition.count_for(1)])
+		lines.append("DMG %s%%" % number(definition.damage_scale_for(1) * 100.0))
+		return lines
 	for effect in definition.effects:
 		var percent = number(effect.amount * 100) + "%"
 		match effect.kind:

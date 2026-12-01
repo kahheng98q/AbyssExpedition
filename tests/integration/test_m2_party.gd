@@ -55,7 +55,9 @@ func run(t) -> void:
 		traces.append(f.run.trace.waves)
 		var enemy = f.run.spawn_enemy(&"saltbound_thrall", Vector2(48, 48))
 		var boss = f.run.spawn_enemy(&"tidebound_hierophant", Vector2(48, 48), -1, true)
-		t.check(enemy.stats.max_health == 35 and boss.stats.max_health == 1200, "enemy/boss strength invariant across party progression")
+		var expected_enemy_hp = f.catalog.enemies[&"saltbound_thrall"].stats.max_health
+		var expected_boss_hp = f.catalog.boss.stats.max_health
+		t.check(is_equal_approx(enemy.stats.max_health, expected_enemy_hp) and is_equal_approx(boss.stats.max_health, expected_boss_hp), "enemy/boss strength invariant across party progression")
 		Fixture.dispose(f)
 	t.check(traces[0] == traces[1], "fixed wave counts/composition unchanged by party size/strength")
 	var p = ProfileData.fresh()

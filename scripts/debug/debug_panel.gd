@@ -135,6 +135,10 @@ func build() -> void:
 	add_actions(combat, ["add_companion", "remove_companion", "heal_companions", "companion_ai"])
 	party_stats = text(combat, "", 11)
 	text(combat, "Revival is unsupported. Restart restores full health.", 10)
+	text(combat, "ASTRAL WHEEL · run sandbox (uses selected Character for Limit/Relic)")
+	add_actions(combat, ["wheel_spin", "wheel_limit", "wheel_jackpot", "wheel_relic", "wheel_abyssal"])
+	text(combat, "SKILLS & DASH · run sandbox")
+	add_actions(combat, ["skill_grant_next", "skill_grant_four", "skill_max_equipped", "dash_reset"])
 	var progression = sections.Progression
 	material_amount = number(progression, "Legacy amount (no cost)", 1, 1000000)
 	add_actions(progression, ["materials", "eligibility"])

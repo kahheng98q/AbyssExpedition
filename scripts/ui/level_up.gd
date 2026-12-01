@@ -25,7 +25,7 @@ func can_submit() -> bool:
 	return submission_valid and not submitted
 
 func refresh_context() -> void:
-	submission_valid = ProgressionProjection.valid_options(options, run.catalog.upgrades, 3)
+	submission_valid = ProgressionProjection.valid_options(options, run.catalog.all_level_offers(), 3)
 	views.clear()
 	for card in cards:
 		var view = ProgressionProjection.upgrade_view(run, card.definition.id)
@@ -58,8 +58,8 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 8)
 	column.add_child(row)
 	for i in options.size():
-		if not run.catalog.upgrades.has(options[i]): continue
-		var definition = run.catalog.upgrades[options[i]]
+		var definition = run.catalog.level_offer_definition(options[i])
+		if definition == null: continue
 		var group = VBoxContainer.new()
 		group.add_theme_constant_override("separation", 2)
 		group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -144,7 +144,8 @@ func open_details(index: int, origin: Control = null) -> void:
 	details_open = true
 	detail_index = index
 	detail_origin = origin if origin != null else cards[index]
-	detail_title.text = run.catalog.upgrades[views[index].upgrade_id].label + " / Details"
+	var detail_def = run.catalog.level_offer_definition(views[index].upgrade_id)
+	detail_title.text = (detail_def.label if detail_def != null else String(views[index].upgrade_id)) + " / Details"
 	for child in detail_members.get_children():
 		detail_members.remove_child(child)
 		child.queue_free()

@@ -13,4 +13,6 @@ static func snapshot(payload: Dictionary, seed_value: int) -> RunStartSnapshot:
 	var members: Array = []
 	for id in [payload.active] + payload.companions:
 		members.append({"id": id, "level": 1, "profession": ProfileData.BASES[id], "passive": ProfileData.PASSIVES[id]})
-	return RunStartSnapshot.new(seed_value, StringName(payload.active), members, payload.owned.has("sera"))
+	var owned_keys: Array = payload.owned.keys()
+	owned_keys.sort()
+	return RunStartSnapshot.new(seed_value, StringName(payload.active), members, payload.owned.has("sera"), owned_keys)

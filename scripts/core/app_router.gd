@@ -4,6 +4,7 @@ extends Node
 @onready var screen_host: Control = $ScreenLayer/ScreenHost
 @onready var expedition_host: Node = $ExpeditionHost
 @onready var modal_host: Control = $ModalHost/Container
+@onready var reveal_host: Control = $RevealLayer/RevealHost
 var run
 var last_snapshot: RunStartSnapshot
 var generation: int = 0
@@ -12,6 +13,7 @@ var save_continuation: Callable
 var settled_generations: Dictionary = {}
 var debug_panel
 var focus_token: int = -1
+var reveal_pause_token: int = -1
 var window_focused: bool = true
 var focus_synced: bool = false
 var loading_page
@@ -55,6 +57,7 @@ func configure_theme() -> void:
 	var theme := UITheme.make_game_theme()
 	screen_host.theme = theme
 	modal_host.theme = theme
+	reveal_host.theme = theme
 
 func configure_input() -> void:
 	if OS.has_feature("debug"):
@@ -63,7 +66,7 @@ func configure_input() -> void:
 		shortcut.physical_keycode = KEY_F9
 		if not InputMap.action_has_event("debug_panel_toggle", shortcut):
 			InputMap.action_add_event("debug_panel_toggle", shortcut)
-	for entry in [["move_left", KEY_A, KEY_LEFT], ["move_right", KEY_D, KEY_RIGHT], ["move_up", KEY_W, KEY_UP], ["move_down", KEY_S, KEY_DOWN]]:
+	for entry in [["move_left", KEY_A, KEY_LEFT], ["move_right", KEY_D, KEY_RIGHT], ["move_up", KEY_W, KEY_UP], ["move_down", KEY_S, KEY_DOWN], ["combat_dash", KEY_SPACE]]:
 		if not InputMap.has_action(entry[0]): InputMap.add_action(entry[0])
 		for code in entry.slice(1):
 			var event = InputEventKey.new()
@@ -85,6 +88,7 @@ func leave_run(preserve_loading: bool = false) -> void:
 	if is_instance_valid(run) and is_instance_valid(run.combat_audio): run.combat_audio.shutdown()
 	if is_instance_valid(debug_panel): debug_panel.on_run_exit()
 	get_tree().paused = false
+	clear_ascension_reveal()
 	clear_host(modal_host)
 	if is_instance_valid(run):
 		run.spawns.terminate(run)
@@ -164,7 +168,7 @@ func mount_run(snapshot: RunStartSnapshot) -> void:
 	if not RecruitmentHistory.awaiting(writer.payload).is_empty():
 		show_recruitment()
 		return
-	var selection = RosterService.selection(writer.payload, String(snapshot.hero_id), writer.payload.companions.filter(func(id): return id != String(snapshot.hero_id)), snapshot.seed_value)
+	var selection = RosterService.selection(writer.payload, String(snapshot.hero_id), [], snapshot.seed_value)
 	commit_action(selection, {"kind": "selection"}, func(): mount_saved_run(snapshot.seed_value))
 
 func cancel_launch() -> void:
@@ -197,7 +201,7 @@ func request_run(snapshot: RunStartSnapshot) -> void:
 	var serial = launch_serial
 	await show_loading_frame()
 	if not launch_is_current(serial): return
-	var selection = RosterService.selection(writer.payload, String(snapshot.hero_id), writer.payload.companions.filter(func(id): return id != String(snapshot.hero_id)), snapshot.seed_value)
+	var selection = RosterService.selection(writer.payload, String(snapshot.hero_id), [], snapshot.seed_value)
 	# The durable transaction and its frozen retry remain owned by SaveCoordinator.
 	commit_action(selection, {"kind": "selection"}, func(): prepare_saved_run(snapshot.seed_value))
 
@@ -232,8 +236,8 @@ func show_roster(collection_mode: bool = false) -> void:
 	screen.collection_mode = collection_mode
 	screen.catalog = catalog
 	screen.payload = writer.payload.duplicate(true)
-	screen.confirmed.connect(func(active, companions):
-		commit_action(RosterService.selection(writer.payload, active, companions, int(writer.payload.seed)), {"kind": "party"}, show_selection))
+	screen.confirmed.connect(func(active, _companions):
+		commit_action(RosterService.selection(writer.payload, active, [], int(writer.payload.seed)), {"kind": "party"}, show_selection))
 	screen.promotion_requested.connect(func(hero_id): call_deferred("show_promotion", hero_id))
 	screen.back_requested.connect(func(): call_deferred("show_guild"))
 	screen_host.add_child(screen)
@@ -336,14 +340,64 @@ func show_run_promotion(identity: int, hero_id: String, expected_generation: int
 	screen.confirmed.connect(func(id, branch, nonce):
 		if generation == mounted_generation and is_instance_valid(mounted_run) and run == mounted_run:
 			if not ProgressionProjection.current(mounted_identity, mounted_run) or nonce != mounted_identity.offer_id or id != mounted_identity.member_id or not mounted_identity.options.has(StringName(branch)): return
+			var token: int = mounted_run.pause.acquire("promotion", "ascension-reveal")
 			if not mounted_run.choices.confirm_promotion(mounted_run, nonce, id, branch):
+				mounted_run.pause.release(token, "ascension-reveal")
 				screen.submitted = false
-				screen.select_branch(branch))
+				screen.select_branch(branch)
+				return
+			show_ascension_reveal(id, branch, token, mounted_generation))
 	screen.canceled.connect(func():
 		if generation == mounted_generation and is_instance_valid(mounted_run) and run == mounted_run and ProgressionProjection.current(mounted_identity, mounted_run):
 			mounted_run.choices.cancel_promotion(mounted_run, identity))
 	modal_host.add_child(screen)
+	if reveal_host.get_child_count() > 0:
+		_sync_modal_reveal_occlusion(true)
 	if is_instance_valid(debug_panel): debug_panel.capture_focus()
+
+func show_ascension_reveal(hero_id: String, branch: String, pause_token: int, expected_generation: int = -1) -> void:
+	if expected_generation >= 0 and expected_generation != generation:
+		if is_instance_valid(run) and pause_token >= 0: run.pause.release(pause_token, "ascension-reveal")
+		return
+	if not is_instance_valid(run) or run.phase != "active":
+		if is_instance_valid(run) and pause_token >= 0: run.pause.release(pause_token, "ascension-reveal")
+		return
+	clear_ascension_reveal()
+	var hero_key := StringName(hero_id)
+	var branch_key := StringName(branch)
+	if not catalog.characters.has(hero_key) or not catalog.professions.has(branch_key):
+		if pause_token >= 0: run.pause.release(pause_token, "ascension-reveal")
+		return
+	reveal_pause_token = pause_token
+	var hero_def: CharacterDefinition = catalog.characters[hero_key]
+	var reveal := AscensionReveal.new()
+	reveal.setup(hero_def, hero_def.base_profession, catalog.professions[branch_key], run)
+	if is_instance_valid(debug_panel): reveal.host_overlay = debug_panel.overlay
+	var mounted_generation: int = generation
+	reveal.finished.connect(func(): clear_ascension_reveal(mounted_generation))
+	reveal_host.add_child(reveal)
+	_sync_modal_reveal_occlusion(true)
+	if is_instance_valid(debug_panel): debug_panel.capture_focus()
+
+func clear_ascension_reveal(expected_generation: int = -1) -> void:
+	if expected_generation >= 0 and expected_generation != generation: return
+	clear_host(reveal_host)
+	if is_instance_valid(run) and reveal_pause_token >= 0:
+		run.pause.release(reveal_pause_token, "ascension-reveal")
+	reveal_pause_token = -1
+	_sync_modal_reveal_occlusion(false)
+	if modal_host.get_child_count() > 0 and not (is_instance_valid(debug_panel) and debug_panel.overlay.visible):
+		var modal = modal_host.get_child(0)
+		if modal.has_method("update_occlusion"): modal.update_occlusion()
+		if modal.get("branch_buttons") is Dictionary and not modal.branch_buttons.is_empty():
+			modal.branch_buttons.values()[0].grab_focus()
+
+func _sync_modal_reveal_occlusion(occluded: bool) -> void:
+	var dev_open: bool = is_instance_valid(debug_panel) and debug_panel.overlay.visible
+	for child in modal_host.get_children():
+		if child.get("branch_previews") is Dictionary:
+			for visual in child.branch_previews.values():
+				if visual.has_method("set_occluded"): visual.set_occluded(occluded or dev_open)
 
 func show_event(expected_generation: int = -1) -> void:
 	if expected_generation >= 0 and expected_generation != generation: return
@@ -444,6 +498,12 @@ func show_save_error() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if is_instance_valid(loading_page): return
+	if reveal_host.get_child_count() > 0 and not (is_instance_valid(debug_panel) and debug_panel.overlay.visible):
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+			var active_reveal = reveal_host.get_child(0)
+			if active_reveal.has_method("dismiss"): active_reveal.dismiss()
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
 		if is_instance_valid(run) and run.phase == "active" and not run.pause.is_blocked():
 			var token = run.pause.acquire("summary", "abyss-summary")

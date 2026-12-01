@@ -3,12 +3,16 @@ extends RefCounted
 
 var stage: int = 0
 
-func advance(run, direction: Vector2) -> void:
+func advance(run, direction: Vector2, dash_pressed: bool = false) -> void:
 	if run.phase != "active" or run.pause.is_blocked(): return
 	var tick = run.clock.tick
 	if stage == 0:
 		run.trace.record_movement(tick, direction.limit_length(1.0))
+		if dash_pressed and run.dash != null:
+			run.dash.try_trigger(run, direction, tick)
 		PlayerController.simulate(run.hero, direction)
+		if run.dash != null:
+			run.dash.simulate(run, tick)
 		for member in run.party.slice(1): CompanionController.simulate(member, run)
 		for actor in run.enemies.duplicate(): EnemyController.simulate(actor, run, tick)
 		for shot in run.projectiles.get_children():
@@ -51,12 +55,16 @@ func advance(run, direction: Vector2) -> void:
 		PassiveExecutor.periodic(run, tick)
 		run.rescue.advance(run.hero.position, not run.hero.health.dead)
 		run.drop_rewards()
+		if run.astral_wheel != null: run.astral_wheel.simulate(run, tick)
+		var astral_mods: Dictionary = run.astral_wheel.stat_modifiers(tick) if run.astral_wheel != null else {"pickup_mult": 1.0, "xp_mult": 1.0}
+		var effective_pickup_radius: float = run.hero.stats.pickup_radius * float(astral_mods.pickup_mult)
+		var effective_xp_mult: float = float(astral_mods.xp_mult)
 		for gem in run.pickups.get_children():
-			if gem.collected: continue
-			if run.hero.position.distance_to(gem.position) <= run.hero.stats.pickup_radius:
+			if gem is AstralPickup or gem.collected: continue
+			if run.hero.position.distance_to(gem.position) <= effective_pickup_radius:
 				gem.collected = true
 				run.coins += gem.coins
-				run.progression.collect_xp(gem.pickup_id, gem.value)
+				run.progression.collect_xp(gem.pickup_id, roundi(gem.value * effective_xp_mult))
 				run.xp_collected.emit(Vector2(gem.position), gem.value)
 				gem.queue_free()
 		stage = 3
@@ -75,6 +83,7 @@ func advance(run, direction: Vector2) -> void:
 				run.followups.erase(followup)
 		AttackExecutor.try_activate(run.hero, run, tick)
 		for member in run.party.slice(1): AttackExecutor.try_activate(member, run, tick)
+		if run.active_skills != null: run.active_skills.simulate(run, tick)
 		run.cleanup_effects(tick)
 		run.clock.advance_one_tick()
 		stage = 0

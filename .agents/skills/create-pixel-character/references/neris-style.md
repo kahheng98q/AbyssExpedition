@@ -33,6 +33,17 @@ Adapt the following to the actual role and requested output, and attach the nati
 
 For an existing character redesign, provide both images and label their roles explicitly: the existing image supplies identity/equipment; Neris supplies style/proportions/pixel treatment. For exact-source pixel cleanup, retain the source's design and follow the cleanup request instead of silently redesigning it.
 
+### Diagonal (`SE` + `NE`) 8-direction expansion brief
+
+When upgrading an already-approved 4-view hero (`S/E/N/W`) to 8 directions without altering its cardinal `idle0` sprites, attach both the hero's approved `*-pixelsnapper-source.png` and `neris-style-native.png` and adapt:
+
+> Create a crisp 2D pixel-art character diagonal turnaround sheet showing EXACTLY 2 views side-by-side of the EXACT same character from the attached hero reference, strictly matching the compact stylized pixel proportions, 1–2px dark navy outer outlines, flat 2–3 tone material clusters, upper-left lighting, and muted coastal palette of the references.
+> 1. LEFT: Front-Right 3/4 diagonal view (`SE`), angled 45° toward bottom-right, preserving exact hair/headgear, cloak, armor, tunic, boots staggered slightly in 3/4 depth, and weapon hand.
+> 2. RIGHT: Back-Right 3/4 diagonal view (`NE`), angled 45° away toward top-right, showing back hair/headgear/cloak flowing with a subtle downward-curved 3/4 hem, staggered boots, and weapon protruding slightly on the right.
+> Include subtle 3/4 top-down depth cues (visible crown/shoulder top plane and gently curved bottom hems) on the exact same horizontal ground baseline and `~80–85px` apparent body height. Solid pure white (`#FFFFFF`) background ONLY; zero ground shadows, text, borders, or bright warning-orange/red.
+
+Then clean via exterior white flood-fill + Sprite Fusion Pixel Snapper locked to the hero's exact cardinal hex palette (`--palette <HEX,...>`), mirror `SE -> SW` and `NE -> NW`, and preview all 8 views (`S | SE | E | NE | N | NW | W | SW`) beside Neris plus 6-frame `SE`/`NE` walk strips before integrating.
+
 ## Visual acceptance before delivery
 
 1. Compare Neris and the candidate at their actual native pixel scale, on the same neutral backdrop, then at the same integer nearest-neighbor zoom. Label the references and candidate. Do not independently scale each character to hide a proportion mismatch.

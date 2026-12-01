@@ -84,14 +84,15 @@ func present(run) -> void:
 	offer_id += 1
 	var mode = run.hero.profession.weapon.mode
 	var capabilities = [&"melee"] if mode == "arc" else ([&"projectile", &"homing"] if mode == "homing" else [&"projectile"])
-	offer = UpgradeOfferService.sample(run.catalog.upgrades, run.progression.stacks, run.rng.stream("upgrade_offers"), capabilities)
+	var guarantee_skill: bool = run.progression.level == 2 and run.progression.equipped_skills.is_empty()
+	offer = UpgradeOfferService.sample_mixed(run.catalog.upgrades, run.catalog.active_skills, run.progression.stacks, run.progression.equipped_skills, run.rng.stream("upgrade_offers"), capabilities, RunProgression.MAX_ACTIVE_SKILLS, guarantee_skill)
 	run.trace.offers.append({"id": offer_id, "tick": run.clock.tick, "options": offer.duplicate()})
 	run.state_changed.emit()
 	run.choice_presented.emit(offer_id, offer.duplicate())
 
 func confirm(run, identity: int, id_value: StringName) -> bool:
 	if run.phase != "active" or identity != offer_id or not offer.has(id_value): return false
-	UpgradeEffects.apply(run.catalog.upgrades[id_value], run.hero, run.progression)
+	UpgradeEffects.apply_level_choice(id_value, run.hero, run.progression, run.catalog)
 	run.progression_applied.emit(&"upgrade", id_value, run.hero.actor_id)
 	run.trace.decisions.append({"tick": run.clock.tick, "offer": identity, "upgrade": id_value})
 	run.progression.pending -= 1

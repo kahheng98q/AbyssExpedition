@@ -150,7 +150,7 @@ func run() -> void:
 	profile.active = "lia"
 	profile.companions = ["aren"]
 	check(app.writer.mutate(profile, app.writer.revision(), app.writer.operation_id()), "normal companion selection saved")
-	app.mount_run(RunStartSnapshot.new(101, &"lia"))
+	app.mount_saved_run(101)
 	await settle()
 	app.run.set_physics_process(false)
 	check(app.run.party[1].definition.id == &"aren", "Aren companion in graphical run")

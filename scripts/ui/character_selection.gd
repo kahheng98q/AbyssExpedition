@@ -29,9 +29,6 @@ func _ready() -> void:
 	Style.text(preparation, "AETHERAN COAST", 13, Style.GOLD)
 	preview = Style.wrap(preparation, "", 12, Style.LIGHT)
 	preview.custom_minimum_size.y = 40
-	Style.text(preparation, "YOUR COMPANIONS", 10, Style.GOLD)
-	var followers = Style.wrap(preparation, "", 11)
-	followers.name = "CompanionSummary"
 	Style.wrap(preparation, "A fresh beginning. Find your new path in battle.", 11)
 	var advanced = action(preparation, "Expedition seed  +", func():
 		seed_edit.visible = not seed_edit.visible
@@ -46,7 +43,7 @@ func _ready() -> void:
 	preparation.add_child(seed_edit)
 	error_label = Style.text(body, "", 11, Color(1, 0.62, 0.5))
 	action(footer, "Start Expedition", request_start, true)
-	action(footer, "Manage party", func(): roster_requested.emit())
+	action(footer, "Manage heroes", func(): roster_requested.emit())
 	action(footer, "Back", func(): back_requested.emit())
 	help_button(footer)
 	select_hero(selected)
@@ -57,8 +54,6 @@ func select_hero(id_value: StringName) -> void:
 	if not hero_buttons.has(id_value): return
 	selected = id_value
 	preview.text = catalog.characters[id_value].display_name + "\n" + catalog.characters[id_value].description
-	var ids = profile.get("companions", []).filter(func(id): return id != String(selected))
-	find_child("CompanionSummary", true, false).text = ", ".join(ids).capitalize() if not ids.is_empty() else "Travelling alone"
 	for hero_id in hero_buttons:
 		hero_buttons[hero_id].add_theme_stylebox_override("normal", UITheme.panel_box("selected", 5, 5) if hero_id == selected else UITheme.panel_box("surface", 5, 5))
 

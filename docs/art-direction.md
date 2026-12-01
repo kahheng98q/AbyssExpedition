@@ -170,3 +170,28 @@ Aren沿用Neris原生像素比例：83px主体、96×96透明帧格、22种实�
 ## Power Awakens 12 种升级像素图标与卡片精修（Neris Pixel Snapper）· 2026-11-28
 
 在 Phase 1 独立 `1×/2×` Neris 比例对照与真字体卡片预览确认后，将全部 12 种局内升级图标由旧单色程序折线升级为全彩 **Neris Pixel Snapper** 暗黑奇幻像素道具图标（`assets/ui/upgrades/upgrade-icons-a/b-pixelsnapper-source.png`，官方 WASM `--colors 32` 自动网格、`0` 半透明像素；`Ember Touch` 使用暖琥珀火盆避开敌方预警红）。`tools/bake_upgrade_icons.gd` 校验原稿 SHA256 后确定性烘焙 1:1 原生 `40×40` 卡片图集（`upgrade_icons_40.png`）、保轮廓 `16×16` 战斗 HUD 构筑栏迷你图集（`upgrade_icons_16.png`）、`54×54` 八角做旧黄铜勋章（普通/聚焦态+分类色内环）及 `20×16` 斜角键帽。纯表现接入 `progression_style.gd`、`upgrade_card.gd`（顶栏分类标签框、标题分割线与动态高度数值变化胶囊）及 `build_rack.gd`（1:1 整数绘制，取代旧 `0.75×` 缩放），不改任何升级数值、概率或存档。实机 `640×360` 全部 12 张卡与战斗 HUD 截图见 `docs/validation/upgrade-icons-20261128/`；人工审美待验。
+
+## Aren 转职专属像素形象与火纹风晋阶演出（Ascension Reveal）· 2026-11-29
+
+在 Stage 1 独立 `1×/2×` Neris 与原版 Aren 比例对照预览确认后，将 Aren 的两条 `RUN Lv15` 转职分支（`Swordmaster` 金饰双剑装束与 `Abyss Swordsman` 高领暗铁符文巨剑装束）由旧武器贴片升级为两套完整 **Neris Pixel Snapper** 原生 1:1 四方向像素原稿（官方 WASM `--colors 24 --pixel-size 4`、二值 alpha、保留 Aren 蓬松棕发/面容与紧凑头身比，深渊紫严格限定于巨剑符文刃与披风底缘）。`tools/bake_aren_art.gd` 校验三份原稿 SHA256 后确定性烘焙 3 张 88 帧 `2112×384` 图集与 `32×32` 转职头像（经 `VisualSet.profession_portraits` 接入）。同步升级剑系 `PromotionPreview` 与弓/法 `BranchPreview` 直接渲染真实转职像素精灵，并在 `RevealLayer`（`layer=25`，严守受保护 `DEV / F9` `layer=100` 之下）新增火纹 GBA 风格纯表现晋阶演出 `AscensionReveal`（局域化光柱变身 + `2×` 整数转职形象与头像徽章 + 原创合成英雄/深渊双色号角音效，全程零全屏闪光/零震屏/零顿帧、支持 200ms 防误触后随时跳过）。实机 `640×360` 截图与验证日志见 `docs/validation/aren-promotion-ascension-20261129/`；人工审美、节奏与听感待验。
+
+## 全角色攻击动画与战斗特效像素升级（Attack Animation & Combat VFX）· 2026-11-29
+
+全面升级全部 7 名可玩角色与 6 条转职分支的攻击表现（敌人保持不变），严格恪守 `640×360` 整数像素、零全屏闪光/零震屏/零顿帧与语义色锁（零碰撞/伤害/冷却/随机流改动）：
+- **剑系主视角弧斩（`SwordPresentation.draw_arc` / `melee_arc.gd` / `PromotionPreview`）**：新增 `VisualSet.melee_visual_offset`（Aren `-26px` / Brann `-30px`）将弧斩锚点由脚底抬升至武器/胸口高度（地面判定不变）；以无三角化错误风险的 `draw_primitive` 渐变月牙带取代旧细线多边形，具备 `#09131e` 暗蓝外轮廓、象牙白锋刃、奇偶交替挥砍方向、首 3 帧真实射程外缘闪光与火花消散。全分支形态区分：基础海钢青弧、`Swordmaster` 金银对向双剑交叉斩与第 5 击 `360°` 双刃黄金旋风、`Abyss Swordsman` 宽幅暗铁紫纹重劈、`Echo Strike` 幽影残像弧，并内置 `Ember Touch`（暖琥珀火点，严避敌方预警红）与 `Frost Mark`（冰蓝菱晶）。
+- **11 张英雄图集 4 帧出招重构与手部光效**：升级 `tools/bake_aren_art.gd`、`bake_neris_art.gd`、`bake_roster_art.gd` 的 `col 10–13` 攻击帧（剑系蓄力下蹲→前踏纵劈+披风甩动+武器突刺→收势；弓系拉弓蓄势→放弦后坐；法系举杖聚能→前推施法），100% 保留源 PNG SHA256、`idle0` 逐像素一致、二值 alpha 与原色调板；在 `PixelActorPresentation.draw_attack_flourish` 补充武器手部剑芒/弦闪/法阵环，并将 `actor_presentation.gd` 构筑徽记抬升至武器高度。
+- **弓/法投射物、虚空领域与友方 AoE 修复**：`projectile.gd` 升级为暗描边像素羽箭/翡翠穿透弩箭/星光箭/暖琥珀火球/冰晶/虚空符文弹；`damage_zone.gd` 升级为时钟驱动旋转符文裂隙与向心引力流；`telegraph.gd` 新增友好样式 `&"starfall"`（星穹金青光柱）与 `&"ember_burst"`（暖琥珀爆环），消除友方技能复用敌方红橙预警的语义冲突。
+- **胸口命中反馈与同伴层级**：`combat_feedback.gd` 将命中火花抬升至敌人胸口（`-18px`）并升级为暗描边斜向像素斩痕、星闪与元素爆点（严守 48 条预算）；AI 同伴攻击特效采用约 `72%–74%` 柔和透明度以突出主角主视觉。实机 `640×360` 全职业 10 组截图与验证记录见 `docs/validation/attack-animation-20261129/`；人工手感与密集画面辨识待验。
+
+## 角色移动流畅度与八方向骨骼管线（Phase A + Phase B · 2026-11-29）
+
+在保持确定性物理、碰撞、判定与随机流零改动的前提下，升级全 7 名英雄（11 张图集）的移动动画与运行时朝向流畅度，并完成基础 Aren 8 方向垂直切片：
+- **色块分段像素骨骼烘焙器（`tools/pixel_rig_animator.gd`）**：将批准的 Pixel Snapper 原稿按解剖部位自动分段（完整头部、连贯胸腹、后披风、外置武器/法杖、双靴），以 6 帧全幅跨步（侧向双靴 `±5px` 剪刀步与抬膝过步、正面交替抬膝）、身体前倾弹跳、头颈 1 帧滞后随动、披风波浪拖尾与同调色板接缝修补取代旧 1–2px 切片；严格保留原稿 SHA256、`idle0` 逐像素一致、二值 alpha 与原色调板。
+- **向后兼容 8 方向契约与流畅走A（`VisualSet` / `PixelActorPresentation`）**：`VisualSet.sprite_directions` 支持 `2/4/8`（行序 `0=S, 1=E, 2=N, 3=W, 4=SE, 5=NE, 6=NW, 7=SW`，允许转职图集独立采用 4/8 向）；新增 `direction_for_8`、`±6°` 角度滞回防抖、模拟时钟步幅连贯性、走A 6 tick 短暂转向回正与中性石尘脚步微尘。
+- **Aren 8 方向对角原稿接入（Phase B）**：在独立 `1×/2×` 8 向预览确认后，将经官方 Sprite Fusion Pixel Snapper WASM（`--pixel-size 6`，锁定 Aren 22 色调色板，实测 17 色、`0` 调色板外杂色、`0` 半透明）清理的 `assets/actors/aren-diag-pixelsnapper-source.png` 接入 `tools/bake_aren_art.gd` 与 `data/characters/aren.tres`（`sprite_directions = 8`），确定性烘焙 `2112×768`（176 帧）8 向图集（`SE/NE` + 镜像 `NW/SW`），转职分支保持兼容 4 向。色块对照条、实机 `640×360` 斜向移动截图与验证记录见 `docs/validation/movement-flexibility-20261129/results.md`；人工手感待验。
+
+## 攻击武器挥动与出招表现升级（Weapon Attack Motion · 2026-11-30）
+
+在保持 1:1 原生像素、零抗锯齿、原稿调色板与零数值改动的前提下，升级全部 7 名英雄（11 张图集）攻击时的武器动态：
+- **握柄枢轴反向映射像素挥动（`tools/pixel_rig_animator.gd`）**：将 `col 10–13` 的武器由平移升级为绕手部握柄枢轴的无空洞整数旋转（剑系 `-34°` 高举蓄力 → `+62°` 横劈冲击+同调色板刀影残像 → `+86°` 低扫收势 → `+20°` 回正，Swordmaster 双剑独立交叉斩、Aren 8 向对角独立挥砍；弓系 `-14°` 拉弦 → `+20°` 放弦后坐弹跳；法系 `-16°` 举杖聚能 → `+28°` 前探直指施法，含 Sera 整杖与水晶球独立区域），严格保留源 SHA256、`idle0` 与二值 alpha。
+- **动态出招刀芒与走A打击停留（`pixel_actor_presentation.gd`）**：走A 打击窗口细调为 7 tick（3 tick 水平劈砍峰值停留），升级 `draw_attack_flourish` 为 3 段弧形剑尖疾影（剑圣双刃交叉闪弧）、拉弦回弹+双层气浪折线及随杖尖前推展开的施法符文星芒。2× 4 帧出招条与实机 `640×360` 截图见 `docs/validation/weapon-attack-20261130/results.md`；人工手感待验。

@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" path="res://assets/enemies/shellbound_husk-corrupted-sheet.png" id="5"]
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
-max_health = 70.0
-damage = 5.0
-speed = 22.0
+max_health = 90.0
+damage = 6.5
+speed = 25.0
 [sub_resource type="Resource" id="visual"]
 script = ExtResource("3")
 id = &"shellbound_husk_visual"

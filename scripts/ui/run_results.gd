@@ -15,7 +15,10 @@ func _ready() -> void:
 	label("%s  /  seed %d" % [summary.hero_name, summary.seed], 13, UITheme.LIGHT)
 	label("Active time %s    •    RUN Lv%d    •    %d kills" % [summary.time, summary.level, summary.kills])
 	if summary.has("rewards"):
-		label("Party: " + ", ".join(summary.participants.map(func(id): return String(id).capitalize())), 10, UITheme.MUTED)
+		if summary.participants.size() > 1:
+			label("Party: " + ", ".join(summary.participants.map(func(id): return String(id).capitalize())), 10, UITheme.MUTED)
+		else:
+			label("Hero: " + String(summary.hero_name), 10, UITheme.MUTED)
 		label("RUN level, upgrades and branches reset next expedition.", 10, UITheme.MUTED)
 		label("Saved: +%d recruitment tickets%s" % [summary.rewards.get("tickets", 0), " · Sera recruited!" if summary.rewards.get("sera", false) else ""], 11, UITheme.GOLD)
 		label("Collection changed. Retry starts BASE / RUN Lv1 with the same seed." if summary.get("starting_changed", false) else "Retry keeps the seed; matching starts and decisions repeat randomness.", 10, UITheme.MUTED)

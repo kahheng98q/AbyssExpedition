@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" path="res://assets/enemies/reef_broodmother-corrupted-sheet.png" id="5"]
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
-max_health = 70.0
-damage = 4.0
-speed = 20.0
+max_health = 95.0
+damage = 5.5
+speed = 23.0
 [sub_resource type="Resource" id="visual"]
 script = ExtResource("3")
 id = &"reef_broodmother_visual"

@@ -1,5 +1,6 @@
 extends SceneTree
 ## Repack the approved Pixel Snapper pixels; no repainting or resizing of the hero.
+const Rig = preload("res://tools/pixel_rig_animator.gd")
 const SOURCE = "res://assets/actors/neris-pixelsnapper-source.png"
 const SOURCE_SHA256 = "d9c6e533bb83a4204617dbad6c0eee4de5e9422b4bf83c3341a54921901e2e05"
 const CELL = Vector2i(96, 96)
@@ -14,41 +15,13 @@ func base_pose(source: Image, direction: int) -> Image:
 	return image
 
 func animate(base: Image, direction: int, state: String, frame: int) -> Image:
-	if state == "idle" and frame == 0: return base.duplicate()
-	var image = Image.create(CELL.x, CELL.y, false, Image.FORMAT_RGBA8)
-	image.fill(Color.TRANSPARENT)
-	var aim: Vector2i = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT][direction]
-	for y in range(CELL.y):
-		for x in range(CELL.x):
-			var color = base.get_pixel(x, y)
-			if color.a == 0: continue
-			var at = Vector2i(x, y)
-			match state:
-				"idle":
-					if y < 82: at.y += [0, 1, 1, 0][frame]
-					if y in range(64, 82) and x in range(30, 66): at.x += [0, 1, 0, -1][frame]
-				"move":
-					if y >= 83:
-						at.y -= ([0, 1, 2, 0, 0, 0] if x < 48 else [0, 0, 0, 0, 1, 2])[frame]
-					elif y < 76: at.y += [0, 1, 0, 0, 1, 0][frame]
-					if y in range(64, 83) and x in range(30, 66): at.x += [0, 1, 2, 0, -1, -2][frame]
-				"attack":
-					if y < 82: at += aim * [-1, -2, 3, 1][frame]
-					# Pull/release the existing bow/hand pixels instead of drawing a new bow.
-					if y in range(36, 72) and ((direction == 1 and x > 59) or (direction == 3 and x < 36)):
-						at.x -= aim.x * [0, 3, -2, 0][frame]
-				"hurt":
-					if y < 83: at -= aim * (3 if frame == 0 else 1)
-				"death":
-					if frame in [1, 2]:
-						at.x += int((94 - y) * (0.07 if frame == 1 else 0.13))
-						at.y = 94 - int((94 - y) * (0.88 if frame == 1 else 0.68))
-					elif frame >= 3:
-						at.x = 5 + 94 - y
-						at.y = 94 - int((x - ORIGINS[direction].x) * [0.75, 0.6, 0.45][frame - 3])
-			# Copy bytes, avoiding float Color round-trip changes to the approved palette.
-			if Rect2i(Vector2i.ZERO, CELL).has_point(at): image.blit_rect(base, Rect2i(x, y, 1, 1), at)
-	return image
+	var cfg := {
+		"role": "bow",
+		"head_ratio": 0.45,
+		"leg_height": 13,
+		"origin_x": ORIGINS[direction].x,
+	}
+	return Rig.animate(base, direction, state, frame, cfg)
 
 func _initialize() -> void:
 	if FileAccess.get_sha256(SOURCE) != SOURCE_SHA256:

@@ -7,13 +7,14 @@ const SKILLS = ["resolute", "fleet_step", "arcane_pulse", "guiding_light", "bast
 const WEAPONS = ["arc", "straight", "homing"]
 const ENEMIES = ["saltbound_thrall", "skittering_brinejaw", "lantern_cantor", "shellbound_husk", "reef_broodmother", "broodling"]
 const UPGRADES = ["might", "quick_hands", "reach", "echo_strike", "ironhide", "vitality", "swift_boots", "magnet", "force", "ember_touch", "frost_mark", "battle_mend"]
+const ACTIVE_SKILLS = ["runeblade_orbit", "storm_chain", "glacial_ring", "astral_meteors", "tide_glaive", "cinder_pyre"]
 const SCENES = {
 	"event_choice": "res://scenes/ui/event_choice.tscn",
 	"corruption_summary": "res://scenes/ui/corruption_summary.tscn",
 	"guild": "res://scenes/ui/guild.tscn", "recruitment": "res://scenes/ui/recruitment.tscn", "rescue_prompt": "res://scenes/ui/rescue_prompt.tscn", "rescue_zone": "res://scenes/events/rescue_zone.tscn",
 	"app": "res://scenes/app/app.tscn", "expedition": "res://scenes/world/expedition.tscn", "coast_field": "res://scenes/world/coast_field.tscn",
 	"hero": "res://scenes/actors/hero.tscn", "enemy": "res://scenes/actors/enemy.tscn", "boss": "res://scenes/actors/boss.tscn",
-	"projectile": "res://scenes/combat/projectile.tscn", "melee_arc": "res://scenes/combat/melee_arc.tscn", "telegraph": "res://scenes/combat/telegraph.tscn", "xp_gem": "res://scenes/pickups/xp_gem.tscn",
+	"projectile": "res://scenes/combat/projectile.tscn", "melee_arc": "res://scenes/combat/melee_arc.tscn", "telegraph": "res://scenes/combat/telegraph.tscn", "xp_gem": "res://scenes/pickups/xp_gem.tscn", "astral_pickup": "res://scenes/pickups/astral_pickup.tscn",
 	"main_menu": "res://scenes/ui/main_menu.tscn", "character_selection": "res://scenes/ui/character_selection.tscn", "combat_hud": "res://scenes/ui/combat_hud.tscn", "level_up": "res://scenes/ui/level_up.tscn", "pause_menu": "res://scenes/ui/pause_menu.tscn", "run_results": "res://scenes/ui/run_results.tscn",
 	"save_error": "res://scenes/ui/save_error.tscn", "damage_zone": "res://scenes/combat/damage_zone.tscn", "pull_zone": "res://scenes/combat/pull_zone.tscn", "roster": "res://scenes/ui/roster.tscn", "promotion": "res://scenes/ui/promotion.tscn"
 }
@@ -23,6 +24,7 @@ var skills: Dictionary = {}
 var weapons: Dictionary = {}
 var enemies: Dictionary = {}
 var upgrades: Dictionary = {}
+var active_skills: Dictionary = {}
 var combat_audio: CombatAudioDefinition
 var waves: WaveSchedule
 var field: FieldDefinition
@@ -30,6 +32,7 @@ var boss: BossDefinition
 var pool: GachaPoolDefinition
 var rescue: RescueDefinition
 var corruption: CorruptionDefinition
+var astral_wheel: AstralWheelDefinition
 var events: Dictionary = {}
 var errors: Array[String] = []
 var resources: Array[Resource] = []
@@ -40,7 +43,7 @@ func load_all() -> bool:
 	errors.clear()
 	resources.clear()
 	packed.clear()
-	for group in [[CHARACTERS, "characters", characters, CharacterDefinition], [PROFESSIONS, "professions", professions, ProfessionDefinition], [SKILLS, "skills", skills, SkillDefinition], [WEAPONS, "weapons", weapons, WeaponDefinition], [ENEMIES, "enemies", enemies, EnemyDefinition], [UPGRADES, "upgrades", upgrades, UpgradeDefinition]]:
+	for group in [[CHARACTERS, "characters", characters, CharacterDefinition], [PROFESSIONS, "professions", professions, ProfessionDefinition], [SKILLS, "skills", skills, SkillDefinition], [WEAPONS, "weapons", weapons, WeaponDefinition], [ENEMIES, "enemies", enemies, EnemyDefinition], [UPGRADES, "upgrades", upgrades, UpgradeDefinition], [ACTIVE_SKILLS, "active_skills", active_skills, ActiveSkillDefinition]]:
 		group[2].clear()
 		for id_value in group[0]:
 			var path = "res://data/%s/%s.tres" % [group[1], id_value]
@@ -61,7 +64,8 @@ func load_all() -> bool:
 	pool = definition("res://data/gacha/guild_pool.tres", GachaPoolDefinition)
 	rescue = definition("res://data/events/sera_rescue.tres", RescueDefinition)
 	corruption = definition("res://data/encounters/coast_corruption.tres", CorruptionDefinition)
-	resources.append_array([waves, field, boss, pool, rescue, corruption])
+	astral_wheel = definition("res://data/astral_wheel/coast_astral_wheel.tres", AstralWheelDefinition)
+	resources.append_array([waves, field, boss, pool, rescue, corruption, astral_wheel])
 	events.clear()
 	for id in ["mysterious_merchant", "forbidden_altar", "lost_adventurer"]:
 		var event = definition("res://data/events/%s.tres" % id, EventDefinition)
@@ -153,3 +157,14 @@ func validate_resource(resource: Resource, visited: Dictionary) -> void:
 
 func scene(id_value: String) -> PackedScene:
 	return packed[id_value]
+
+func level_offer_definition(id_value: StringName) -> Resource:
+	if upgrades.has(id_value): return upgrades[id_value]
+	if active_skills.has(id_value): return active_skills[id_value]
+	return null
+
+func all_level_offers() -> Dictionary:
+	var merged: Dictionary = {}
+	for key in upgrades: merged[key] = upgrades[key]
+	for key in active_skills: merged[key] = active_skills[key]
+	return merged

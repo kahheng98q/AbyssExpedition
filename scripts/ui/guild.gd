@@ -17,15 +17,14 @@ func _ready() -> void:
 	company.add_theme_constant_override("separation", 0)
 	var party = HBoxContainer.new()
 	company.add_child(party)
-	for id in [payload.active] + payload.companions:
-		var hero = catalog.characters[StringName(id)]
-		var slot = VBoxContainer.new()
-		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		party.add_child(slot)
-		slot.add_child(Card.illustration(hero, 64, 2.0))
-		var caption = Style.text(slot, hero.display_name + (" · Leader" if id == payload.active else ""), 10, Style.LIGHT)
-		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	action(company, "Heroes  /  Manage party", func(): roster_requested.emit())
+	var active_hero = catalog.characters[StringName(payload.active)]
+	var slot = VBoxContainer.new()
+	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	party.add_child(slot)
+	slot.add_child(Card.illustration(active_hero, 64, 2.0))
+	var caption = Style.text(slot, active_hero.display_name + " · Active", 10, Style.LIGHT)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	action(company, "Heroes  /  Select hero", func(): roster_requested.emit())
 	var voyage = Style.surface(upper, Color(0.09, 0.17, 0.20, 0.92))
 	var shore = TextureRect.new()
 	shore.texture = preload("res://assets/world/coast-0.png")

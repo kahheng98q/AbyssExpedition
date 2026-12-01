@@ -17,6 +17,22 @@ Offline Godot 4.5 survivor-style combat prototype with a guild hub, seven collec
 
 ## Documentation / 开发文档
 
+- 2026-12-01 混合技能与职业冲刺系统（Active Skills + Space Combat Dash）：[验证与实机截图](docs/validation/active-skills-20261201/results.md) · [技能执行器](scripts/skills/active_skill_executor.gd) · [职业冲刺](scripts/skills/dash_executor.gd) · [技能槽 HUD](scripts/ui/skill_dock_hud.gd) · [技能目录](data/active_skills/)。新增 6 种 1–5 级可选自动技能（`Runeblade Orbit` / `Storm Chain` / `Glacial Ring` / `Astral Meteors` / `Tide Glaive` / `Cinder Pyre`，5 级解锁 Mastery 质变，最多 4 槽、RUN Lv2 保底出新技能、全属性联动）与 9 套职业/转职专属 `Space` 主动冲刺（无敌帧 + 残影 + 职业爆发），配套确定性像素图标、`CombatSkillVFX`、`SkillAudio` 与 `DEV / F9` 4 项沙盒测试按钮；11 组 headless（24,821 项）与 2 组图形检查（128 项）均 0 失败，通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-12-01 局内星轮系统（Astral Wheel / 类 FF7 Crisis Core DMW）：[验证与实机截图](docs/validation/astral-wheel-20261201/results.md) · [星轮状态机](scripts/astral/astral_wheel_service.gd) · [星轮 HUD](scripts/ui/astral_wheel_hud.gd) · [数据配置](data/astral_wheel/coast_astral_wheel.tres)。局内左上新增 1:1 原生像素双层三轮（已拥有公会英雄 `32×32` 头像 + 1–7 分色数字），击杀充能自动按“左→右→中”停轮，支持金框 Modulating Phase 慢滚、7 英雄即时 Limit Break 爆发与实体 Hero Relic / Supply Orb 掉落、共鸣阶梯与腐化 ≥50 紫框 Abyssal Overdrive，并在 `DEV / F9` 战斗页提供 5 项沙盒测试按钮；14 组 headless 套件（10,101 项）与 2 组图形检查（129 项）均 0 失败，通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-12-01 海岸关卡难度上调：[验证记录](docs/validation/stage-difficulty-20261201/results.md) · [敌人数值目录](data/enemies/)。数据驱动上调全部 6 种海岸敌人血量（+9%–47%）、伤害（+7%–50%）与移速（+4%–16%），三名初始英雄自动通关探测全部胜出，14 组 headless 套件（10,192 项，含 `debug_panel`）0 失败；通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-11-30 移除同伴编队 / 强制单英雄出战：[验证与实机截图](docs/validation/solo-hero-20261130/results.md) · [英雄选择界面](scripts/ui/roster.gd) · [路由器](scripts/core/app_router.gd)。移除 `Your Heroes` 中的 `Add companion` 按钮及各界面同伴摘要，保存选角与发起/重试远征始终强制单英雄出战（兼容旧存档，保留受保护 `DEV / F9` 开发沙盒）；通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-11-30 攻击武器挥动与出招表现升级：[验证与实机截图](docs/validation/weapon-attack-20261130/results.md) · [枢轴挥剑烘焙器](tools/pixel_rig_animator.gd) · [出招刀芒与走A表现](scripts/combat/pixel_actor_presentation.gd)。全 7 名英雄 11 张图集攻击帧升级为绕握柄枢轴的无空洞像素旋转（剑系高举/横劈残像/收势、Swordmaster 双剑交叉斩、Aren 8 向对角挥砍、弓系拉弦后坐、法系高举前探施法），配套多段弧形刀尖疾影与 7 tick 走A 打击停留；通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-11-29 角色移动流畅度与 Aren 八方向像素升级（Phase A + B）：[验证与实机截图](docs/validation/movement-flexibility-20261129/results.md) · [色块骨骼烘焙器](tools/pixel_rig_animator.gd) · [8向朝向与走A表现](scripts/combat/pixel_actor_presentation.gd) · [来源记录](assets/provenance.md)。全 7 名英雄 11 张图集升级为 6 帧色块分段跨步动画，基础 Aren 完成官方 Pixel Snapper 清理的 `SE+NE` 对角原稿接入与 `2112×768`（176 帧）完整 8 向图集烘焙，配套 `±6°` 角度滞回、走A 6 tick 短转向连贯步态与中性脚步微尘；通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-11-29 全角色攻击动画与战斗特效升级：[验证与实机截图](docs/validation/attack-animation-20261129/results.md) · [剑弧渲染](scripts/combat/sword_presentation.gd) · [武器手部光效](scripts/combat/pixel_actor_presentation.gd) · [命中反馈](scripts/combat/combat_feedback.gd)。全 7 名英雄 11 张图集 4 帧出招动作重构、武器高度 1:1 暗描边像素月牙弧（覆盖转职分支/元素升级/转职预览）、像素投射物与旋转虚空裂隙、修复友方 AoE 预警语义色及胸口像素斩痕；通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
+- 2026-11-29 Aren 转职专属像素形象与火纹风晋阶演出：[验证与实机截图](docs/validation/aren-promotion-ascension-20261129/results.md) · [晋阶演出脚本](scripts/ui/ascension_reveal.gd) · [烘焙脚本](tools/bake_aren_art.gd) · [来源记录](assets/provenance.md)。Aren 剑圣/深渊剑士独立 Pixel Snapper 四向图集与 `32×32` 转职头像、转职选择页真像素预览及可跳过局域化光柱晋阶剧场（含原创英雄/深渊号角音）；通过 `Play Debug.cmd` 体验，未新导出 EXE。
+
 - 2026-11-28 Power Awakens 升级图标与卡片精修：[验证与实机截图](docs/validation/upgrade-icons-20261128/results.md) · [确定性烘焙脚本](tools/bake_upgrade_icons.gd) · [来源记录](assets/provenance.md)。12 种全彩 Neris Pixel Snapper 像素图标（`40×40` 卡片 + `16×16` HUD 构筑栏）、`54×54` 八角黄铜勋章与顶部布局精修；`Play Debug.cmd` 直接体验，未新导出 EXE。
 
 - 2026-11-27 Aren原稿重设计：[009规格](specs/009-aren-pixel-redesign/spec.md) · [任务](specs/009-aren-pixel-redesign/tasks.md) · [设计](docs/visual-design/aren.md) · [验证与实机截图](docs/validation/aren-redesign-20261127/results.md)。当前源码含原稿四向／头像／基础动作和转职武器；从 **Play Debug.cmd → Begin Expedition → Aren** 游玩。未新导出EXE。

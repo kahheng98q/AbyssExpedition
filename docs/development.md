@@ -1,5 +1,9 @@
 # Milestone 1 development
 
+## 混合主动技能与职业冲刺系统 — 2026-12-01
+
+新增数据驱动的 6 种局内可选自动技能（`data/active_skills/*.tres`、`ActiveSkillDefinition`、`ActiveSkillExecutor`）与 9 套职业/转职专属 `Space` 主动冲刺（`ProfessionDefinition.dash_policy`、`DashExecutor`），通过 `ContentCatalog.active_skills` 独立挂载以保持原 12 项升级金标目录不变；`ChoiceCoordinator` 接入混合 3 选 1（4 技能槽上限 + RUN Lv2 保底新技能 + 全属性/星轮联动）；配套 `tools/bake_skill_icons.gd` 像素图标、`CombatSkillVFX`、`SkillAudio`、`SkillDockHUD` 与 `DEV / F9` 4 项技能沙盒动作。`validate_content`（61 资源 / 28 场景 / 145 脚本）、11 组 headless 套件（24,821 断言 0 失败，含 `active_skills` 140、`debug_panel` 149）及 2 组窗口图形检查（12 + 116 断言 0 失败）全过，详见 [active-skills-20261201](validation/active-skills-20261201/results.md)；未新导出 EXE，人工手感/听感/性能待验。
+
 ## 007 任务分解 — 2026-10-26
 
 按[007设计计划](../specs/007-level-promotion-experience/plan.md)生成[68项未执行任务](../specs/007-level-promotion-experience/tasks.md)：Setup 5、Foundation 7、US1 13、US2 16、US3 15、最终验收12；12项标记可并行。包含改前源码与导出冻结、纯投影与身份保护、三故事独立测试、每阶段Godot及文档检查点、单奖励声部、真实倍速与Debug/Release探针、逐种子性能对照和五人验收。US1为首个切片；完整MVP必须覆盖三个故事。仅更新文档并完成格式、编号、标签、需求覆盖与离线链接静态检查；未捕获基线，未运行游戏、导出、性能或人工测试。原有历史证据和开放门槛保留。见[任务生成检查](validation/level-promotion-experience/task-generation-20261026.md)。

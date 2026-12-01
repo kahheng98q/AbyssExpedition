@@ -24,8 +24,15 @@ func on_applied(kind: StringName, id: StringName, actor_id: int) -> void:
 		notice = "%s  /  %s" % [actor.definition.display_name, String(id).capitalize()]
 		notice_color = ProgressionStyle.GOLD
 	else:
-		notice = "%s  /  RANK %d" % [run.catalog.upgrades[id].label, run.progression.stacks[id]]
-		notice_color = ProgressionStyle.tint(id)
+		var def = run.catalog.level_offer_definition(id)
+		var label_text: String = def.label if def != null else String(id).capitalize()
+		var rank_now: int = int(run.progression.stacks.get(id, 0))
+		if def is ActiveSkillDefinition and rank_now >= def.max_rank:
+			notice = "%s  /  MASTERY R5" % label_text
+			notice_color = ProgressionStyle.GOLD
+		else:
+			notice = "%s  /  RANK %d" % [label_text, rank_now]
+			notice_color = ProgressionStyle.tint(id)
 	queue_redraw()
 
 func _process(_delta: float) -> void:
@@ -36,16 +43,21 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if not is_instance_valid(run): return
 	var font := UITheme.body_font()
-	for i in mini(entries.size(), 12):
-		var id = entries[i]
-		var x = 12 + i * 31
+	var drawn: int = 0
+	for id in entries:
+		if run.catalog != null and run.catalog.active_skills.has(id): continue
+		if drawn >= 12: break
+		var count: int = int(run.progression.stacks.get(id, 0))
+		if count <= 0: continue
+		var x = 12 + drawn * 31
+		drawn += 1
 		var slot_tint := ProgressionStyle.tint(id)
 		draw_rect(Rect2(x, 285, 28, 22), UITheme.OUTLINE)
 		draw_rect(Rect2(x + 1, 286, 26, 20), UITheme.PANEL)
 		draw_rect(Rect2(x + 1, 286, 26, 20), Color("3d5662"), false, 1)
 		draw_rect(Rect2(x + 2, 287, 24, 1), slot_tint.darkened(0.35))
 		ProgressionStyle.draw_icon_16(self, id, Vector2(x + 3, 288), slot_tint)
-		var stack_text := str(run.progression.stacks[id])
+		var stack_text := str(count)
 		draw_string(font, Vector2(x + 21, 304), stack_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UITheme.OUTLINE)
 		draw_string(font, Vector2(x + 20, 303), stack_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, ProgressionStyle.TEXT)
 	var age: int = run.clock.tick - born

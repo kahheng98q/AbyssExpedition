@@ -22,6 +22,15 @@ const ACTIONS = [
 	["remove_companion", "Remove selected companion", "Combat", "_remove_companion", true],
 	["heal_companions", "Heal living companions", "Combat", "_heal_companions", true],
 	["companion_ai", "Toggle selected companion AI", "Combat", "_companion_ai", true],
+	["wheel_spin", "Astral: Force Spin", "Combat", "_wheel_spin", true],
+	["wheel_limit", "Astral: Force Limit Break", "Combat", "_wheel_limit", true],
+	["wheel_jackpot", "Astral: Force 777 Jackpot", "Combat", "_wheel_jackpot", true],
+	["wheel_relic", "Astral: Spawn Hero Relic", "Combat", "_wheel_relic", true],
+	["wheel_abyssal", "Astral: Trigger Abyssal Spin", "Combat", "_wheel_abyssal", true],
+	["skill_grant_next", "Skills: Grant / Rank Up Next", "Combat", "_skill_grant_next", true],
+	["skill_grant_four", "Skills: Equip 4 Core Skills", "Combat", "_skill_grant_four", true],
+	["skill_max_equipped", "Skills: Max Equipped (R5 Mastery)", "Combat", "_skill_max_equipped", true],
+	["dash_reset", "Dash: Reset Space Cooldown", "Combat", "_dash_reset", true],
 	["materials", "Prepare RUN Lv15 (legacy materials)", "Progression", "_materials", true],
 	["eligibility", "Reach RUN Lv15 eligibility", "Progression", "_eligibility", true],
 	["test_branch", "Test branch / this run only", "Progression", "_test_branch", true],
@@ -193,8 +202,12 @@ func _cooldowns(args: Dictionary) -> Dictionary:
 	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
 	var actor = actor_for(character_id(args))
 	if actor == null or actor.health.dead: return result(false, "Selected character is not living in this party.")
-	actor.next_ready = current_run().clock.tick
-	return result(true, "Attack cooldown reset; activation counters are preserved.")
+	var run = current_run()
+	actor.next_ready = run.clock.tick
+	if actor.is_hero:
+		if run.dash != null: run.dash.reset_cooldown(run.clock.tick)
+		if run.active_skills != null: run.active_skills.reset_cooldowns(run.clock.tick)
+	return result(true, "Attack, skill & dash cooldowns reset; activation counters are preserved.")
 
 func _invincible(_args: Dictionary) -> Dictionary:
 	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
@@ -408,6 +421,106 @@ func _end_sandbox(_args: Dictionary) -> Dictionary:
 	clone_prepared = false
 	app.show_menu()
 	return result(true, "Sandbox ended. Normal profile restored without debug progress.")
+
+func _wheel_spin(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.astral_wheel == null: return result(false, "Requires an active expedition.")
+	run.astral_wheel.force_spin(run)
+	return result(true, "Astral Wheel spin triggered (resume to watch reels lock).")
+
+func _wheel_limit(args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.astral_wheel == null: return result(false, "Requires an active expedition.")
+	var hero_id := StringName(args.get("character_id", String(run.snapshot.hero_id)))
+	run.astral_wheel.force_limit_break(run, hero_id)
+	return result(true, "Astral Wheel Limit Break queued for %s." % String(hero_id).capitalize())
+
+func _wheel_jackpot(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.astral_wheel == null: return result(false, "Requires an active expedition.")
+	run.astral_wheel.force_jackpot(run)
+	return result(true, "Astral Wheel 777 Jackpot queued.")
+
+func _wheel_relic(args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.astral_wheel == null: return result(false, "Requires an active expedition.")
+	var hero_id := StringName(args.get("character_id", String(run.snapshot.hero_id)))
+	var pickup = run.astral_wheel.spawn_hero_relic(run, hero_id)
+	if pickup == null: return result(false, "Could not spawn Hero Relic.")
+	return result(true, "Spawned %s beside hero." % pickup.title)
+
+func _wheel_abyssal(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.astral_wheel == null: return result(false, "Requires an active expedition.")
+	run.astral_wheel.force_abyssal_spin(run)
+	return result(true, "Astral Wheel Abyssal Overdrive spin triggered.")
+
+func _skill_grant_next(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.active_skills == null: return result(false, "Requires an active expedition.")
+	var target_id: StringName = &""
+	if run.progression.can_equip_new_skill():
+		for skill_name in ContentCatalog.ACTIVE_SKILLS:
+			var sid := StringName(skill_name)
+			if not run.progression.has_skill(sid):
+				target_id = sid
+				break
+	if target_id == &"":
+		for sid in run.progression.equipped_skills:
+			var def: ActiveSkillDefinition = run.catalog.active_skills[sid]
+			if run.progression.skill_rank(sid) < def.max_rank:
+				target_id = sid
+				break
+	if target_id == &"":
+		return result(true, "All 4 equipped skills are already at Rank 5 Mastery.")
+	UpgradeEffects.apply_level_choice(target_id, run.hero, run.progression, run.catalog)
+	run.progression_applied.emit(&"upgrade", target_id, run.hero.actor_id)
+	run.state_changed.emit()
+	var def: ActiveSkillDefinition = run.catalog.active_skills[target_id]
+	return result(true, "%s raised to Rank %d / %d." % [def.label, run.progression.skill_rank(target_id), def.max_rank])
+
+func _skill_grant_four(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.active_skills == null: return result(false, "Requires an active expedition.")
+	var added := 0
+	for skill_name in ["runeblade_orbit", "storm_chain", "glacial_ring", "astral_meteors"]:
+		var sid := StringName(skill_name)
+		if not run.progression.has_skill(sid) and run.progression.can_equip_new_skill():
+			UpgradeEffects.apply_level_choice(sid, run.hero, run.progression, run.catalog)
+			run.progression_applied.emit(&"upgrade", sid, run.hero.actor_id)
+			added += 1
+	run.state_changed.emit()
+	return result(true, "Equipped %d skills (now %d / %d slots)." % [added, run.progression.equipped_skills.size(), RunProgression.MAX_ACTIVE_SKILLS])
+
+func _skill_max_equipped(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.active_skills == null: return result(false, "Requires an active expedition.")
+	if run.progression.equipped_skills.is_empty():
+		_skill_grant_four({})
+	for sid in run.progression.equipped_skills:
+		var def: ActiveSkillDefinition = run.catalog.active_skills[sid]
+		while run.progression.skill_rank(sid) < def.max_rank:
+			UpgradeEffects.apply_level_choice(sid, run.hero, run.progression, run.catalog)
+		run.progression_applied.emit(&"upgrade", sid, run.hero.actor_id)
+	run.active_skills.reset_cooldowns(run.clock.tick)
+	run.state_changed.emit()
+	return result(true, "Raised %d equipped skills to Rank 5 Mastery." % run.progression.equipped_skills.size())
+
+func _dash_reset(_args: Dictionary) -> Dictionary:
+	if not OS.has_feature("debug") or not active: return result(false, "Developer action disabled.")
+	var run = current_run()
+	if run == null or run.dash == null: return result(false, "Requires an active expedition.")
+	run.dash.reset_cooldown(run.clock.tick)
+	run.state_changed.emit()
+	return result(true, "Space Combat Dash cooldown reset.")
 
 func on_run_exit() -> void:
 	if not OS.has_feature("debug"): return

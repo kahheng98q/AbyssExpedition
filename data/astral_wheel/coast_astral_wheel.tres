@@ -1,0 +1,182 @@
+[gd_resource type="Resource" script_class="AstralWheelDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/astral_wheel_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"coast_astral_wheel"
+charge_cost = 100.0
+charge_per_kill = 10.0
+combat_trickle_per_tick = 0.1
+momentum_per_kill = 4.5
+momentum_per_hurt = 8.0
+momentum_decay_delay_ticks = 300
+momentum_decay_per_tick = 0.05
+high_threshold = 30.0
+surging_threshold = 70.0
+spin_ticks = 42
+lock_ticks = 24
+modulating_ticks = 66
+resolve_ticks = 60
+cooldown_ticks = 30
+abyssal_corruption_min = 50
+abyssal_corruption_high = 80
+abyssal_chance_min = 0.25
+abyssal_chance_high = 0.45
+abyssal_speed_scale = 0.75
+abyssal_power_multiplier = 1.35
+modulating_odds = {
+"calm": 0.16,
+"high": 0.24,
+"surging": 0.34
+}
+limit_conversion_odds = {
+"calm": 0.28,
+"high": 0.36,
+"surging": 0.45
+}
+triple_number_chance = 0.24
+lucky_seven_chance = 0.28
+number_buffs = Array[Dictionary]([{
+"color_hex": "c6a6e8",
+"damage_mult": 1.25,
+"digit": 1,
+"duration_ticks": 600,
+"id": "void_surge",
+"shockwave_radius": 96.0,
+"shockwave_scale": 2.2,
+"title": "VOID SURGE"
+}, {
+"color_hex": "75c4b8",
+"digit": 2,
+"duration_ticks": 960,
+"id": "tide_reach",
+"pickup_mult": 2.0,
+"reach_mult": 1.3,
+"title": "TIDE REACH"
+}, {
+"color_hex": "c4d5de",
+"digit": 3,
+"duration_ticks": 840,
+"id": "iron_aegis",
+"incoming_mult": 0.65,
+"knockback_mult": 1.5,
+"title": "IRON AEGIS"
+}, {
+"color_hex": "7ed4e6",
+"digit": 4,
+"duration_ticks": 840,
+"frequency_mult": 1.35,
+"id": "tempest_haste",
+"speed_mult": 1.15,
+"title": "TEMPEST HASTE"
+}, {
+"color_hex": "e5b96b",
+"damage_mult": 1.4,
+"digit": 5,
+"duration_ticks": 840,
+"id": "valiant_might",
+"title": "VALIANT MIGHT"
+}, {
+"color_hex": "a9e8d2",
+"digit": 6,
+"duration_ticks": 600,
+"heal_fraction": 0.3,
+"id": "sanctuary_mend",
+"regen_per_sec": 0.02,
+"title": "SANCTUARY MEND"
+}, {
+"color_hex": "f3dc9e",
+"damage_mult": 1.5,
+"digit": 7,
+"duration_ticks": 600,
+"drop_magnet": true,
+"id": "astral_jackpot",
+"invincible": true,
+"title": "INVINCIBLE"
+}])
+hero_entries = Array[Dictionary]([{
+"accent_hex": "f3dc9e",
+"hero_id": "aren",
+"limit_kind": "radiant_cross",
+"limit_radius": 110.0,
+"limit_scale": 3.2,
+"limit_title": "RADIANT CROSS",
+"relic_amount": 0.15,
+"relic_id": "vanguard_crest",
+"relic_name": "Vanguard Crest",
+"relic_stat": "damage_pct",
+"relic_summary": "+15% DMG"
+}, {
+"accent_hex": "a9e8d2",
+"hero_id": "lia",
+"limit_kind": "gale_volley",
+"limit_radius": 220.0,
+"limit_scale": 2.4,
+"limit_title": "GALE VOLLEY",
+"relic_amount": 0.12,
+"relic_id": "windrunner_fletching",
+"relic_name": "Windrunner Fletching",
+"relic_stat": "speed_freq_pct",
+"relic_summary": "+12% SPD/ATK"
+}, {
+"accent_hex": "a7ccee",
+"hero_id": "milo",
+"limit_kind": "starfall_convergence",
+"limit_radius": 180.0,
+"limit_scale": 2.8,
+"limit_title": "STARFALL",
+"relic_amount": 0.18,
+"relic_id": "arcanist_focus",
+"relic_name": "Arcanist Focus",
+"relic_stat": "frequency_pct",
+"relic_summary": "+18% ATK SPD"
+}, {
+"accent_hex": "a9e8d2",
+"hero_id": "sera",
+"limit_kind": "sanctuary_choir",
+"limit_radius": 115.0,
+"limit_scale": 2.0,
+"limit_title": "SANCTUARY CHOIR",
+"relic_amount": 0.04,
+"relic_id": "saints_chalice",
+"relic_name": "Saint's Chalice",
+"relic_stat": "periodic_heal",
+"relic_summary": "HEAL 4%/12s"
+}, {
+"accent_hex": "e5b96b",
+"hero_id": "brann",
+"limit_kind": "sundering_cleave",
+"limit_radius": 130.0,
+"limit_scale": 4.0,
+"limit_title": "SUNDERING CLEAVE",
+"relic_amount": 0.15,
+"relic_id": "bastion_seal",
+"relic_name": "Bastion Seal",
+"relic_stat": "guard",
+"relic_summary": "+4 DEF -15% HIT"
+}, {
+"accent_hex": "7ed4e6",
+"hero_id": "nyra",
+"limit_kind": "glacial_shatter",
+"limit_radius": 125.0,
+"limit_scale": 2.6,
+"limit_title": "GLACIAL SHATTER",
+"relic_amount": 0.2,
+"relic_id": "rime_sigil",
+"relic_name": "Rime Sigil",
+"relic_stat": "reach_frost",
+"relic_summary": "+20% REACH +FROST"
+}, {
+"accent_hex": "75c4b8",
+"hero_id": "neris",
+"limit_kind": "tide_lantern_barrage",
+"limit_radius": 230.0,
+"limit_scale": 2.2,
+"limit_title": "TIDE BARRAGE",
+"relic_amount": 0.45,
+"relic_id": "tide_lantern",
+"relic_name": "Tide Lantern",
+"relic_stat": "pickup_xp",
+"relic_summary": "+45% MAG +15% XP"
+}])

@@ -2,6 +2,7 @@ extends Node2D
 
 const PixelPresentation = preload("res://scripts/combat/pixel_actor_presentation.gd")
 var sprite_direction: int = 0
+var motion_state: Dictionary = {"last_tick": -1, "walk_ticks": 0, "last_move_col": -1, "dust": []} # presentation only
 var hp_trail: float = -1.0 # presentation only
 var hp_trail_tick: int = -1
 
@@ -27,7 +28,7 @@ func _draw() -> void:
 	var tick = actor.run.clock.tick
 	if actor.is_hero and actor.visual().sprite_sheet != null:
 		position = actor.position.round() - actor.position
-		sprite_direction = PixelPresentation.draw_actor(self, actor, tick, sprite_direction)
+		sprite_direction = PixelPresentation.draw_actor(self, actor, tick, sprite_direction, motion_state)
 		draw_build_signature(actor, tick)
 		return
 	if not actor.is_hero and actor.visual().sprite_sheet != null:
@@ -254,20 +255,27 @@ func draw_hero(actor, shape: String, color: Color, tick: int, moving: bool) -> v
 	draw_set_transform(Vector2.ZERO)
 
 func draw_build_signature(actor, tick: int) -> void:
-	# Fixed hero-only strokes at real attack time; no particles per enemy/hit.
+	# Fixed hero-only 1:1 pixel signatures at weapon height on real attacks; no particles per enemy/hit.
 	if not actor.is_hero or actor.health.dead or tick >= actor.attack_until or not actor.run is Node: return
 	var growth = actor.run.progression
-	var point: Vector2 = (actor.aim * 19).round()
-	var side: Vector2 = actor.aim.orthogonal()
+	var age: int = tick - (actor.attack_until - 12)
+	var alpha: float = clampf((12.0 - age) / 10.0, 0.25, 1.0) * (0.72 if actor.is_companion else 1.0)
+	var visual: VisualSet = actor.visual()
+	var v_off: Vector2 = visual.melee_visual_offset if visual.melee_visual_offset != Vector2.ZERO else visual.projectile_visual_offset
+	var aim: Vector2 = actor.aim.normalized() if actor.aim.length_squared() > 0.01 else Vector2.RIGHT
+	var point: Vector2 = (v_off + aim * 19.0).round()
+	var side: Vector2 = aim.orthogonal()
+	var ink := Color("09131e", alpha * 0.9)
 	if growth.has(&"ember_touch"):
-		var at = (point + side * 6).round()
-		draw_line(at-Vector2(0,3),at+Vector2(0,3),Color("efb990"),2)
-		draw_line(at-Vector2(2,0),at+Vector2(2,0),Color("efb990"),1)
+		var at: Vector2 = (point + side * 7.0 + Vector2(0, -age * 0.25)).round()
+		PixelPresentation._draw_pixel_diamond(self, at, 2, Color("f2b97e", alpha), ink)
+		draw_rect(Rect2(at.x, at.y - 1, 1, 2), Color("fff1cc", alpha))
 	if growth.has(&"frost_mark"):
-		var at = (point - side * 6).round()
-		draw_line(at-Vector2(3,3),at+Vector2(3,3),Color("8fcce9"),1)
-		draw_line(at-Vector2(3,-3),at+Vector2(3,-3),Color("8fcce9"),1)
+		var at: Vector2 = (point - side * 7.0).round()
+		PixelPresentation._draw_pixel_star(self, at, Color("8fd8f5", alpha), ink)
 	if growth.has(&"echo_strike"):
-		for offset in [-4,4]:
-			var at = (-actor.aim*16+side*offset).round()
-			draw_line(at,(at-actor.aim*5).round(),Color("baa4e3"),1)
+		for offset in [-5, 5]:
+			var at: Vector2 = (v_off - aim * (14.0 + age * 0.4) + side * offset).round()
+			var tail: Vector2 = (at - aim * 5.0).round()
+			draw_line(at, tail, ink, 3.0)
+			draw_line(at, tail, Color("c4b0f0", alpha * 0.9), 1.0)

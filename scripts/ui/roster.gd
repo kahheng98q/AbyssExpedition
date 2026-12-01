@@ -13,13 +13,13 @@ var error_label: Label
 
 func _ready() -> void:
 	active = payload.active
-	companions = payload.companions.duplicate()
+	companions = []
 	inspected = active
 	rebuild()
 
 func rebuild(focus_name: String = "") -> void:
 	clear_page()
-	build_page("Guild Chronicle" if collection_mode else "Your Company", "Choose a hero to discover their story", "%d / %d heroes" % [payload.owned.size(), ContentCatalog.CHARACTERS.size()])
+	build_page("Guild Chronicle" if collection_mode else "Your Heroes", "Choose a hero to discover their story", "%d / %d heroes" % [payload.owned.size(), ContentCatalog.CHARACTERS.size()])
 	var row = HBoxContainer.new()
 	body.add_child(row)
 	var grid = GridContainer.new()
@@ -27,7 +27,7 @@ func rebuild(focus_name: String = "") -> void:
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(grid)
 	for id in ContentCatalog.CHARACTERS:
-		var badge = "LEADER" if active == id else ("COMPANION" if companions.has(id) else "")
+		var badge = "ACTIVE" if active == id else ""
 		hero_card(grid, catalog.characters[StringName(id)], payload.owned.has(id), badge, inspected == id, func(): inspected = id; rebuild("Hero_" + id))
 	var detail = Style.surface(row)
 	detail.get_parent().custom_minimum_size.x = 274
@@ -38,25 +38,19 @@ func rebuild(focus_name: String = "") -> void:
 	Style.text(detail, "HP %d     ATK %d     SPEED %d" % [stats.max_health, stats.damage, stats.speed], 11, Style.TEAL)
 	action(detail, "Hero details", func(): show_hero(hero, payload.owned.has(inspected)))
 	if payload.owned.has(inspected):
-		var leader = action(detail, "Leading the party" if active == inspected else "Make leader", func():
+		var leader = action(detail, "Selected hero" if active == inspected else "Select hero", func():
 			active = inspected
-			companions.erase(inspected)
+			companions = []
 			rebuild("Hero_" + inspected))
 		leader.disabled = active == inspected
-		var follower = action(detail, "Remove companion" if companions.has(inspected) else "Add companion", func():
-			if companions.has(inspected): companions.erase(inspected)
-			elif companions.size() < 2: companions.append(inspected)
-			rebuild("Hero_" + inspected))
-		follower.disabled = active == inspected or (companions.size() >= 2 and not companions.has(inspected))
-		follower.tooltip_text = "Choose up to two companions. Remove one before adding another."
 		action(detail, "Preview paths", func(): promotion_requested.emit(inspected))
 	else:
 		Style.wrap(detail, "Not yet recruited", 12, Style.MUTED)
-	error_label = Style.text(body, "Leader: %s   ·   Companions: %s" % [active.capitalize(), ", ".join(companions).capitalize() if not companions.is_empty() else "None"], 10, Style.TEAL)
-	var save = action(footer, "Save party & prepare", func():
-		var why = ProfileValidator.party(payload, active, companions)
+	error_label = Style.text(body, "Active hero: %s" % active.capitalize(), 10, Style.TEAL)
+	var save = action(footer, "Save hero & prepare", func():
+		var why = ProfileValidator.party(payload, active, [])
 		if why != "": error_label.text = why
-		else: confirmed.emit(active, companions), true)
+		else: confirmed.emit(active, []), true)
 	action(footer, "Cancel", func(): back_requested.emit())
 	help_button(footer)
 	if focus_name.is_empty(): save.grab_focus()

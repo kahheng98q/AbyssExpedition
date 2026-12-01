@@ -26,6 +26,8 @@ var health_trail: ProgressBar
 var trail_value: float = -1
 var previous_tick: int = -1
 var build_rack: Control
+var astral_hud: Control
+var skill_dock: Control
 var hp_panel_style: StyleBoxTexture
 var last_hero_hurt_until: int = -1
 var hurt_pulse_until: int = -1
@@ -59,7 +61,7 @@ func _ready() -> void:
 	party_label = label_at(Vector2(12, 310), 10, MINT)
 	rescue_label = label_at(Vector2(100, 263), 11, GOLD, 440)
 	var help = label_at(Vector2(12, 338), 10, MUTED)
-	help.text = "WASD move   /   Auto attack   /   Esc pause"
+	help.text = "WASD move   /   Space dash   /   Auto skills   /   Esc pause"
 	boss_label = label_at(Vector2(170, 58), 16, Color("f4baac"), 300)
 	UITheme.style_title(boss_label, 16, Color("f4baac"))
 	boss_bar = bar(Vector2(200, 80), Vector2(240, 8), Color("c76b79"))
@@ -76,6 +78,10 @@ func _ready() -> void:
 	add_child(promotion_button)
 	build_rack = preload("res://scripts/ui/build_rack.gd").new()
 	add_child(build_rack)
+	astral_hud = preload("res://scripts/ui/astral_wheel_hud.gd").new()
+	add_child(astral_hud)
+	skill_dock = preload("res://scripts/ui/skill_dock_hud.gd").new()
+	add_child(skill_dock)
 
 func panel(rect: Rect2) -> StyleBoxTexture:
 	var box = Panel.new()
@@ -114,6 +120,8 @@ func bind_run(expedition) -> void:
 	last_hero_hurt_until = -1
 	hurt_pulse_until = -1
 	build_rack.bind_run(run)
+	astral_hud.bind_run(run)
+	skill_dock.bind_run(run)
 	run.state_changed.connect(refresh)
 	refresh()
 

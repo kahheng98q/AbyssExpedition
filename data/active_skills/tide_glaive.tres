@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ActiveSkillDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/active_skill_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"tide_glaive"
+label = "Tide Glaive"
+short_tag = "GLAIVE"
+description = "Hurls spinning piercing glaives outward that carve back to you."
+accent_hex = "75d6cb"
+max_rank = 5
+behavior_kind = &"glaive"
+damage_scales = PackedFloat32Array(0.50, 0.60, 0.70, 0.78, 0.88)
+cooldown_ticks = PackedInt32Array(168, 152, 136, 120, 108)
+counts = PackedInt32Array(1, 2, 2, 3, 4)
+radii = PackedFloat32Array(118.0, 126.0, 134.0, 144.0, 156.0)
+duration_ticks = 36
+count_label = "Glaives"
+mastery_title = "Riptide Saw"
+mastery_description = "Glaives hover and multi-shred at apex for 0.6s before returning."
