@@ -173,7 +173,8 @@ func _draw() -> void:
 		var col := PixelPresentation.frame_for(state, tick, age)
 		var body_rect := PixelPresentation.sprite_rect(cell)
 		draw_rect(Rect2(-9, 10, 18, 3), Color("09131e"))
-		draw_texture_rect_region(PixelPresentation.sheet_for(visual, branch_id), body_rect, Rect2(Vector2(col * cell.x, 1 * cell.y), Vector2(cell)), Color.WHITE)
+		var right_row: int = PixelPresentation.right_row_for(visual)
+		draw_texture_rect_region(PixelPresentation.sheet_for(visual, branch_id), body_rect, Rect2(Vector2(col * cell.x, right_row * cell.y), Vector2(cell)), Color.WHITE)
 		PixelPresentation.draw_branch_signature(self, branch_id, tick, body_rect, visual.sprite_top_padding)
 	else:
 		SwordPresentation.draw_pose(self, {"identity": configuration.identity, "state": &"attack" if attacking else &"idle", "aim": Vector2.RIGHT, "active_tick": tick, "attack_age": tick - last_attack_tick, "moving": false, "palette": configuration.palette, "is_companion": false, "owner_marker": true})

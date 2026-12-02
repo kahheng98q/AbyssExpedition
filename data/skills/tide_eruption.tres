@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/characters/skill_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"tide_eruption"
+trigger_kind = "periodic"
+period_ticks = 420
+effect_kind = &"periodic_tide_eruption"
+magnitude = 1.4
+radius = 52.0
+target_policy = "nearest_enemy"

@@ -25,6 +25,13 @@ static func configure_progression(actor, member: Dictionary) -> void:
 
 static func progression_stats(definition: CharacterDefinition, profession: ProfessionDefinition, _level: int = 1) -> StatBlock:
 	var stats: StatBlock = profession.starting_stats.duplicate(true)
+	if definition != null and not definition.stat_adjustments.is_empty():
+		var adj: Dictionary = definition.stat_adjustments
+		if adj.has("max_health_mult"): stats.max_health = roundf(stats.max_health * float(adj["max_health_mult"]))
+		if adj.has("damage_mult"): stats.damage = roundf(stats.damage * float(adj["damage_mult"]))
+		if adj.has("speed_mult"): stats.speed = roundf(stats.speed * float(adj["speed_mult"]))
+		if adj.has("frequency_mult"): stats.frequency = snappedf(stats.frequency * float(adj["frequency_mult"]), 0.01)
+		if adj.has("reach_mult"): stats.reach = roundf(stats.reach * float(adj["reach_mult"]))
 	PassiveExecutor.starting({"stats": stats, "passive": definition.passive})
 	return stats
 

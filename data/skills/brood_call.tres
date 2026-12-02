@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/characters/skill_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"brood_call"
+trigger_kind = "periodic"
+period_ticks = 360
+effect_kind = &"periodic_brood_swarm"
+magnitude = 0.85
+radius = 240.0
+target_policy = "nearest_enemies"

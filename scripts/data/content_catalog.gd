@@ -1,9 +1,11 @@
 class_name ContentCatalog
 extends Node
 
-const CHARACTERS = ["aren", "lia", "milo", "sera", "brann", "nyra", "neris"]
+const HERO_CHARACTERS = ["aren", "lia", "milo", "sera", "brann", "nyra", "neris"]
+const ENEMY_CHARACTERS = ["saltbound_thrall", "skittering_brinejaw", "lantern_cantor", "shellbound_husk", "reef_broodmother", "broodling", "tidebound_hierophant"]
+const CHARACTERS = ["aren", "lia", "milo", "sera", "brann", "nyra", "neris", "saltbound_thrall", "skittering_brinejaw", "lantern_cantor", "shellbound_husk", "reef_broodmother", "broodling", "tidebound_hierophant"]
 const PROFESSIONS = ["swordsman", "archer", "mage", "swordmaster", "abyss_swordsman", "sharpshooter", "star_hunter", "elemental_sage", "void_caster"]
-const SKILLS = ["resolute", "fleet_step", "arcane_pulse", "guiding_light", "bastion", "far_sight", "tide_stride"]
+const SKILLS = ["resolute", "fleet_step", "arcane_pulse", "guiding_light", "bastion", "far_sight", "tide_stride", "brine_frenzy", "lunge_snap", "lantern_hex", "carapace_plate", "brood_call", "swarm_reflex", "tide_eruption"]
 const WEAPONS = ["arc", "straight", "homing"]
 const ENEMIES = ["saltbound_thrall", "skittering_brinejaw", "lantern_cantor", "shellbound_husk", "reef_broodmother", "broodling"]
 const UPGRADES = ["might", "quick_hands", "reach", "echo_strike", "ironhide", "vitality", "swift_boots", "magnet", "force", "ember_touch", "frost_mark", "battle_mend"]
@@ -102,6 +104,8 @@ func load_all() -> bool:
 		if characters[id].passive == null or String(characters[id].passive.id) != ProfileData.PASSIVES[String(id)]: errors.append("incorrect character passive: " + String(id))
 		var route = "starter" if String(id) in ProfileData.STARTERS + ProfileData.BONUS_STARTERS else ("story" if id == &"sera" else "draw-exchange")
 		if characters[id].acquisition_route != route or String(characters[id].base_profession.id) != ProfileData.BASES[String(id)]: errors.append("incorrect acquisition/base: " + String(id))
+		var expected_faction: StringName = &"abyss" if String(id) in ENEMY_CHARACTERS else &"hero"
+		if characters[id].faction != expected_faction: errors.append("incorrect character faction: " + String(id))
 	var paths: Array[String] = []
 	for resource in resources:
 		if resource != null: paths.append(resource.resource_path)

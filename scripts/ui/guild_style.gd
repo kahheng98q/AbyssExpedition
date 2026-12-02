@@ -62,9 +62,11 @@ static func surface(parent: Node, _fill: Color = PANEL) -> VBoxContainer:
 	return content
 
 static func role(hero: CharacterDefinition) -> String:
-	return {"swordsman": "SWORD", "archer": "BOW", "mage": "ARCANE"}.get(String(hero.base_profession.id), "HERO")
+	var base: String = {"swordsman": "SWORD", "archer": "BOW", "mage": "ARCANE"}.get(String(hero.base_profession.id), "HERO")
+	return ("ABYSS · " + base) if hero.faction == &"abyss" else base
 
 static func route(hero: CharacterDefinition) -> String:
+	if hero.faction == &"abyss": return "Awakened Abyss unit · playable immediately"
 	match hero.acquisition_route:
 		"starter": return "Founding member"
 		"story": return "Rescue on the coast · stay in the circle for 30 seconds"
@@ -72,11 +74,16 @@ static func route(hero: CharacterDefinition) -> String:
 
 static func passive_text(hero: CharacterDefinition) -> String:
 	var skill = hero.passive
+	var label: String = String(skill.id).replace("_", " ").capitalize()
 	match String(skill.effect_kind):
-		"incoming_reduction": return "%s · Take %.0f%% less damage" % [String(skill.id).capitalize(), skill.magnitude * 100]
-		"starting_speed": return "%s · Move %.0f%% faster" % [String(skill.id).capitalize(), skill.magnitude * 100]
-		"starting_reach": return "%s · %.0f%% more reach" % [String(skill.id).capitalize(), skill.magnitude * 100]
-		"fifth_damage": return "%s · Every fifth attack deals %.0f%% more damage" % [String(skill.id).capitalize(), skill.magnitude * 100]
-		"party_heal": return "%s · Every %ds, restore %.0f%% health" % [String(skill.id).capitalize(), skill.period_ticks / 60, skill.magnitude * 100]
-		"interval_guard": return "%s · Every %ds, guard against %.0f%% of the next hit" % [String(skill.id).capitalize(), skill.period_ticks / 60, skill.magnitude * 100]
-	return String(skill.id).capitalize() + " · " + String(skill.effect_kind).replace("_", " ") + " · " + str(skill.magnitude)
+		"incoming_reduction": return "%s · Take %.0f%% less damage" % [label, skill.magnitude * 100]
+		"starting_speed": return "%s · Move %.0f%% faster" % [label, skill.magnitude * 100]
+		"starting_frequency": return "%s · Attack %.0f%% faster" % [label, skill.magnitude * 100]
+		"starting_reach": return "%s · %.0f%% more reach" % [label, skill.magnitude * 100]
+		"fifth_damage": return "%s · Every %d%s attack deals %.0f%% more damage" % [label, skill.activation_interval, "th" if skill.activation_interval != 3 else "rd", skill.magnitude * 100]
+		"ember_strikes": return "%s · Every %d%s shot deals +%.0f%% damage and inflicts Burn" % [label, skill.activation_interval, "rd" if skill.activation_interval == 3 else "th", skill.magnitude * 100]
+		"party_heal": return "%s · Every %ds, restore %.0f%% health" % [label, skill.period_ticks / 60, skill.magnitude * 100]
+		"interval_guard": return "%s · Every %ds, guard against %.0f%% of the next hit" % [label, skill.period_ticks / 60, skill.magnitude * 100]
+		"periodic_brood_swarm": return "%s · Every %ds, launch 3 homing brood-bolts (%.0f%% ATK)" % [label, skill.period_ticks / 60, skill.magnitude * 100]
+		"periodic_tide_eruption": return "%s · Every %ds, call a Tide Eruption (%.0f%% ATK AoE)" % [label, skill.period_ticks / 60, skill.magnitude * 100]
+	return label + " · " + String(skill.effect_kind).replace("_", " ") + " · " + str(skill.magnitude)

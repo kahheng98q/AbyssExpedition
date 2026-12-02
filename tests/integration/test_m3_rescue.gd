@@ -64,7 +64,7 @@ func run(t) -> void:
 		var settled = PermanentProgression.settle(ProfileData.fresh(), summary)
 		t.check(settled.owned.has("sera") and settled.owned.sera == {"character_id": "sera"} and settled.tickets == 0, "rescue retained through later defeat; level-one Sera")
 		var abandoned = PermanentProgression.settle(ProfileData.fresh(), RunSummary.freeze(run, "abandonment"))
-		t.check(abandoned.owned.size() == 4 and abandoned.tickets == 0, "abandon drops rescue reward")
+		t.check(abandoned.owned.size() == ProfileData.fresh().owned.size() and abandoned.tickets == 0, "abandon drops rescue reward")
 		Fixture.dispose(f)
 	var p = ProfileData.fresh()
 	var timed = Fixture.create_party(t, p, 101)

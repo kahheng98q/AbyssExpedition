@@ -100,11 +100,16 @@ func simulate(run, tick: int) -> void:
 		elif float(active_buff.get("regen_per_sec", 0.0)) > 0.0:
 			var heal_step: float = float(run.hero.health.maximum) * float(active_buff.regen_per_sec) / 60.0
 			run.hero.health.heal(heal_step)
-	# 2. Periodic Hero Relic heal (Saint's Chalice: 4% Max HP every 720 ticks / 12s).
-	if relics.has(&"sera") and tick > 0 and tick - last_relic_heal_tick >= 720:
+	# 2. Periodic Hero/Abyss Relic heal (e.g. Saint's Chalice / Brood Heart: 4% Max HP every 720 ticks / 12s).
+	var heal_entry: Dictionary = {}
+	for rid in relics:
+		var candidate: Dictionary = relic_entries.get(rid, {})
+		if String(candidate.get("relic_stat", "")) == "periodic_heal":
+			heal_entry = candidate
+			break
+	if not heal_entry.is_empty() and tick > 0 and tick - last_relic_heal_tick >= 720:
 		last_relic_heal_tick = tick
-		var entry: Dictionary = relic_entries.get(&"sera", {})
-		var frac: float = float(entry.get("relic_amount", 0.04))
+		var frac: float = float(heal_entry.get("relic_amount", 0.04))
 		var before: float = run.hero.health.current
 		run.hero.health.heal(run.hero.health.maximum * frac)
 		var actual: float = run.hero.health.current - before
@@ -417,7 +422,7 @@ func _collect_pickups(run, tick: int) -> void:
 						relics.append(child.hero_id)
 						relic_entries[child.hero_id] = entry
 						relics_collected_count += 1
-						if child.hero_id == &"sera": last_relic_heal_tick = tick
+						if String(entry.get("relic_stat", "")) == "periodic_heal": last_relic_heal_tick = tick
 			elif child.kind == &"magnet":
 				relics_collected_count += 1
 				var xp_mult: float = stat_modifiers(tick).xp_mult

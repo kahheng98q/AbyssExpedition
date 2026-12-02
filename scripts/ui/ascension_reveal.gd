@@ -415,8 +415,8 @@ func _draw_info_panel(info_rect: Rect2, swapped: bool, revealed: bool, primary: 
 	draw_string(_body_bold, Vector2(floorf(info_rect.position.x + (info_rect.size.x - tag_w) * 0.5), y), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, bright if revealed else primary)
 
 	y += 18.0
-	var bs: StatBlock = base_profession.starting_stats
-	var ps: StatBlock = promoted_profession.starting_stats
+	var bs: StatBlock = CharacterFactory.progression_stats(hero_def, base_profession, 1)
+	var ps: StatBlock = CharacterFactory.progression_stats(hero_def, promoted_profession, 1)
 	var rows: Array[Array] = [
 		["HP", _stat_delta(bs.max_health, ps.max_health)],
 		["DMG", _stat_delta(bs.damage, ps.damage)],

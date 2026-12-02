@@ -57,7 +57,7 @@ static func fire_shot(actor, run, tick: int, target, facing: Vector2, value: flo
 	shot.homing = weapon.mode == "homing"
 	shot.expires = tick + weapon.lifetime_ticks
 	shot.knockback = knockback_override if knockback_override >= 0.0 else actor.stats.knockback
-	shot.burn = run.progression.has(&"ember_touch")
+	shot.burn = run.progression.has(&"ember_touch") or PassiveExecutor.activation_burn(actor)
 	shot.frost = run.progression.has(&"frost_mark") or frost_override
 	shot.profession = actor.profession
 	if actor.profession.attack_policy == &"sharpshooter": shot.hit_limit = actor.profession.pierce_limit
@@ -72,6 +72,6 @@ static func fire_shot(actor, run, tick: int, target, facing: Vector2, value: flo
 	run.projectiles.add_child(shot)
 
 static func fire_arc(actor, run, tick: int, direction: Vector2, scale: float, reach_override: float = -1.0, knockback_override: float = -1.0, frost_override: bool = false) -> void:
-	var hit = {"origin": actor.position, "direction": direction, "reach": reach_override if reach_override > 0.0 else actor.stats.reach, "angle": actor.profession.weapon.arc_angle, "damage": actor.stats.damage * scale, "knockback": knockback_override if knockback_override >= 0.0 else actor.stats.knockback, "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark") or frost_override}
+	var hit = {"origin": actor.position, "direction": direction, "reach": reach_override if reach_override > 0.0 else actor.stats.reach, "angle": actor.profession.weapon.arc_angle, "damage": actor.stats.damage * scale, "knockback": knockback_override if knockback_override >= 0.0 else actor.stats.knockback, "burn": run.progression.has(&"ember_touch") or PassiveExecutor.activation_burn(actor), "frost": run.progression.has(&"frost_mark") or frost_override}
 	SwordBranchAttacks.attach_visual(actor, run, hit, tick, &"base")
 	run.create_arc(hit, tick)

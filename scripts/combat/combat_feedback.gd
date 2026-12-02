@@ -271,6 +271,7 @@ func draw_hit_sparks(burst: Dictionary, age: int, tint: Color) -> void:
 				draw_arc(point, 4.0 + age * 1.1, 0, TAU, 14, Color("c69cf2", alpha), 1.0)
 
 func draw_damage_number(burst: Dictionary, age: int, tint: Color) -> void:
+	if not UserSettings.flag("show_damage_numbers", true): return
 	var size: int = 11
 	var color := Color("bbf5e2")
 	var prefix: String = ""

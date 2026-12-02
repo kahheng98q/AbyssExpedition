@@ -11,6 +11,8 @@ class TestWatchdog extends Node:
 			printerr("FAIL: test watchdog expired")
 			get_tree().quit(3)
 const SUITES = {
+	"playable_enemies": ["res://tests/unit/test_playable_enemies.gd"],
+	"ux_polish": ["res://tests/unit/test_ux_polish.gd", "res://tests/integration/test_ux_polish_integration.gd"],
 	"aren_pixel_art": ["res://tests/integration/test_aren_pixel_art.gd"],
 	"active_skills": ["res://tests/unit/test_active_skills.gd", "res://tests/integration/test_active_skills_combat.gd"],
 	"astral_wheel": ["res://tests/unit/test_astral_wheel.gd", "res://tests/integration/test_astral_wheel_combat.gd"],

@@ -83,12 +83,12 @@ func help_button(parent: Node) -> void:
 
 func show_help() -> void:
 	var content = open_modal()
-	Style.text(content, "The Expedition Oath", 22, Style.GOLD)
+	Style.text(content, "The Expedition Oath", 20, Style.GOLD)
 	UITheme.ornate_divider(content)
-	Style.wrap(content, "One hero per expedition. Each expedition begins at level 1 in your starting class.")
-	Style.wrap(content, "At expedition level 15, choose a new path in combat. Levels, upgrades and promotions reset when the run ends.")
-	Style.wrap(content, "Earn 1 ticket at 5:00 and 2 for victory. Abandoning grants no rewards. Rescue Sera at 4:00; stay in the circle for 30 active seconds. Repeat rescues earn 1 ticket.")
-	Style.wrap(content, "Arrows / Tab: focus · Enter / Space: confirm · WASD: move in combat. Use Back or Cancel to leave a page.")
+	Style.wrap(content, "Solo Hero & Ascension: Begin each run at Lv1. Equip up to 4 auto-cast Active Skills (Lv5 unlocks Mastery) and choose a Lv15 class branch. Run builds reset on finish.")
+	Style.wrap(content, "Combat Dash & Astral Wheel: Press Space (or Gamepad A/RB) for your class Combat Dash with brief i-frames. Kills charge the Astral Wheel for Hero Limit Breaks and droppable Relics.")
+	Style.wrap(content, "Abyss & Rewards: Press C for Corruption thresholds. Earn 1 ticket at 5:00 and 2 for defeating the 9:00 Boss. Rescue Sera at 4:00 (hold circle 30s; repeat rescues grant +1 ticket).")
+	Style.wrap(content, "Controls: WASD / Arrows / Left Stick to move · 1-3 or Enter to pick upgrades · Esc / Start pauses (inspect build & Settings).")
 	action(content, "Return", close_modal).grab_focus()
 
 func open_modal() -> VBoxContainer:
@@ -141,8 +141,14 @@ func show_hero(hero: CharacterDefinition, owned: bool) -> void:
 	Style.text(title, String(hero.base_profession.id).capitalize() + (" · Owned" if owned else " · Locked"), 12, Style.TEAL)
 	Style.wrap(content, hero.description)
 	Style.wrap(content, Style.route(hero))
-	var stats = hero.base_profession.starting_stats
-	Style.text(content, "HP %d   ·   Attack %d   ·   Speed %d" % [stats.max_health, stats.damage, stats.speed], 12)
+	var stats = CharacterFactory.progression_stats(hero, hero.base_profession, 1)
+	var hrec: Dictionary = RunRecords.hero_record(String(hero.id))
+	var rec_badge := ""
+	if int(hrec.get("clears", 0)) > 0:
+		rec_badge = "  ·  ★ Cleared (%s)" % RunRecords.format_ticks(int(hrec.get("best_ticks", -1)))
+	elif int(hrec.get("runs", 0)) > 0:
+		rec_badge = "  ·  Best %d kills" % int(hrec.get("best_kills", 0))
+	Style.text(content, "HP %d   ·   Attack %d   ·   Speed %d%s" % [stats.max_health, stats.damage, stats.speed, rec_badge], 11)
 	Style.wrap(content, Style.passive_text(hero), 11)
 	Style.text(content, "CHOOSE YOUR PATH  /  Expedition level 15", 11, Style.GOLD)
 	for branch in ProfileData.BRANCHES:

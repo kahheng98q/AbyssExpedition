@@ -169,6 +169,7 @@ func _draw() -> void:
 			draw_texture_rect(ch.portrait, Rect2(184, banner_y + 3, 32, 32), false, Color(1, 1, 1, alpha))
 		var hero_name: String = String(ch.display_name).to_upper() if ch != null else String(wheel.last_banner_hero).to_upper()
 		var headline := "%s  ·  %s" % [hero_name, wheel.last_banner_title]
-		draw_string(bold, Vector2(224, banner_y + 16), headline, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(b_color, alpha))
+		var head_size: int = 12 if bold.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > 234.0 else 13
+		draw_string(bold, Vector2(224, banner_y + 16), headline, HORIZONTAL_ALIGNMENT_LEFT, 238.0, head_size, Color(b_color, alpha))
 		if not wheel.last_banner_sub.is_empty():
 			draw_string(font, Vector2(224, banner_y + 30), wheel.last_banner_sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(UITheme.LIGHT, alpha))

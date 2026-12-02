@@ -10,42 +10,56 @@ const ENEMIES := [
 		"sha256": "6d43c1fa912a2ce50b9e344b193e370a75d9cee063fc4321783ae25ade5bf498",
 		"cell": Vector2i(64, 48),
 		"directions": 2,
+		"portrait_x_offset": 8,
+		"portrait_y_offset": 4,
 	},
 	{
 		"id": "skittering_brinejaw",
 		"sha256": "96ea03dd8c6cb3e596f344ffb6061d9d50e28aef211f8a368625e44db13d7c0b",
 		"cell": Vector2i(80, 64),
 		"directions": 2,
+		"portrait_x_offset": 2,
+		"portrait_y_offset": 8,
 	},
 	{
 		"id": "saltbound_thrall",
 		"sha256": "155afbb2758814ee7bf575f3b771aa3f68748af972066315dc0a9ced5e913c9e",
 		"cell": Vector2i(80, 80),
 		"directions": 2,
+		"portrait_x_offset": 4,
+		"portrait_y_offset": 6,
 	},
 	{
 		"id": "lantern_cantor",
 		"sha256": "26880fa2fbd48f2bc1dae86452d4958cc745dd4dae1f4d91880a373222599518",
 		"cell": Vector2i(80, 80),
 		"directions": 2,
+		"portrait_x_offset": 0,
+		"portrait_y_offset": 6,
 	},
 	{
 		"id": "shellbound_husk",
 		"sha256": "38367ae5931fc32bcf971cee2490f86fec4910afd8574f033b65de5b1877e327",
 		"cell": Vector2i(96, 96),
 		"directions": 2,
+		"portrait_x_offset": 0,
+		"portrait_y_offset": 12,
 	},
 	{
 		"id": "reef_broodmother",
 		"sha256": "b666f010092605093094ce796bf462e436c95a85ac3aecbc8aa0ed680c05c1ed",
 		"cell": Vector2i(128, 128),
 		"directions": 2,
+		"portrait_x_offset": 22,
+		"portrait_y_offset": 36,
 	},
 	{
 		"id": "tidebound_hierophant",
 		"sha256": "774393c31cde51e845a2069f5ed2cfb7aa8b79d29d643acd5f7edda6300bf77d",
 		"cell": Vector2i(128, 160),
 		"directions": 4,
+		"portrait_x_offset": 0,
+		"portrait_y_offset": 16,
 	},
 ]
 
@@ -225,11 +239,25 @@ func _initialize() -> void:
 		var corr_res := _bake_one(source, crops, cell, directions, true)
 		var corr_path: String = "res://assets/enemies/%s-corrupted-sheet.png" % id
 		err |= corr_res["atlas"].save_png(corr_path)
+
+		# Deterministic 1:1 32x32 portrait crop from approved idle0 (view 0) + corrupted variant.
+		var front_posed := base_pose(source, crops[0], cell)
+		var front_img: Image = front_posed.image
+		var front_origin: Vector2i = front_posed.origin
+		var px: int = clampi((cell.x - 32) / 2 + int(cfg.get("portrait_x_offset", 0)), 0, cell.x - 32)
+		var py: int = clampi(front_origin.y + int(cfg.get("portrait_y_offset", 0)), 0, cell.y - 32)
+		var portrait: Image = front_img.get_region(Rect2i(px, py, 32, 32))
+		var portrait_path: String = "res://assets/enemies/%s-portrait.png" % id
+		err |= portrait.save_png(portrait_path)
+		var corr_portrait: Image = make_corrupted_base(portrait)
+		var corr_portrait_path: String = "res://assets/enemies/%s-corrupted-portrait.png" % id
+		err |= corr_portrait.save_png(corr_portrait_path)
+
 		if err != OK:
-			printerr("Failed to save sheets for " + id)
+			printerr("Failed to save sheets/portraits for " + id)
 			quit(1)
 			return
-		print("BAKED %s: %d-dir x 22 (%dx%d, top_pad=%d) -> %s + %s" % [
-			id.to_upper(), directions, cell.x, cell.y, int(normal_res["top_pad"]), normal_path, corr_path
+		print("BAKED %s: %d-dir x 22 (%dx%d, top_pad=%d, portrait=%d,%d) -> %s + %s" % [
+			id.to_upper(), directions, cell.x, cell.y, int(normal_res["top_pad"]), px, py, normal_path, portrait_path
 		])
 	quit(0)

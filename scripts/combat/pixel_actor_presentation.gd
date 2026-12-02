@@ -42,7 +42,18 @@ static func direction_for_8(vector: Vector2, previous: int = 0, hysteresis_rad: 
 			best_dir = i
 	return best_dir
 
+static func right_row_for(visual: VisualSet) -> int:
+	if visual != null and visual.sprite_directions <= 2:
+		return 0
+	return 1
+
 static func direction_for_sheet(vector: Vector2, directions: int, previous: int = 0, hysteresis_rad: float = HYSTERESIS_RAD) -> int:
+	if directions <= 2:
+		if vector.length_squared() < 0.01:
+			return clampi(previous, 0, 1)
+		if vector.x > 0.15: return 0
+		if vector.x < -0.15: return 1
+		return clampi(previous, 0, 1)
 	if directions >= 8:
 		return direction_for_8(vector, previous, hysteresis_rad)
 	return direction_for(vector, clampi(previous, 0, 3), hysteresis_rad)
@@ -149,10 +160,12 @@ static func draw_actor(canvas: Node2D, actor, tick: int, direction: int, motion:
 	var hurt_age: int = tick - (actor.health.hurt_until - 8)
 	var hurt_flash: bool = not actor.health.dead and tick < actor.health.hurt_until and hurt_age >= 0 and hurt_age < 4
 	var hurt_ring: bool = not actor.health.dead and tick < actor.health.hurt_until + 2
-	canvas.draw_rect(Rect2(-9, 10, 18, 3), Color("09131e"))
+	var ring_radius: float = 24.0 if cell.x > 112 else 15.0
+	var shadow_half: float = 14.0 if cell.x > 112 else 9.0
+	canvas.draw_rect(Rect2(-shadow_half, 10, shadow_half * 2.0, 3), Color("09131e"))
 	canvas.draw_set_transform(Vector2(0, 11), 0, Vector2(1, 0.35))
 	var ring_color: Color = Color("ff9387") if hurt_ring else (Color("8aa9b1") if actor.is_companion else Color("a9e8d2"))
-	canvas.draw_arc(Vector2.ZERO, 15, 0, TAU, 24, ring_color, 2 if hurt_ring else 1)
+	canvas.draw_arc(Vector2.ZERO, ring_radius, 0, TAU, 24, ring_color, 2 if hurt_ring else 1)
 	canvas.draw_set_transform(Vector2.ZERO)
 	_update_and_draw_foot_dust(canvas, actor, tick, moving, frame_col, motion)
 	var tint = Color.WHITE
@@ -293,7 +306,7 @@ static func draw_attack_flourish(canvas: CanvasItem, actor, age: int, _body_rect
 			var spark_p: Vector2 = (pts_arc[1] + aim.rotated(a_lead * 0.7) * (2.0 + age)).round()
 			canvas.draw_rect(Rect2(spark_p.x - 1, spark_p.y - 1, 3, 3), ink)
 			canvas.draw_rect(Rect2(spark_p.x, spark_p.y, 1, 1), hi)
-	elif visual.silhouette == "bow":
+	elif mode == "straight":
 		if age > 6: return
 		var fade: float = clampf((7.0 - age) / 7.0 * alpha_mult, 0.0, 1.0)
 		var core := Color("d6f0d8", fade)

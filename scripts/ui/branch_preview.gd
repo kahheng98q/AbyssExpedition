@@ -104,10 +104,12 @@ func _draw() -> void:
 		var body_rect := PixelPresentation.sprite_rect(cell)
 		# Clamp upward only if extremely tall staff would touch the top border (preserves 1:1 scale, never scales!).
 		var draw_rect_local := Rect2(hero_anchor + body_rect.position, body_rect.size)
-		if draw_rect_local.position.y < 4:
-			draw_rect_local.position.y = 4
+		var visible_top: float = draw_rect_local.position.y + float(visual.sprite_top_padding)
+		if visible_top < 4.0:
+			draw_rect_local.position.y += 4.0 - visible_top
 		draw_rect(Rect2(hero_anchor + Vector2(-9, 10), Vector2(18, 3)), Color("09131e"))
-		draw_texture_rect_region(PixelPresentation.sheet_for(visual, branch_id), draw_rect_local, Rect2(Vector2(col * cell.x, 1 * cell.y), Vector2(cell)), Color.WHITE)
+		var right_row: int = PixelPresentation.right_row_for(visual)
+		draw_texture_rect_region(PixelPresentation.sheet_for(visual, branch_id), draw_rect_local, Rect2(Vector2(col * cell.x, right_row * cell.y), Vector2(cell)), Color.WHITE)
 		var adjusted_body := Rect2(draw_rect_local.position - hero_anchor, draw_rect_local.size)
 		PixelPresentation.draw_branch_signature(self, branch_id, tick, adjusted_body, visual.sprite_top_padding, hero_anchor)
 	# Draw target dummy markers & live branch attack animation on the right half.

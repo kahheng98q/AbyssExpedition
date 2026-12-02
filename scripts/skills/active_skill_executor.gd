@@ -127,7 +127,7 @@ func on_enemy_killed(run, enemy, tick: int) -> void:
 		if foe == enemy or foe.health.dead: continue
 		if foe.position.distance_to(enemy.position) <= blast_radius:
 			var push: Vector2 = enemy.position.direction_to(foe.position) if foe.position != enemy.position else Vector2.RIGHT
-			run.queue_hit(foe, blast_damage, push, 55.0, true, bool(syn.frost), &"burn")
+			run.queue_hit(foe, blast_damage, push, 55.0, true, bool(syn.frost), &"burn", &"cinder_pyre")
 	_push_burst({"position": enemy.position, "radius": blast_radius, "color": Color("f0b36b"), "born": tick, "expires": tick + 14, "kind": &"wildfire"})
 
 func _simulate_orbit(run, tick: int, syn: Dictionary) -> void:
@@ -154,7 +154,7 @@ func _simulate_orbit(run, tick: int, syn: Dictionary) -> void:
 			if enemy.position.distance_to(pos) <= hit_radius:
 				orbit_hit_cd[enemy.actor_id] = tick + 22
 				var push: Vector2 = hero_pos.direction_to(enemy.position) if enemy.position != hero_pos else Vector2.from_angle(angle)
-				run.queue_hit(enemy, dmg, push, 48.0, bool(syn.burn), bool(syn.frost), &"heavy" if surging else &"arc")
+				run.queue_hit(enemy, dmg, push, 48.0, bool(syn.burn), bool(syn.frost), &"heavy" if surging else &"arc", &"runeblade_orbit")
 	# Prune stale hit-cd entries periodically.
 	if tick % 120 == 0:
 		for key in orbit_hit_cd.keys():
@@ -177,7 +177,7 @@ func _trigger_storm_chain(run, def: ActiveSkillDefinition, rank: int, tick: int,
 		last_pos = current.position
 		var falloff: float = maxf(0.65, 1.0 - 0.06 * float(step))
 		var push: Vector2 = run.hero.position.direction_to(current.position) if current.position != run.hero.position else Vector2.RIGHT
-		run.queue_hit(current, dmg * falloff, push, 26.0, bool(syn.burn), bool(syn.frost), &"homing")
+		run.queue_hit(current, dmg * falloff, push, 26.0, bool(syn.burn), bool(syn.frost), &"homing", &"storm_chain")
 		# Find next closest unvisited enemy within jump_range.
 		var next_target = null
 		var best_dist: float = jump_range * jump_range
@@ -199,7 +199,7 @@ func _trigger_storm_chain(run, def: ActiveSkillDefinition, rank: int, tick: int,
 			if foe.health.dead: continue
 			if foe.position.distance_to(last_pos) <= clap_radius:
 				var push: Vector2 = last_pos.direction_to(foe.position) if foe.position != last_pos else Vector2.RIGHT
-				run.queue_hit(foe, clap_damage, push, 75.0, bool(syn.burn), bool(syn.frost), &"heavy")
+				run.queue_hit(foe, clap_damage, push, 75.0, bool(syn.burn), bool(syn.frost), &"heavy", &"storm_chain")
 		_push_burst({"position": last_pos, "radius": clap_radius, "color": Color("b8e4ff"), "born": tick, "expires": tick + 16, "kind": &"thunderclap"})
 	return true
 
@@ -214,7 +214,7 @@ func _trigger_glacial_ring(run, def: ActiveSkillDefinition, rank: int, tick: int
 		if enemy.health.dead: continue
 		if enemy.position.distance_to(hero_pos) <= radius:
 			var push: Vector2 = hero_pos.direction_to(enemy.position) if enemy.position != hero_pos else Vector2.RIGHT
-			run.queue_hit(enemy, dmg, push, 68.0, bool(syn.burn), true, &"frost")
+			run.queue_hit(enemy, dmg, push, 68.0, bool(syn.burn), true, &"frost", &"glacial_ring")
 			if not enemy.resistant:
 				enemy.statuses.slow_until = maxi(enemy.statuses.slow_until, tick + def.duration_ticks)
 				enemy.statuses.slow_fraction = maxf(enemy.statuses.slow_fraction, slow_frac)
@@ -227,7 +227,7 @@ func _trigger_glacial_ring(run, def: ActiveSkillDefinition, rank: int, tick: int
 		var shard_dmg: float = dmg * 0.58
 		for i in range(shard_count):
 			var dir: Vector2 = Vector2.from_angle(TAU * float(i) / float(shard_count))
-			_spawn_skill_shot(run, hero_pos + dir * 10.0, dir, shard_dmg, 240.0, radius * 1.5, tick + 42, 3, false, bool(syn.burn), true, &"frost")
+			_spawn_skill_shot(run, hero_pos + dir * 10.0, dir, shard_dmg, 240.0, radius * 1.5, tick + 42, 3, false, bool(syn.burn), true, &"frost", 0, &"glacial_ring")
 	return true
 
 func _trigger_astral_meteors(run, def: ActiveSkillDefinition, rank: int, tick: int, syn: Dictionary) -> bool:
@@ -265,7 +265,7 @@ func _simulate_meteors(run, tick: int, syn: Dictionary) -> void:
 			if enemy.health.dead: continue
 			if enemy.position.distance_to(pos) <= radius:
 				var push: Vector2 = pos.direction_to(enemy.position) if enemy.position != pos else Vector2.RIGHT
-				run.queue_hit(enemy, float(meteor.damage), push, 85.0, bool(meteor.burn), bool(meteor.frost), &"heavy")
+				run.queue_hit(enemy, float(meteor.damage), push, 85.0, bool(meteor.burn), bool(meteor.frost), &"heavy", &"astral_meteors")
 		_push_burst({"position": pos, "radius": radius, "color": Color("f0d48a"), "born": tick, "expires": tick + 16, "kind": &"meteor"})
 		# Rank 5 Mastery: Constellation leaves a golden starfire scorch ring.
 		if bool(meteor.mastery) and active_pyres.size() < MAX_PYRES:
@@ -281,6 +281,7 @@ func _simulate_meteors(run, tick: int, syn: Dictionary) -> void:
 				"frost": bool(syn.frost),
 				"wildfire": false,
 				"style": &"starfire",
+				"source": &"astral_meteors",
 			})
 		pending_meteors.erase(meteor)
 
@@ -351,7 +352,7 @@ func _simulate_glaives(run, tick: int, _syn: Dictionary) -> void:
 			if enemy.position.distance_to(pos) <= hit_r:
 				glaive.hit_ids[enemy.actor_id] = true
 				var push: Vector2 = pos.direction_to(enemy.position) if enemy.position != pos else Vector2.RIGHT
-				run.queue_hit(enemy, hit_dmg, push, 35.0, bool(glaive.burn), bool(glaive.frost), &"pierce")
+				run.queue_hit(enemy, hit_dmg, push, 35.0, bool(glaive.burn), bool(glaive.frost), &"pierce", &"tide_glaive")
 
 func _trigger_cinder_pyre(run, def: ActiveSkillDefinition, rank: int, tick: int, syn: Dictionary) -> bool:
 	var search_radius: float = 185.0 * float(syn.reach_mult)
@@ -402,7 +403,7 @@ func _simulate_pyres(run, tick: int, _syn: Dictionary) -> void:
 		for enemy in run.enemies:
 			if enemy.health.dead: continue
 			if enemy.position.distance_to(pos) <= radius:
-				run.queue_hit(enemy, float(pyre.damage), Vector2.ZERO, 0.0, bool(pyre.burn), bool(pyre.frost), &"burn")
+				run.queue_hit(enemy, float(pyre.damage), Vector2.ZERO, 0.0, bool(pyre.burn), bool(pyre.frost), &"burn", pyre.get("source", &"cinder_pyre"))
 
 func _prune_vfx(tick: int) -> void:
 	for arr in [active_lightning_arcs, active_novas, active_bursts]:
@@ -414,7 +415,7 @@ func _push_burst(burst: Dictionary) -> void:
 		active_bursts.pop_front()
 	active_bursts.append(burst)
 
-static func _spawn_skill_shot(run, origin: Vector2, direction: Vector2, damage: float, speed: float, reach: float, expires: int, hit_limit: int, homing: bool, burn: bool, frost: bool, hit_tag: StringName, bounces: int = 0) -> void:
+static func _spawn_skill_shot(run, origin: Vector2, direction: Vector2, damage: float, speed: float, reach: float, expires: int, hit_limit: int, homing: bool, burn: bool, frost: bool, hit_tag: StringName, bounces: int = 0, hit_source: StringName = &"") -> void:
 	var shot = run.catalog.scene("projectile").instantiate()
 	shot.run = run
 	shot.position = origin
@@ -433,6 +434,7 @@ static func _spawn_skill_shot(run, origin: Vector2, direction: Vector2, damage: 
 	shot.hit_limit = hit_limit
 	shot.bounces = bounces
 	shot.hit_tag = hit_tag
+	shot.hit_source = hit_source
 	run.projectiles.add_child(shot)
 
 static func _sorted_enemies(origin: Vector2, radius: float, enemies: Array) -> Array:

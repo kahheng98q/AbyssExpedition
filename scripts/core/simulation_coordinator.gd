@@ -8,8 +8,13 @@ func advance(run, direction: Vector2, dash_pressed: bool = false) -> void:
 	var tick = run.clock.tick
 	if stage == 0:
 		run.trace.record_movement(tick, direction.limit_length(1.0))
-		if dash_pressed and run.dash != null:
-			run.dash.try_trigger(run, direction, tick)
+		if run.dash != null:
+			if dash_pressed:
+				if not run.dash.try_trigger(run, direction, tick):
+					run.dash.buffer_press(direction, tick)
+			elif run.dash.has_buffered(tick) and run.dash.ready(tick):
+				var dash_dir: Vector2 = direction if direction.length_squared() > 0.01 else run.dash.buffered_direction
+				run.dash.try_trigger(run, dash_dir, tick)
 		PlayerController.simulate(run.hero, direction)
 		if run.dash != null:
 			run.dash.simulate(run, tick)
@@ -25,7 +30,7 @@ func advance(run, direction: Vector2, dash_pressed: bool = false) -> void:
 			if target != null and not target.health.dead:
 				for actor in run.enemies:
 					if actor == target or (impact.radius > 0 and actor.position.distance_to(target.position) <= impact.radius):
-						run.queue_hit(actor, impact.damage, Vector2.ZERO, 0, false, impact.get("frost", false), &"frost" if impact.get("frost", false) else &"heavy")
+						run.queue_hit(actor, impact.damage, Vector2.ZERO, 0, false, impact.get("frost", false), &"frost" if impact.get("frost", false) else &"heavy", impact.get("source", &""))
 				run.create_warning(target.position, "circle", maxf(14, impact.radius), Vector2.RIGHT, 360, tick + 10)
 			run.delayed_impacts.erase(impact)
 		for hit in run.boss_hits.duplicate():

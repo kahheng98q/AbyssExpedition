@@ -6,10 +6,22 @@ const GAME = "m4.1"
 const CONTENT = "m4.0"
 const MAX_INTEGER = 9007199254740991
 const STARTERS = ["aren", "lia", "milo"]
-const BONUS_STARTERS = ["neris"]
-const BASES = {"aren": "swordsman", "lia": "archer", "milo": "mage", "sera": "mage", "brann": "swordsman", "nyra": "archer", "neris": "archer"}
-const PASSIVES = {"aren": "resolute", "lia": "fleet_step", "milo": "arcane_pulse", "sera": "guiding_light", "brann": "bastion", "nyra": "far_sight", "neris": "tide_stride"}
+const PLAYABLE_ENEMIES = ["saltbound_thrall", "skittering_brinejaw", "lantern_cantor", "shellbound_husk", "reef_broodmother", "broodling", "tidebound_hierophant"]
+const BONUS_STARTERS = ["neris", "saltbound_thrall", "skittering_brinejaw", "lantern_cantor", "shellbound_husk", "reef_broodmother", "broodling", "tidebound_hierophant"]
+const BASES = {
+	"aren": "swordsman", "lia": "archer", "milo": "mage", "sera": "mage", "brann": "swordsman", "nyra": "archer", "neris": "archer",
+	"saltbound_thrall": "swordsman", "skittering_brinejaw": "swordsman", "lantern_cantor": "archer", "shellbound_husk": "swordsman",
+	"reef_broodmother": "mage", "broodling": "swordsman", "tidebound_hierophant": "mage",
+}
+const PASSIVES = {
+	"aren": "resolute", "lia": "fleet_step", "milo": "arcane_pulse", "sera": "guiding_light", "brann": "bastion", "nyra": "far_sight", "neris": "tide_stride",
+	"saltbound_thrall": "brine_frenzy", "skittering_brinejaw": "lunge_snap", "lantern_cantor": "lantern_hex", "shellbound_husk": "carapace_plate",
+	"reef_broodmother": "brood_call", "broodling": "swarm_reflex", "tidebound_hierophant": "tide_eruption",
+}
 const BRANCHES = {"swordmaster": "swordsman", "abyss_swordsman": "swordsman", "sharpshooter": "archer", "star_hunter": "archer", "elemental_sage": "mage", "void_caster": "mage"}
+
+static func is_abyss(id: String) -> bool:
+	return id in PLAYABLE_ENEMIES
 
 static func fresh() -> Dictionary:
 	var owned = {}

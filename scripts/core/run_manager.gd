@@ -57,6 +57,7 @@ var corruption: CorruptionService = CorruptionService.new()
 var astral_wheel: AstralWheelService
 var active_skills: ActiveSkillExecutor
 var dash: DashExecutor = DashExecutor.new()
+var telemetry: RunTelemetry = RunTelemetry.new()
 var coins: int = 0
 var events: EventDirector = EventDirector.new()
 var rescue_results: Array[Dictionary] = []
@@ -122,6 +123,12 @@ func start(content: ContentCatalog, start_state: RunStartSnapshot, run_generatio
 	skill_audio.name = "SkillAudio"
 	add_child(skill_audio)
 	skill_audio.bind_run(self)
+	var alert_audio = preload("res://scripts/audio/ui_alert_audio.gd").new()
+	alert_audio.name = "UIAlertAudio"
+	add_child(alert_audio)
+	alert_audio.bind_run(self)
+	telemetry = RunTelemetry.new()
+	telemetry.bind_run(self)
 	$HUD/CombatHUD.bind_run(self)
 	camera.position = hero.position
 	state_changed.emit()
@@ -135,14 +142,14 @@ func _physics_process(_delta: float) -> void:
 func actor_by_id(identity: int):
 	return registry.get(identity)
 
-func queue_hit(target, value: float, direction: Vector2, force: float, burn: bool, frost: bool, tag: StringName = &"normal") -> void:
+func queue_hit(target, value: float, direction: Vector2, force: float, burn: bool, frost: bool, tag: StringName = &"normal", source: StringName = &"") -> void:
 	if phase != "active" or pause.is_blocked(): return
 	# Hero contacts/hostile impacts resolve in the current tick. They cannot affect
 	# an immune hero, so avoid allocating requests and permanent run dedup IDs.
 	if target.is_hero and clock.tick < target.health.invulnerable_until: return
 	if target.is_hero and astral_wheel != null and astral_wheel.stat_modifiers(clock.tick).invincible: return
 	request_id += 1
-	damage.enqueue_hit({"id": request_id, "generation": generation, "target": target.actor_id, "damage": value, "direction": direction, "knockback": force, "burn": burn, "frost": frost, "tag": tag})
+	damage.enqueue_hit({"id": request_id, "generation": generation, "target": target.actor_id, "damage": value, "direction": direction, "knockback": force, "burn": burn, "frost": frost, "tag": tag, "source": source})
 
 func mark_dead(actor) -> void:
 	registry.erase(actor.actor_id)
@@ -213,7 +220,7 @@ func create_arc(hit: Dictionary, tick: int) -> void:
 	effects.add_child(arc)
 	for actor in enemies:
 		if arc.contains(hit.origin, hit.direction, hit.reach, hit.angle, actor.position):
-			queue_hit(actor, hit.damage, hit.direction, hit.knockback, hit.burn, hit.frost, hit.get("tag", &"arc"))
+			queue_hit(actor, hit.damage, hit.direction, hit.knockback, hit.burn, hit.frost, hit.get("tag", &"arc"), hit.get("source", &""))
 			if hit.has("heal_source") and not damage.requests.is_empty():
 				var request = damage.requests[-1]
 				request["heal_source"] = hit.heal_source

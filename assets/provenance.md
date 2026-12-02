@@ -175,3 +175,10 @@ Original 1:1 native pixel-art icons deterministically baked by `tools/bake_skill
 - `assets/ui/skills/dash_icons_16.png` (48×16, 3× `16×16` class dash icons): SHA256 `71596c69501c7f4f1060caea4e53566948517ca040ef8f2858aec30d3e94ce2b`
 
 Combat VFX (`scripts/combat/combat_skill_vfx.gd`) and synthesized active-only WAV cues (`scripts/audio/skill_audio.gd`) are original project-authored code using zero external samples or third-party assets.
+
+
+## Playable Abyss Enemy 32×32 Portraits (Normal & Corrupted) — 2026-12-01
+
+Deterministically baked by `tools/bake_enemy_art.gd` via exact 1:1 integer crops of view `0` (`idle0`) from the existing SHA256-verified Neris Pixel Snapper enemy sources (`assets/enemies/*-pixelsnapper-source.png`, zero resampling, binary alpha):
+- `assets/enemies/{broodling,skittering_brinejaw,saltbound_thrall,lantern_cantor,shellbound_husk,reef_broodmother,tidebound_hierophant}-portrait.png` (`32×32` lossless PNG, native 1:1 crop)
+- `assets/enemies/{broodling,skittering_brinejaw,saltbound_thrall,lantern_cantor,shellbound_husk,reef_broodmother,tidebound_hierophant}-corrupted-portrait.png` (`32×32` lossless PNG, outline-preserving `corrupt_color()` transform matching `*-corrupted-sheet.png`)

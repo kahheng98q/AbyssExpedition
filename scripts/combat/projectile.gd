@@ -17,6 +17,7 @@ var hit_limit: int = 1
 var hit_ids: Array[int] = []
 var bounces: int = 0
 var hit_tag: StringName = &"straight"
+var hit_source: StringName = &""
 var element: String = ""
 var is_companion: bool = false
 # Height is presentation only: collision path and damage remain ground based.
@@ -61,7 +62,7 @@ func simulate(tick: int) -> void:
 	var origin = position
 	position = end
 	if victim != null:
-		run.queue_hit(victim, damage, direction, knockback, burn, frost, impact_tag())
+		run.queue_hit(victim, damage, direction, knockback, burn, frost, impact_tag(), hit_source)
 		hit_ids.append(victim.actor_id)
 		MageBranchAttacks.impact(self, victim, tick)
 		if bounces > 0:
@@ -87,7 +88,7 @@ func simulate(tick: int) -> void:
 			intersections.sort_custom(func(a, b): return a.distance < b.distance if not is_equal_approx(a.distance, b.distance) else a.actor.actor_id < b.actor.actor_id)
 			for hit in intersections:
 				if hit_ids.size() >= hit_limit: break
-				run.queue_hit(hit.actor, damage, direction, knockback, burn, frost, impact_tag())
+				run.queue_hit(hit.actor, damage, direction, knockback, burn, frost, impact_tag(), hit_source)
 				hit_ids.append(hit.actor.actor_id)
 			if hit_ids.size() >= hit_limit: queue_free()
 	queue_redraw()

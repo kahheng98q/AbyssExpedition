@@ -30,6 +30,7 @@ func _draw() -> void:
 		position = actor.position.round() - actor.position
 		sprite_direction = PixelPresentation.draw_actor(self, actor, tick, sprite_direction, motion_state)
 		draw_build_signature(actor, tick)
+		draw_hero_dash_cue(actor, tick)
 		return
 	if not actor.is_hero and actor.visual().sprite_sheet != null:
 		position = actor.position.round() - actor.position + flinch_offset(actor, tick)
@@ -279,3 +280,23 @@ func draw_build_signature(actor, tick: int) -> void:
 			var tail: Vector2 = (at - aim * 5.0).round()
 			draw_line(at, tail, ink, 3.0)
 			draw_line(at, tail, Color("c4b0f0", alpha * 0.9), 1.0)
+
+func draw_hero_dash_cue(actor, tick: int) -> void:
+	# Compact 1:1 pixel dash recharge bar directly beneath the hero's foot ring.
+	if not actor.is_hero or actor.is_companion or actor.health.dead: return
+	if not UserSettings.flag("show_dash_indicator", true): return
+	if not actor.run is Node or actor.run.dash == null: return
+	var cd_frac: float = actor.run.dash.cooldown_fraction(tick)
+	var ready_glint: bool = tick < actor.run.dash.ready_flash_until
+	if cd_frac <= 0.0 and not ready_glint: return
+	var origin := Vector2(-9, 16)
+	draw_rect(Rect2(origin, Vector2(18, 4)), Color("09131e", 0.92))
+	if ready_glint:
+		var alpha: float = clampf(float(actor.run.dash.ready_flash_until - tick) / 14.0, 0.25, 1.0)
+		draw_rect(Rect2(origin.x + 1, origin.y + 1, 16, 2), Color("f3dc9e", alpha))
+		draw_rect(Rect2(origin.x - 1, origin.y - 1, 20, 6), Color("f3dc9e", alpha * 0.75), false, 1.0)
+	else:
+		var fill_w: int = clampi(int(round(16.0 * (1.0 - cd_frac))), 0, 16)
+		draw_rect(Rect2(origin.x + 1, origin.y + 1, 16, 2), Color("192b36"))
+		if fill_w > 0:
+			draw_rect(Rect2(origin.x + 1, origin.y + 1, fill_w, 2), Color("75c4b8"))

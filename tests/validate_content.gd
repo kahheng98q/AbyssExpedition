@@ -13,8 +13,8 @@ func run() -> void:
 			catalog.errors.append("invalid script " + path)
 			valid = false
 	var invalid = StatBlock.new()
-	if catalog.characters.size() != 7 or ProfileData.fresh().owned.size() != 4 or catalog.pool.hero_at(0) != "brann" or catalog.pool.hero_at(1) != "nyra":
-		catalog.errors.append("M3 roster/initial ownership/pool interval mismatch")
+	if catalog.characters.size() != ContentCatalog.CHARACTERS.size() or ProfileData.fresh().owned.size() != ProfileData.STARTERS.size() + ProfileData.BONUS_STARTERS.size() or catalog.pool.hero_at(0) != "brann" or catalog.pool.hero_at(1) != "nyra":
+		catalog.errors.append("M3/Abyss roster/initial ownership/pool interval mismatch")
 		valid = false
 	var bad_entry = GachaEntry.new()
 	bad_entry.character_id = &"sera"

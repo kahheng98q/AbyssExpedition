@@ -19,6 +19,8 @@ var focus_synced: bool = false
 var loading_page
 var launch_serial: int = 0
 var loading_pause: int = -1
+var music: MusicDirector
+var settings_modal: Control
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -37,6 +39,13 @@ func _ready() -> void:
 		error.text = "Content validation failed.\n" + "\n".join(catalog.errors)
 		screen_host.add_child(error)
 		return
+	# Apply user audio/display preferences strictly after catalog.load_all() validates default 0 dB buses.
+	UserSettings.load_settings()
+	UserSettings.apply_audio()
+	UserSettings.apply_display(win)
+	music = MusicDirector.new()
+	add_child(music)
+	music.set_focused(window_focused)
 	print("Profile storage: " + ProjectSettings.globalize_path(writer.store.root))
 	if writer.open(): show_menu()
 	else:
@@ -75,7 +84,45 @@ func configure_input() -> void:
 	for entry in [["ui_left", KEY_A], ["ui_right", KEY_D], ["ui_up", KEY_W], ["ui_down", KEY_S]]:
 		var event = InputEventKey.new()
 		event.physical_keycode = entry[1]
-		InputMap.action_add_event(entry[0], event)
+		if not InputMap.action_has_event(entry[0], event):
+			InputMap.action_add_event(entry[0], event)
+	_configure_gamepad_input()
+
+func _configure_gamepad_input() -> void:
+	for axis_entry in [
+		["move_left", JOY_AXIS_LEFT_X, -1.0],
+		["move_right", JOY_AXIS_LEFT_X, 1.0],
+		["move_up", JOY_AXIS_LEFT_Y, -1.0],
+		["move_down", JOY_AXIS_LEFT_Y, 1.0],
+		["ui_left", JOY_AXIS_LEFT_X, -1.0],
+		["ui_right", JOY_AXIS_LEFT_X, 1.0],
+		["ui_up", JOY_AXIS_LEFT_Y, -1.0],
+		["ui_down", JOY_AXIS_LEFT_Y, 1.0],
+	]:
+		InputMap.action_set_deadzone(axis_entry[0], 0.22)
+		var axis := InputEventJoypadMotion.new()
+		axis.axis = axis_entry[1]
+		axis.axis_value = axis_entry[2]
+		if not InputMap.action_has_event(axis_entry[0], axis):
+			InputMap.action_add_event(axis_entry[0], axis)
+	for btn_entry in [
+		["move_left", JOY_BUTTON_DPAD_LEFT],
+		["move_right", JOY_BUTTON_DPAD_RIGHT],
+		["move_up", JOY_BUTTON_DPAD_UP],
+		["move_down", JOY_BUTTON_DPAD_DOWN],
+		["ui_left", JOY_BUTTON_DPAD_LEFT],
+		["ui_right", JOY_BUTTON_DPAD_RIGHT],
+		["ui_up", JOY_BUTTON_DPAD_UP],
+		["ui_down", JOY_BUTTON_DPAD_DOWN],
+		["combat_dash", JOY_BUTTON_A],
+		["combat_dash", JOY_BUTTON_RIGHT_SHOULDER],
+		["ui_accept", JOY_BUTTON_A],
+		["ui_cancel", JOY_BUTTON_B],
+	]:
+		var btn := InputEventJoypadButton.new()
+		btn.button_index = btn_entry[1]
+		if not InputMap.action_has_event(btn_entry[0], btn):
+			InputMap.action_add_event(btn_entry[0], btn)
 
 func clear_host(host: Node) -> void:
 	for child in host.get_children():
@@ -90,6 +137,7 @@ func leave_run(preserve_loading: bool = false) -> void:
 	get_tree().paused = false
 	clear_ascension_reveal()
 	clear_host(modal_host)
+	settings_modal = null
 	if is_instance_valid(run):
 		run.spawns.terminate(run)
 		run.phase = "disposed"
@@ -116,8 +164,16 @@ func show_guild() -> void:
 	screen.roster_requested.connect(func(): call_deferred("show_roster"))
 	screen.collection_requested.connect(func(): call_deferred("show_roster", true))
 	screen.recruitment_requested.connect(func(): call_deferred("show_recruitment"))
+	if screen.has_signal("settings_requested"):
+		screen.settings_requested.connect(func(): open_settings(func():
+			if is_instance_valid(screen) and screen.is_inside_tree():
+				var btn = screen.find_child("SettingsButton", true, false)
+				if btn != null: btn.grab_focus()))
 	screen.quit_requested.connect(quit_game)
 	screen_host.add_child(screen)
+	if is_instance_valid(music):
+		music.set_ducked(false)
+		music.set_mode(&"guild")
 
 func show_recruitment() -> void:
 	if writer.state != "ready": return
@@ -280,13 +336,24 @@ func mount_saved_run(seed_value: int, preserve_loading: bool = false) -> void:
 	run.run_finished.connect(func(summary): call_deferred("show_results", summary, mounted_generation))
 	run.start(catalog, snapshot, generation)
 	set_window_focused(window_focused)
+	if is_instance_valid(music):
+		music.set_ducked(false)
+		music.set_mode(&"expedition")
 
 func _process(_delta: float) -> void:
 	if not focus_synced and DisplayServer.get_name() != "headless":
 		var win = get_window()
 		if win != null and win.has_focus():
 			set_window_focused(true)
-	if is_instance_valid(run): get_tree().paused = run.phase != "active" or run.pause.is_blocked()
+	if is_instance_valid(run):
+		var paused_now: bool = run.phase != "active" or run.pause.is_blocked()
+		get_tree().paused = paused_now
+		if is_instance_valid(music):
+			var want_mode: StringName = &"boss" if (run.boss_actor != null or run.clock.tick >= 32400) else &"expedition"
+			music.set_mode(want_mode)
+			music.set_ducked(paused_now or is_instance_valid(settings_modal))
+	elif is_instance_valid(music):
+		music.set_ducked(is_instance_valid(settings_modal))
 
 func show_choice(identity: int, options: Array, expected_generation: int = -1) -> void:
 	if expected_generation >= 0 and expected_generation != generation: return
@@ -440,12 +507,40 @@ func refresh_modal(expected_generation: int = -1) -> void:
 	clear_host(modal_host)
 	if run.manual_token < 0: return
 	var screen = catalog.scene("pause_menu").instantiate()
+	screen.run = run
 	screen.resume_requested.connect(func():
 		run.toggle_manual_pause()
 		call_deferred("refresh_modal"))
+	if screen.has_signal("settings_requested"):
+		screen.settings_requested.connect(func(): open_settings(func():
+			if is_instance_valid(screen) and screen.is_inside_tree():
+				screen.visible = true
+				screen.focus_primary()))
 	screen.abandon_requested.connect(func(): run.finish("abandonment"))
 	screen.quit_requested.connect(quit_game)
 	modal_host.add_child(screen)
+	if is_instance_valid(debug_panel): debug_panel.capture_focus()
+
+func open_settings(on_closed: Callable = Callable()) -> void:
+	if is_instance_valid(settings_modal): return
+	var hidden_modals: Array[Control] = []
+	for child in modal_host.get_children():
+		if child is Control and child.visible:
+			child.visible = false
+			hidden_modals.append(child)
+	var modal := SettingsModal.new()
+	settings_modal = modal
+	modal.settings_changed.connect(func():
+		if is_instance_valid(music): music._sync_playback())
+	modal.closed.connect(func():
+		if is_instance_valid(modal):
+			modal.queue_free()
+		settings_modal = null
+		for prev in hidden_modals:
+			if is_instance_valid(prev): prev.visible = true
+		if on_closed.is_valid():
+			on_closed.call())
+	modal_host.add_child(modal)
 	if is_instance_valid(debug_panel): debug_panel.capture_focus()
 
 func show_results(summary: Dictionary, expected_generation: int = -1) -> void:
@@ -454,6 +549,7 @@ func show_results(summary: Dictionary, expected_generation: int = -1) -> void:
 	settled_generations[generation] = true
 	leave_run()
 	var result = summary.duplicate(true)
+	result["record_flags"] = RunRecords.record_run(result)
 	result["rewards"] = PermanentProgression.preview(result.outcome, result.ticks, result.get("rescue", {}))
 	var candidate = PermanentProgression.settle(writer.payload, result)
 	result["starting_changed"] = false
@@ -465,11 +561,15 @@ func show_results(summary: Dictionary, expected_generation: int = -1) -> void:
 func display_results(summary: Dictionary) -> void:
 	clear_host(screen_host)
 	var screen = catalog.scene("run_results").instantiate()
+	screen.catalog = catalog
 	screen.summary = summary
 	screen.retry_requested.connect(func(): request_run(RunStartSnapshot.new(last_snapshot.seed_value, last_snapshot.hero_id)))
 	screen.new_requested.connect(func(): request_run(RunStartSnapshot.new(randi_range(0, 2147483647), last_snapshot.hero_id)))
 	screen.selection_requested.connect(func(): call_deferred("show_guild"))
 	screen_host.add_child(screen)
+	if is_instance_valid(music):
+		music.set_ducked(false)
+		music.set_mode(&"guild")
 
 func commit_action(candidate: Dictionary, result: Dictionary, continuation: Callable) -> void:
 	save_continuation = continuation
@@ -496,8 +596,29 @@ func show_save_error() -> void:
 	screen.close_requested.connect(quit_game)
 	screen_host.add_child(screen)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(loading_page) or is_instance_valid(settings_modal): return
+	if event is InputEventJoypadButton and event.pressed:
+		if event.button_index == JOY_BUTTON_START and is_instance_valid(run) and run.phase == "active":
+			if run.choices.offer.is_empty() and run.choices.event_token < 0 and run.choices.promotion_token < 0 and run.rescue.state != "offered":
+				run.toggle_manual_pause()
+				call_deferred("refresh_modal")
+				get_viewport().set_input_as_handled()
+		elif event.button_index == JOY_BUTTON_BACK and is_instance_valid(run) and run.phase == "active" and not run.pause.is_blocked():
+			_open_corruption_summary()
+			get_viewport().set_input_as_handled()
+
+func _open_corruption_summary() -> void:
+	if not is_instance_valid(run) or run.phase != "active" or run.pause.is_blocked(): return
+	var token = run.pause.acquire("summary", "abyss-summary")
+	clear_host(modal_host)
+	var screen = catalog.scene("corruption_summary").instantiate()
+	screen.run = run
+	screen.closed.connect(func(): run.pause.release(token, "abyss-summary"); refresh_modal())
+	modal_host.add_child(screen)
+
 func _unhandled_key_input(event: InputEvent) -> void:
-	if is_instance_valid(loading_page): return
+	if is_instance_valid(loading_page) or is_instance_valid(settings_modal): return
 	if reveal_host.get_child_count() > 0 and not (is_instance_valid(debug_panel) and debug_panel.overlay.visible):
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
 			var active_reveal = reveal_host.get_child(0)
@@ -506,12 +627,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
 		if is_instance_valid(run) and run.phase == "active" and not run.pause.is_blocked():
-			var token = run.pause.acquire("summary", "abyss-summary")
-			clear_host(modal_host)
-			var screen = catalog.scene("corruption_summary").instantiate()
-			screen.run = run
-			screen.closed.connect(func(): run.pause.release(token, "abyss-summary"); refresh_modal())
-			modal_host.add_child(screen)
+			_open_corruption_summary()
 			get_viewport().set_input_as_handled()
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		if is_instance_valid(run) and run.phase == "active":
@@ -556,11 +672,13 @@ func _exit_tree() -> void:
 		if win.focus_exited.is_connected(_on_window_focus_exited):
 			win.focus_exited.disconnect(_on_window_focus_exited)
 	if is_instance_valid(debug_panel): debug_panel.shutdown()
+	if is_instance_valid(music): music.shutdown()
 	writer.close()
 
 func set_window_focused(focused: bool) -> void:
 	focus_synced = true
 	window_focused = focused
+	if is_instance_valid(music): music.set_focused(focused)
 	if not is_instance_valid(run) or run.phase != "active":
 		focus_token = -1
 		return

@@ -31,15 +31,18 @@ func _init(value: int = 0, hero: StringName = &"aren", party: Array = [], owns_s
 		_members.append({"id": member.id, "level": 1, "profession": ProfileData.BASES[member.id], "passive": ProfileData.PASSIVES[member.id]})
 	_sera_owned = owns_sera
 	_astral_wheel_enabled = enable_wheel
+	var hero_key := String(hero)
+	var abyss_run: bool = ProfileData.is_abyss(hero_key)
 	var pool: Array[String] = []
 	if owned.is_empty():
-		for starter in ProfileData.STARTERS + ProfileData.BONUS_STARTERS:
+		var defaults: Array = ProfileData.PLAYABLE_ENEMIES if abyss_run else (ProfileData.STARTERS + ["neris"])
+		for starter in defaults:
 			if not pool.has(starter): pool.append(starter)
 	else:
 		for id_value in owned:
 			var key := String(id_value)
-			if ProfileData.BASES.has(key) and not pool.has(key): pool.append(key)
-	var hero_key := String(hero)
+			if ProfileData.BASES.has(key) and ProfileData.is_abyss(key) == abyss_run and not pool.has(key):
+				pool.append(key)
 	if ProfileData.BASES.has(hero_key) and not pool.has(hero_key): pool.append(hero_key)
 	pool.sort()
 	_owned_heroes = []

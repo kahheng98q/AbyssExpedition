@@ -28,6 +28,7 @@ var previous_tick: int = -1
 var build_rack: Control
 var astral_hud: Control
 var skill_dock: Control
+var overlay_hud: Control
 var hp_panel_style: StyleBoxTexture
 var last_hero_hurt_until: int = -1
 var hurt_pulse_until: int = -1
@@ -82,6 +83,8 @@ func _ready() -> void:
 	add_child(astral_hud)
 	skill_dock = preload("res://scripts/ui/skill_dock_hud.gd").new()
 	add_child(skill_dock)
+	overlay_hud = preload("res://scripts/ui/combat_overlay_hud.gd").new()
+	add_child(overlay_hud)
 
 func panel(rect: Rect2) -> StyleBoxTexture:
 	var box = Panel.new()
@@ -122,6 +125,7 @@ func bind_run(expedition) -> void:
 	build_rack.bind_run(run)
 	astral_hud.bind_run(run)
 	skill_dock.bind_run(run)
+	overlay_hud.bind_run(run)
 	run.state_changed.connect(refresh)
 	refresh()
 
@@ -132,14 +136,19 @@ func refresh() -> void:
 	var maximum: float = run.hero.health.maximum
 	hero_label.text = "%s / %s" % [run.hero.definition.display_name.to_upper(), String(run.hero.profession.id).capitalize()]
 	values.text = "HP  %d / %d" % [ceili(hp), ceili(maximum)]
-	# Localized hurt pulse on the HP panel; active-tick driven so pause freezes it. No full-screen effect.
+	# Localized hurt & low-HP pulse strictly on the HP panel; active-tick driven, zero full-screen effect.
 	var hurt_until: int = run.hero.health.hurt_until
 	if hurt_until > run.clock.tick and hurt_until != last_hero_hurt_until:
 		last_hero_hurt_until = hurt_until
 		hurt_pulse_until = run.clock.tick + 14
 	var pulse: float = clampf((hurt_pulse_until - run.clock.tick) / 14.0, 0.0, 1.0)
-	hp_panel_style.modulate_color = Color.WHITE.lerp(Color("ff9387"), pulse * 0.85)
-	values.add_theme_color_override("font_color", Color("dce9e3").lerp(Color("ff9387"), pulse * 0.85))
+	var hp_ratio: float = hp / maxf(1.0, maximum)
+	var low_hp_pulse: float = 0.0
+	if hp > 0.0 and hp_ratio <= 0.30:
+		low_hp_pulse = 0.28 + 0.24 * (0.5 + 0.5 * sin(float(run.clock.tick) * 0.22))
+	var panel_alert: float = maxf(pulse * 0.85, low_hp_pulse)
+	hp_panel_style.modulate_color = Color.WHITE.lerp(Color("ff9387"), panel_alert)
+	values.add_theme_color_override("font_color", Color("dce9e3").lerp(Color("ff9387"), panel_alert))
 	health_bar.max_value = maximum
 	health_bar.value = hp
 	# An active-tick-only damage trail; it cannot animate through a pause.

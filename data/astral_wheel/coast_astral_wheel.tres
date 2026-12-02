@@ -180,3 +180,88 @@ hero_entries = Array[Dictionary]([{
 "relic_stat": "pickup_xp",
 "relic_summary": "+45% MAG +15% XP"
 }])
+abyss_entries = Array[Dictionary]([{
+"accent_hex": "9ec4be",
+"hero_id": "saltbound_thrall",
+"limit_kind": "radiant_cross",
+"limit_radius": 110.0,
+"limit_scale": 3.2,
+"limit_title": "BRINE MAELSTROM",
+"relic_amount": 0.15,
+"relic_id": "saltbound_fang",
+"relic_name": "Saltbound Fang",
+"relic_stat": "damage_pct",
+"relic_summary": "+15% DMG"
+}, {
+"accent_hex": "e8b07a",
+"hero_id": "skittering_brinejaw",
+"limit_kind": "gale_volley",
+"limit_radius": 210.0,
+"limit_scale": 2.4,
+"limit_title": "TIDAL STAMPEDE",
+"relic_amount": 0.12,
+"relic_id": "brinejaw_claw",
+"relic_name": "Brinejaw Claw",
+"relic_stat": "speed_freq_pct",
+"relic_summary": "+12% SPD/ATK"
+}, {
+"accent_hex": "f0d48a",
+"hero_id": "lantern_cantor",
+"limit_kind": "tide_lantern_barrage",
+"limit_radius": 230.0,
+"limit_scale": 2.3,
+"limit_title": "ABYSSAL LANTERNS",
+"relic_amount": 0.2,
+"relic_id": "drowned_lantern",
+"relic_name": "Drowned Lantern",
+"relic_stat": "reach_frost",
+"relic_summary": "+20% REACH +FROST"
+}, {
+"accent_hex": "9ab8d6",
+"hero_id": "shellbound_husk",
+"limit_kind": "sundering_cleave",
+"limit_radius": 130.0,
+"limit_scale": 4.0,
+"limit_title": "CARAPACE BASTION",
+"relic_amount": 0.15,
+"relic_id": "tidal_carapace",
+"relic_name": "Tidal Carapace",
+"relic_stat": "guard",
+"relic_summary": "+4 DEF -15% HIT"
+}, {
+"accent_hex": "d89ec4",
+"hero_id": "reef_broodmother",
+"limit_kind": "sanctuary_choir",
+"limit_radius": 120.0,
+"limit_scale": 2.1,
+"limit_title": "SWARM MATRON",
+"relic_amount": 0.04,
+"relic_id": "brood_heart",
+"relic_name": "Brood Heart",
+"relic_stat": "periodic_heal",
+"relic_summary": "HEAL 4%/12s"
+}, {
+"accent_hex": "8fd4c4",
+"hero_id": "broodling",
+"limit_kind": "glacial_shatter",
+"limit_radius": 125.0,
+"limit_scale": 2.6,
+"limit_title": "FRENZY SWARM",
+"relic_amount": 0.18,
+"relic_id": "swarm_gland",
+"relic_name": "Swarm Gland",
+"relic_stat": "frequency_pct",
+"relic_summary": "+18% ATK SPD"
+}, {
+"accent_hex": "c6a6e8",
+"hero_id": "tidebound_hierophant",
+"limit_kind": "starfall_convergence",
+"limit_radius": 190.0,
+"limit_scale": 2.9,
+"limit_title": "ABYSSAL ERUPTION",
+"relic_amount": 0.45,
+"relic_id": "hierophant_crown",
+"relic_name": "Hierophant Crown",
+"relic_stat": "pickup_xp",
+"relic_summary": "+45% MAG +15% XP"
+}])

@@ -28,12 +28,16 @@ extends Resource
 @export var lucky_seven_chance: float = 0.28
 @export var number_buffs: Array[Dictionary] = []
 @export var hero_entries: Array[Dictionary] = []
+@export var abyss_entries: Array[Dictionary] = []
 
 const REQUIRED_HERO_KEYS := ["hero_id", "limit_title", "limit_kind", "limit_scale", "limit_radius", "relic_id", "relic_name", "relic_summary", "relic_stat", "relic_amount", "accent_hex"]
 const REQUIRED_NUMBER_KEYS := ["digit", "id", "title", "duration_ticks", "color_hex"]
 
 func hero_entry(hero_id: StringName) -> Dictionary:
 	for entry in hero_entries:
+		if StringName(entry.get("hero_id", "")) == hero_id:
+			return entry
+	for entry in abyss_entries:
 		if StringName(entry.get("hero_id", "")) == hero_id:
 			return entry
 	return {}
@@ -78,14 +82,15 @@ func validate() -> String:
 		seen_digits[d] = true
 	if seen_digits.size() != 7: return "number_buffs must define all digits 1..7"
 	var seen_heroes := {}
-	for entry in hero_entries:
-		if not (entry is Dictionary): return "hero_entries must be Dictionaries"
-		for key in REQUIRED_HERO_KEYS:
-			if not entry.has(key): return "hero_entry missing key: " + key
-		var hid := String(entry.hero_id)
-		if hid.is_empty() or seen_heroes.has(hid): return "invalid or duplicate hero_id: " + hid
-		if not is_finite(float(entry.limit_scale)) or float(entry.limit_scale) <= 0.0: return "invalid limit_scale for " + hid
-		if not is_finite(float(entry.limit_radius)) or float(entry.limit_radius) <= 0.0: return "invalid limit_radius for " + hid
-		seen_heroes[hid] = true
-	if seen_heroes.is_empty(): return "hero_entries cannot be empty"
+	for group in [hero_entries, abyss_entries]:
+		for entry in group:
+			if not (entry is Dictionary): return "hero_entries must be Dictionaries"
+			for key in REQUIRED_HERO_KEYS:
+				if not entry.has(key): return "hero_entry missing key: " + key
+			var hid := String(entry.hero_id)
+			if hid.is_empty() or seen_heroes.has(hid): return "invalid or duplicate hero_id: " + hid
+			if not is_finite(float(entry.limit_scale)) or float(entry.limit_scale) <= 0.0: return "invalid limit_scale for " + hid
+			if not is_finite(float(entry.limit_radius)) or float(entry.limit_radius) <= 0.0: return "invalid limit_radius for " + hid
+			seen_heroes[hid] = true
+	if hero_entries.is_empty(): return "hero_entries cannot be empty"
 	return ""

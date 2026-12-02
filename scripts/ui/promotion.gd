@@ -97,7 +97,10 @@ func select_branch(branch: String) -> void:
 	selected = branch
 	var p = catalog.professions[StringName(branch)]
 	var base = catalog.professions[StringName(ProfileData.BASES[hero_id])]
-	preview.text = p.description + "\nBase stats: HP %.0f > %.0f · DMG %.0f > %.0f · Reach %.0f > %.0f" % [base.starting_stats.max_health, p.starting_stats.max_health, base.starting_stats.damage, p.starting_stats.damage, base.starting_stats.reach, p.starting_stats.reach]
+	var hero_def: CharacterDefinition = catalog.characters[StringName(hero_id)]
+	var bs: StatBlock = CharacterFactory.progression_stats(hero_def, base, 1)
+	var ps: StatBlock = CharacterFactory.progression_stats(hero_def, p, 1)
+	preview.text = p.description + "\nBase stats: HP %.0f > %.0f · DMG %.0f > %.0f · Reach %.0f > %.0f" % [bs.max_health, ps.max_health, bs.damage, ps.damage, bs.reach, ps.reach]
 	var why = eligibility_reason(selected)
 	confirm_button.text = "Ascend as " + branch.capitalize() if why.is_empty() else "Preview only / RUN Lv15 in combat"
 	confirm_button.tooltip_text = why if not why.is_empty() else "This run only. Retains passive, upgrades and current HP ratio."

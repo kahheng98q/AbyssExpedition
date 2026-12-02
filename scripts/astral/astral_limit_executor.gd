@@ -17,10 +17,10 @@ static func execute(run, hero_id: StringName, entry: Dictionary, tick: int, powe
 	match kind:
 		&"radiant_cross":
 			_spawn_ring(run, hero.position, radius, accent, tick + 18)
-			var primary = {"origin": hero.position, "direction": facing, "reach": radius, "angle": 360.0, "damage": base_damage, "knockback": maxf(120.0, hero.stats.knockback * 1.4), "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark"), "tag": &"heavy"}
+			var primary = {"origin": hero.position, "direction": facing, "reach": radius, "angle": 360.0, "damage": base_damage, "knockback": maxf(120.0, hero.stats.knockback * 1.4), "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark"), "tag": &"heavy", "source": &"astral_limit"}
 			SwordBranchAttacks.attach_visual(hero, run, primary, tick, &"whirlwind")
 			run.create_arc(primary, tick)
-			var secondary = {"due": tick + 8, "origin": hero.position, "direction": -facing, "reach": radius * 0.9, "angle": 360.0, "damage": base_damage * 0.55, "knockback": 80.0, "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark"), "tag": &"heavy"}
+			var secondary = {"due": tick + 8, "origin": hero.position, "direction": -facing, "reach": radius * 0.9, "angle": 360.0, "damage": base_damage * 0.55, "knockback": 80.0, "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark"), "tag": &"heavy", "source": &"astral_limit"}
 			SwordBranchAttacks.attach_visual(hero, run, secondary, tick + 8, &"echo")
 			run.followups.append(secondary)
 		&"gale_volley":
@@ -38,7 +38,7 @@ static func execute(run, hero_id: StringName, entry: Dictionary, tick: int, powe
 				for i in range(5):
 					var target = targets[i % targets.size()]
 					var due := tick + 12 + i * 6
-					run.delayed_impacts.append({"due": due, "target": target.actor_id, "radius": 58.0, "damage": base_damage, "frost": false})
+					run.delayed_impacts.append({"due": due, "target": target.actor_id, "radius": 58.0, "damage": base_damage, "frost": false, "source": &"astral_limit"})
 					var sigil = run.create_warning(target.position, "circle", 58.0, Vector2.RIGHT, 360.0, due)
 					sigil.style = &"starfall"
 		&"sanctuary_choir":
@@ -56,10 +56,10 @@ static func execute(run, hero_id: StringName, entry: Dictionary, tick: int, powe
 				if enemy.health.dead: continue
 				if enemy.position.distance_to(hero.position) <= radius:
 					var push = hero.position.direction_to(enemy.position) if enemy.position != hero.position else Vector2.RIGHT
-					run.queue_hit(enemy, base_damage, push, 180.0, false, false, &"heavy")
+					run.queue_hit(enemy, base_damage, push, 180.0, false, false, &"heavy", &"astral_limit")
 		&"sundering_cleave":
 			_spawn_ring(run, hero.position, radius * 0.55, accent, tick + 16)
-			var cleave = {"origin": hero.position, "direction": facing, "reach": radius, "angle": 150.0, "damage": base_damage, "knockback": 200.0, "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark"), "tag": &"heavy"}
+			var cleave = {"origin": hero.position, "direction": facing, "reach": radius, "angle": 150.0, "damage": base_damage, "knockback": 200.0, "burn": run.progression.has(&"ember_touch"), "frost": run.progression.has(&"frost_mark"), "tag": &"heavy", "source": &"astral_limit"}
 			SwordBranchAttacks.attach_visual(hero, run, cleave, tick, &"heavy")
 			run.create_arc(cleave, tick)
 			if run.astral_wheel != null:
@@ -70,7 +70,7 @@ static func execute(run, hero_id: StringName, entry: Dictionary, tick: int, powe
 				if enemy.health.dead: continue
 				if enemy.position.distance_to(hero.position) <= radius:
 					var push = hero.position.direction_to(enemy.position) if enemy.position != hero.position else Vector2.RIGHT
-					run.queue_hit(enemy, base_damage, push, 90.0, false, true, &"frost")
+					run.queue_hit(enemy, base_damage, push, 90.0, false, true, &"frost", &"astral_limit")
 					if not enemy.resistant:
 						enemy.statuses.slow_until = maxi(enemy.statuses.slow_until, tick + 240)
 						enemy.statuses.slow_fraction = maxf(enemy.statuses.slow_fraction, 0.35)
@@ -94,7 +94,7 @@ static func execute_void_shockwave(run, tick: int, scale: float, radius: float, 
 		if enemy.health.dead: continue
 		if enemy.position.distance_to(hero.position) <= radius:
 			var push = hero.position.direction_to(enemy.position) if enemy.position != hero.position else Vector2.RIGHT
-			run.queue_hit(enemy, dmg, push, 110.0, false, false, &"heavy")
+			run.queue_hit(enemy, dmg, push, 110.0, false, false, &"heavy", &"astral_limit")
 
 static func _spawn_ring(run, point: Vector2, radius: float, tint: Color, expires: int) -> void:
 	var warning = run.create_warning(point, "circle", radius, Vector2.RIGHT, 360.0, expires)
@@ -120,6 +120,7 @@ static func _spawn_shot(run, hero, origin: Vector2, direction: Vector2, damage: 
 	shot.profession = hero.profession
 	shot.hit_limit = hit_limit
 	shot.hit_tag = hit_tag
+	shot.hit_source = &"astral_limit"
 	run.projectiles.add_child(shot)
 
 static func _sorted_enemies(origin: Vector2, radius: float, enemies: Array) -> Array:
